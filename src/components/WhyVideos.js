@@ -302,6 +302,215 @@ function StickyScene() {
   );
 }
 
+/* ---------- <1024px scene: fully separate implementation ----------
+   Not a CSS-only reflow of the desktop scene: a different JS mechanism on
+   purpose. All 4 steps (frame + number/title + card + question, together)
+   are mounted permanently and stacked via position:absolute; the active one
+   is toggled with classList (no setState, no scroll listener), driven by an
+   IntersectionObserver over 4 sentinels with a 10%-of-piste hysteresis band
+   so a scroll position hovering near a boundary can't flicker. Transitions
+   are opacity-only. See task notes for why: iOS Safari / Instagram's
+   in-app WebView stutter when the active step changes under 1024px. */
+
+function MobileMediaFrame({ media, caption }) {
+  const [failed, setFailed] = useState(false);
+  const showMedia = Boolean(media && media.src) && !failed;
+  return (
+    <div className="wv-mframe">
+      <div className="wv-mframe-inner">
+        {showMedia ? (
+          <>
+            {media.type === 'video' ? (
+              <video
+                className="wv-mmedia"
+                src={media.src}
+                poster={media.poster || undefined}
+                style={{ objectPosition: media.position || 'center' }}
+                muted
+                loop
+                playsInline
+                preload="auto"
+                onError={() => setFailed(true)}
+              />
+            ) : (
+              <img
+                className="wv-mmedia"
+                src={media.src}
+                alt=""
+                style={{ objectPosition: media.position || 'center' }}
+                loading="eager"
+                decoding="async"
+                onError={() => setFailed(true)}
+              />
+            )}
+            <div className="wv-mmedia-fade" aria-hidden="true" />
+            {caption && <span className="wv-mmedia-caption">{caption}</span>}
+          </>
+        ) : (
+          <MediaPlaceholder label="Photo à venir" caption={caption} bordered={false} />
+        )}
+      </div>
+    </div>
+  );
+}
+
+const MobileStep = React.forwardRef(function MobileStep({ step, index }, ref) {
+  return (
+    <div
+      ref={ref}
+      className={`wv-mstep${index === 0 ? ' is-active' : ''}`}
+      data-index={index}
+      aria-hidden={index === 0 ? 'false' : 'true'}
+    >
+      <MobileMediaFrame media={step.media} caption={step.caption} />
+      <div className="wv-piece-numtitle">
+        <div className="wv-num">{step.num}</div>
+        <h3 className="wv-step-title">{step.title}</h3>
+      </div>
+      <div className="wv-card wv-card-us">
+        <span className="wv-card-label">Avec AuchuMedia</span>
+        <p>{step.withUs}</p>
+      </div>
+      <div className="wv-question">
+        <span className="wv-card-label">La question qu'on se pose</span>
+        <p>« {step.question} »</p>
+      </div>
+    </div>
+  );
+});
+
+function MobileScene() {
+  const pisteRef = useRef(null);
+  const stageRef = useRef(null);
+  const stepRefs = useRef([]);
+  const segRefs = useRef([]);
+  const sentinelRefs = useRef([]);
+  const lastEtapeRef = useRef(0);
+
+  useEffect(() => {
+    const piste = pisteRef.current;
+    const stage = stageRef.current;
+    if (!piste || !stage) return undefined;
+
+    const positionSentinels = () => {
+      const pisteHeight = piste.offsetHeight;
+      const scrollable = Math.max(0, pisteHeight - stage.offsetHeight);
+      const v = stage.offsetHeight;
+      const step = scrollable / STEPS;
+      // Hysteresis: 10% of the *piste's* total height is a dead zone at
+      // each boundary. A sentinel has to be crossed by that much before the
+      // step flips, so a scroll position sitting right at a boundary can't
+      // bounce the active step back and forth.
+      const hysteresis = pisteHeight * 0.1;
+      sentinelRefs.current.forEach((el, i) => {
+        if (!el) return;
+        el.style.top = `${Math.max(0, v / 2 + i * step)}px`;
+        el.style.height = `${Math.max(1, step - hysteresis)}px`;
+      });
+    };
+
+    // A single synchronous call at mount can run before svh-based heights
+    // (.wv-mpiste/.wv-mstage/.wv-mframe/.wv-msteps all use clamp()+svh) have
+    // settled their first real layout pass, silently collapsing every
+    // sentinel to the same spot. Two rAFs guarantee at least one full
+    // layout+paint has happened first. A ResizeObserver on both elements
+    // (not just a window 'resize' listener) then keeps it correct through
+    // any later size change — including ones window never fires a resize
+    // event for, like iOS's dynamic toolbar changing the visual viewport.
+    let raf1 = requestAnimationFrame(() => {
+      raf1 = requestAnimationFrame(positionSentinels);
+    });
+    const ro = new ResizeObserver(positionSentinels);
+    ro.observe(piste);
+    ro.observe(stage);
+
+    const setEtape = (idx) => {
+      if (idx === lastEtapeRef.current) return;
+      lastEtapeRef.current = idx;
+      stepRefs.current.forEach((el, i) => {
+        if (!el) return;
+        const active = i === idx;
+        el.classList.toggle('is-active', active);
+        el.setAttribute('aria-hidden', active ? 'false' : 'true');
+        const video = el.querySelector('video');
+        if (video) {
+          if (active) video.play().catch(() => {});
+          else video.pause();
+        }
+      });
+      segRefs.current.forEach((el, i) => {
+        if (el) el.classList.toggle('is-filled', i <= idx);
+      });
+    };
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          const idx = Number(entry.target.dataset.sentinelIndex);
+          setEtape(idx);
+        }
+      });
+    }, { root: null, rootMargin: '-50% 0px -50% 0px', threshold: 0 });
+
+    sentinelRefs.current.forEach((el) => { if (el) observer.observe(el); });
+
+    return () => {
+      cancelAnimationFrame(raf1);
+      ro.disconnect();
+      observer.disconnect();
+    };
+  }, []);
+
+  const goToStep = (i) => {
+    const piste = pisteRef.current;
+    const stage = stageRef.current;
+    if (!piste || !stage) return;
+    const top = piste.getBoundingClientRect().top + window.scrollY;
+    const scrollable = piste.offsetHeight - stage.offsetHeight;
+    const target = top + ((i + 0.5) / STEPS) * Math.max(0, scrollable);
+    window.scrollTo({ top: target, behavior: 'smooth' });
+  };
+
+  return (
+    <div className="wv-mpiste" ref={pisteRef}>
+      {whyVideos.map((_, i) => (
+        <div
+          key={i}
+          className="wv-msentinel"
+          data-sentinel-index={i}
+          aria-hidden="true"
+          ref={(el) => { sentinelRefs.current[i] = el; }}
+        />
+      ))}
+      <div className="wv-mstage" ref={stageRef}>
+        <WvHeader />
+
+        <div className="wv-msteps">
+          {whyVideos.map((step, i) => (
+            <MobileStep key={step.num} step={step} index={i} ref={(el) => { stepRefs.current[i] = el; }} />
+          ))}
+        </div>
+
+        <div className="wv-segments" role="group" aria-label="Étapes">
+          {whyVideos.map((_, i) => (
+            <button
+              key={i}
+              type="button"
+              className={`wv-seg${i === 0 ? ' is-filled' : ''}`}
+              data-index={i}
+              aria-label={`Étape ${i + 1}`}
+              onClick={() => goToStep(i)}
+              ref={(el) => { segRefs.current[i] = el; }}
+            >
+              <span className="wv-seg-fill" />
+            </button>
+          ))}
+        </div>
+      </div>
+    </div>
+  );
+}
+
 /* ---------- reduced-motion fallback: plain static list, no scroll-jacking ---------- */
 
 function ReducedCard({ step, index }) {
@@ -340,26 +549,54 @@ function ReducedList() {
 
 /* ---------- main component ---------- */
 
+function isInstagramInApp() {
+  const ua = typeof navigator !== 'undefined' ? navigator.userAgent : '';
+  return ua.includes('Instagram') || ua.includes('FBAN') || ua.includes('FBAV');
+}
+
 export default function WhyVideos() {
   const [reduced, setReduced] = useState(false);
+  const [isMobile, setIsMobile] = useState(
+    () => typeof window !== 'undefined' && window.matchMedia('(max-width: 1023px)').matches
+  );
+  const [isInstagram, setIsInstagram] = useState(false);
 
   useEffect(() => {
     setReduced(window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+
+    const mq = window.matchMedia('(max-width: 1023px)');
+    setIsMobile(mq.matches);
+    const onChange = (e) => setIsMobile(e.matches);
+    mq.addEventListener('change', onChange);
+
+    if (isInstagramInApp()) {
+      setIsInstagram(true);
+      document.documentElement.classList.add('wv-ig-webview');
+    }
+
+    return () => mq.removeEventListener('change', onChange);
   }, []);
+
+  // Instagram's in-app browser gets the same static, non-sticky fallback as
+  // prefers-reduced-motion: we can't verify position:sticky is stable in
+  // that WebView, so it never gets the scroll-jacked scene at all.
+  const useStaticFallback = reduced || isInstagram;
 
   return (
     <section
       id="pourquoi-videos"
       aria-labelledby="wv-title"
-      className={`section-pad wv-section ${reduced ? 'wv-reduced' : ''}`}
+      className={`section-pad wv-section ${useStaticFallback ? 'wv-reduced' : ''}`}
     >
       <div className="wv-halo" aria-hidden="true" />
 
-      {reduced ? (
+      {useStaticFallback ? (
         <>
           <WvHeader />
           <ReducedList />
         </>
+      ) : isMobile ? (
+        <MobileScene />
       ) : (
         <StickyScene />
       )}
@@ -368,7 +605,11 @@ export default function WhyVideos() {
         .wv-section {
           position: relative;
           background: #0a0a0a;
+          /* overflow-y: visible is required alongside overflow-x: clip — see
+             index.css's body rule for why (same footgun, same fix). This is
+             a direct ancestor of .stage/.mstage, so this one matters most. */
           overflow-x: clip;
+          overflow-y: visible;
           overflow-anchor: none;
           padding: 52px 60px 48px;
         }
@@ -654,32 +895,15 @@ export default function WhyVideos() {
         ${MEDIA_CSS}
         ${SEGMENT_CSS}
 
-        /* ---- <1024px: same scene. The frame stays fixed-size and first in
-           the flow; the 4 text panels reflow into a single column below it
-           via CSS order, each internally a flex column. ---- */
+        /* ---- shared typography overrides below 1024px: these class names
+           (wv-piece-numtitle, wv-num, wv-step-title, wv-card, wv-question…)
+           are reused as-is by .wv-mstep (MobileScene), so sizing them here
+           once covers that markup too — nothing mobile-specific below is
+           layout/positioning (that's all in .wv-mstep's own rules further
+           down), just type scale. ---- */
         @media (max-width: 1023px) {
-          .wv-piece-rightcol { display: contents; }
           .wv-header { min-height: auto; }
-          .wv-panels {
-            display: flex;
-            flex-direction: column;
-            width: min(720px, 100%);
-            height: clamp(500px, calc(36svh + 240px), 600px);
-          }
-          @supports not (height: 1svh) {
-            .wv-panels { height: clamp(500px, calc(36vh + 240px), 600px); }
-          }
-          .wv-media-stack { order: 1; flex-shrink: 0; align-self: stretch; }
-          .wv-text-stack { order: 2; position: relative; flex: 1 1 auto; min-height: 0; }
-          .wv-panel {
-            display: flex;
-            flex-direction: column;
-            gap: 10px;
-          }
-          .wv-piece { align-self: stretch; }
-          .wv-piece-numtitle { order: 1; display: flex; align-items: baseline; gap: 12px; margin-top: 10px; }
-          .wv-piece-withus   { order: 2; }
-          .wv-piece-question { order: 3; }
+          .wv-piece-numtitle { display: flex; align-items: baseline; gap: 12px; margin-top: 10px; }
 
           .wv-num { font-size: 44px; margin-bottom: 0; }
           .wv-step-title { font-size: 19px; margin: 0; }
@@ -694,18 +918,15 @@ export default function WhyVideos() {
           .wv-question { padding-left: 10px; }
           .wv-question p { font-size: 12px; }
 
-          .wv-frame { max-width: none; aspect-ratio: auto; }
-
-          .wv-stage { padding-top: 4.5rem; gap: 14px; }
           .wv-seg { width: 48px; }
         }
 
         /* iPad: 769–1023px */
         @media (min-width: 769px) and (max-width: 1023px) {
           .wv-section { padding-top: 16px; padding-bottom: 12px; }
-          .wv-frame { height: clamp(260px, 36svh, 360px); }
+          .wv-mframe { height: clamp(260px, 36svh, 360px); }
           @supports not (height: 1svh) {
-            .wv-frame { height: clamp(260px, 36vh, 360px); }
+            .wv-mframe { height: clamp(260px, 36vh, 360px); }
           }
         }
 
@@ -714,29 +935,139 @@ export default function WhyVideos() {
           .wv-section { padding-top: 8px; padding-bottom: 8px; }
           .wv-title { font-size: clamp(26px, 8vw, 40px); }
           .wv-subtitle { display: none; }
-          .wv-stage { padding-top: 4.3rem; gap: 10px; }
-          .wv-frame { height: clamp(190px, 30svh, 280px); }
+          .wv-mstage { padding-top: 4.3rem; gap: 10px; }
+          .wv-mframe { height: clamp(190px, 30svh, 280px); }
           @supports not (height: 1svh) {
-            .wv-frame { height: clamp(190px, 30vh, 280px); }
+            .wv-mframe { height: clamp(190px, 30vh, 280px); }
           }
-          .wv-panels { height: clamp(476px, calc(30svh + 286px), 566px); }
+          .wv-msteps { height: clamp(476px, calc(30svh + 286px), 566px); }
           @supports not (height: 1svh) {
-            .wv-panels { height: clamp(476px, calc(30vh + 286px), 566px); }
+            .wv-msteps { height: clamp(476px, calc(30vh + 286px), 566px); }
           }
           .wv-seg { width: 42px; }
         }
 
         @media (max-height: 700px) {
           .wv-stage { padding-top: 4.4rem; gap: 8px; }
+          .wv-mstage { padding-top: 4.4rem; gap: 8px; }
           .wv-header { min-height: auto; }
           .wv-title { margin-bottom: 4px; }
           .wv-subtitle { display: none; }
           .wv-piece-question { display: none; }
+          .wv-question { display: none; }
           .wv-panels { height: clamp(430px, calc(20svh + 300px), 440px); }
           @supports not (height: 1svh) {
             .wv-panels { height: clamp(430px, calc(20vh + 300px), 440px); }
           }
+          .wv-msteps { height: clamp(430px, calc(20svh + 300px), 440px); }
+          @supports not (height: 1svh) {
+            .wv-msteps { height: clamp(430px, calc(20vh + 300px), 440px); }
+          }
         }
+
+        /* ---- <1024px scene: MobileScene (see component). Entirely separate
+           from .wv-stage/.wv-piste above — opacity-only classList toggling,
+           no CSS attribute-selector matrix, no shared crossfading frame:
+           each step carries its own photo frame. ---- */
+        .wv-mpiste {
+          position: relative;
+          height: calc(4 * 100svh);
+          overflow-anchor: none;
+        }
+        @supports not (height: 1svh) {
+          .wv-mpiste { height: calc(4 * 100vh); }
+        }
+        .wv-msentinel {
+          position: absolute;
+          left: 0;
+          width: 1px;
+          pointer-events: none;
+        }
+        .wv-mstage {
+          position: sticky;
+          top: 0;
+          height: 100svh;
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+          gap: 14px;
+          padding-top: 4.5rem;
+          z-index: 2;
+          overflow-anchor: none;
+          transform: translateZ(0);
+        }
+        @supports not (height: 1svh) {
+          .wv-mstage { height: 100vh; }
+        }
+        .wv-msteps {
+          position: relative;
+          width: min(720px, 100%);
+          flex: 1 1 auto;
+          min-height: 0;
+          height: clamp(500px, calc(36svh + 240px), 600px);
+        }
+        @supports not (height: 1svh) {
+          .wv-msteps { height: clamp(500px, calc(36vh + 240px), 600px); }
+        }
+        .wv-mstep {
+          position: absolute;
+          inset: 0;
+          display: flex;
+          flex-direction: column;
+          gap: 10px;
+          opacity: 0;
+          visibility: hidden;
+          pointer-events: none;
+          transition: opacity 280ms ease;
+          will-change: opacity;
+          contain: layout paint;
+        }
+        .wv-mstep.is-active {
+          opacity: 1;
+          visibility: visible;
+          pointer-events: auto;
+        }
+        .wv-mframe {
+          position: relative;
+          width: 100%;
+          flex-shrink: 0;
+          height: clamp(190px, 30svh, 280px);
+        }
+        @supports not (height: 1svh) {
+          .wv-mframe { height: clamp(190px, 30vh, 280px); }
+        }
+        .wv-mframe-inner {
+          position: relative;
+          width: 100%;
+          height: 100%;
+          border-radius: 16px;
+          overflow: hidden;
+        }
+        .wv-mmedia {
+          position: absolute;
+          inset: 0;
+          width: 100%;
+          height: 100%;
+          object-fit: cover;
+        }
+        .wv-mmedia-fade {
+          position: absolute; left: 0; right: 0; bottom: 0; height: 45%;
+          background: linear-gradient(to top, rgba(0,0,0,0.65), transparent);
+          pointer-events: none;
+        }
+        .wv-mmedia-caption {
+          position: absolute; left: 10px; bottom: 10px;
+          background: rgba(10,10,10,0.7);
+          color: #fff;
+          font-family: 'DM Sans';
+          font-size: 12px;
+          font-weight: 700;
+          text-transform: uppercase;
+          letter-spacing: 0.08em;
+          padding: 6px 10px;
+          border-radius: 6px;
+        }
+        .wv-seg.is-filled .wv-seg-fill { transform: scaleX(1); }
 
         /* ---- reduced motion: static stacked list, no scroll-jacking ---- */
         .wv-reduced-list {

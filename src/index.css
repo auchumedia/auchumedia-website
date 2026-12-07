@@ -13,7 +13,13 @@ body {
   color: #0a0a0a;
   font-family: 'DM Sans', sans-serif;
   -webkit-font-smoothing: antialiased;
+  /* overflow-y must be explicit: per spec, setting only overflow-x to a
+     non-visible value (clip) makes overflow-y compute to auto, turning
+     <body> itself into a scroll container — which breaks position:sticky
+     reliability on iOS Safari (the page is no longer scrolling via the
+     real document viewport). Keep body out of the scroll chain. */
   overflow-x: clip;
+  overflow-y: visible;
 }
 
 section {
