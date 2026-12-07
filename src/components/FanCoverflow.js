@@ -23,8 +23,6 @@ function getConfig(isMobile) {
   return { step: 210, rotatePer: 6, rotateMax: 20, dragPxPerCard: 200 };
 }
 
-const INITIAL_POS = 3;
-
 function isMobileViewport() {
   return typeof window !== 'undefined' && window.matchMedia('(max-width: 768px)').matches;
 }
@@ -33,18 +31,19 @@ export default function FanCoverflow({ fan, sectionRef }) {
   const trackRef = useRef(null);
   const cardRefs = useRef([]);
   const maxIndex = fan.length - 1;
+  const initialPos = Math.max(0, fan.findIndex((item) => item.name === 'Nor-Can'));
 
-  const posRef = useRef(INITIAL_POS);
+  const posRef = useRef(initialPos);
   const sRef = useRef(0);
   const reducedRef = useRef(false);
   const isMobileRef = useRef(isMobileViewport());
-  const activeIndexRef = useRef(INITIAL_POS);
+  const activeIndexRef = useRef(initialPos);
 
   const dragRef = useRef({ active: false, startX: 0, startPos: 0, lastX: 0, lastT: 0, velocity: 0, moved: false });
   const snapRafRef = useRef(null);
   const scrollRafRef = useRef(null);
 
-  const [activeIndex, setActiveIndex] = useState(INITIAL_POS);
+  const [activeIndex, setActiveIndex] = useState(initialPos);
   const [hintVisible, setHintVisible] = useState(true);
 
   const applyCard = (i, pos, s) => {

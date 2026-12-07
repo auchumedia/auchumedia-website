@@ -12,7 +12,6 @@ export const fan = [
   { name: 'Équipe Maher', img: '/clients/maher.jpg', views: '+1M vues', videos: '+50 vidéos' },
   { name: 'Nor-Can', img: CLOUDINARY.norcan, views: '+7M vues', videos: '+200 vidéos' },
   { name: 'Cardinal Asphalte', img: CLOUDINARY.cardinal, views: '+600K vues', videos: '+30 vidéos' },
-  { name: 'Groupe DDC', img: '', gradient: 'linear-gradient(135deg, #1a1a2e, #16213e)', views: null, videos: null },
 ];
 
 // Bloc de stats noir — chiffres cumulés de l'agence (pas de ventes/$).

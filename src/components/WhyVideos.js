@@ -148,7 +148,7 @@ function FrameChrome() {
   );
 }
 
-/* One text panel per step: number/title, "usual", "with us", question.
+/* One text panel per step: number/title, "with us", question.
    No frame here — the frame lives once, outside, in FrameChrome. */
 const StepPanel = React.forwardRef(function StepPanel({ step, index }, ref) {
   return (
@@ -156,10 +156,6 @@ const StepPanel = React.forwardRef(function StepPanel({ step, index }, ref) {
       <div className="wv-piece wv-piece-numtitle">
         <div className="wv-num">{step.num}</div>
         <h3 className="wv-step-title">{step.title}</h3>
-      </div>
-      <div className="wv-piece wv-piece-usual wv-card wv-card-usual">
-        <span className="wv-card-label">D'habitude</span>
-        <p>{step.usual}</p>
       </div>
       <div className="wv-piece wv-piece-withus wv-card wv-card-us">
         <span className="wv-card-label">Avec AuchuMedia</span>
@@ -317,10 +313,6 @@ function ReducedCard({ step, index }) {
       <div className="wv-piece-numtitle">
         <div className="wv-num">{step.num}</div>
         <h3 className="wv-step-title">{step.title}</h3>
-      </div>
-      <div className="wv-card wv-card-usual">
-        <span className="wv-card-label">D'habitude</span>
-        <p>{step.usual}</p>
       </div>
       <div className="wv-card wv-card-us">
         <span className="wv-card-label">Avec AuchuMedia</span>
@@ -488,14 +480,28 @@ export default function WhyVideos() {
           grid-template-columns: ${GRID_COLS};
           column-gap: 40px;
           row-gap: 16px;
+          align-content: start;
           transition: opacity 0.3s ease;
           will-change: opacity;
           transform: translateZ(0);
           contain: layout paint style;
         }
 
-        .wv-piece-numtitle { grid-column: 1; grid-row: 1; align-self: start; }
-        .wv-piece-usual    { grid-column: 1; grid-row: 2; align-self: start; }
+        /* Invisible spacer matching the frame's own box (same column-2 width,
+           same aspect-ratio) so this grid's row 1 is exactly frame-height —
+           letting wv-piece-numtitle center against the real photo frame
+           instead of an unrelated auto-sized row. */
+        .wv-panel::before {
+          content: '';
+          grid-column: 2;
+          grid-row: 1;
+          width: 100%;
+          max-width: 520px;
+          aspect-ratio: 5 / 4;
+          visibility: hidden;
+          pointer-events: none;
+        }
+        .wv-piece-numtitle { grid-column: 1; grid-row: 1; align-self: center; }
         .wv-piece-withus   { grid-column: 3; grid-row: 1; align-self: start; }
         .wv-piece-question { grid-column: 3; grid-row: 2; align-self: start; }
 
@@ -642,15 +648,16 @@ export default function WhyVideos() {
            the flow; the 4 text panels reflow into a single column below it
            via CSS order, each internally a flex column. ---- */
         @media (max-width: 1023px) {
+          .wv-panel::before { display: none; }
           .wv-header { min-height: auto; }
           .wv-panels {
             display: flex;
             flex-direction: column;
             width: min(720px, 100%);
-            height: clamp(600px, 78svh, 740px);
+            height: clamp(500px, calc(36svh + 240px), 600px);
           }
           @supports not (height: 1svh) {
-            .wv-panels { height: clamp(600px, 78vh, 740px); }
+            .wv-panels { height: clamp(500px, calc(36vh + 240px), 600px); }
           }
           .wv-media-stack { order: 1; flex-shrink: 0; align-self: stretch; }
           .wv-text-stack { order: 2; position: relative; flex: 1 1 auto; min-height: 0; }
@@ -661,22 +668,19 @@ export default function WhyVideos() {
           }
           .wv-piece { align-self: stretch; }
           .wv-piece-numtitle { order: 1; display: flex; align-items: baseline; gap: 12px; margin-top: 10px; }
-          .wv-piece-usual    { order: 2; }
-          .wv-piece-withus   { order: 3; }
-          .wv-piece-question { order: 4; }
+          .wv-piece-withus   { order: 2; }
+          .wv-piece-question { order: 3; }
 
           .wv-num { font-size: 44px; margin-bottom: 0; }
           .wv-step-title { font-size: 19px; margin: 0; }
           .wv-card { padding: 12px 14px; }
           .wv-card p { font-size: 13px; line-height: 1.5; }
-          .wv-card-usual p,
           .wv-card-us p {
             display: -webkit-box;
             -webkit-box-orient: vertical;
             overflow: hidden;
+            -webkit-line-clamp: 4;
           }
-          .wv-card-usual p { -webkit-line-clamp: 3; }
-          .wv-card-us p { -webkit-line-clamp: 4; }
           .wv-question { padding-left: 10px; }
           .wv-question p { font-size: 12px; }
 
@@ -705,9 +709,9 @@ export default function WhyVideos() {
           @supports not (height: 1svh) {
             .wv-frame { height: clamp(190px, 30vh, 280px); }
           }
-          .wv-panels { height: clamp(500px, 80svh, 630px); }
+          .wv-panels { height: clamp(476px, calc(30svh + 286px), 566px); }
           @supports not (height: 1svh) {
-            .wv-panels { height: clamp(500px, 80vh, 630px); }
+            .wv-panels { height: clamp(476px, calc(30vh + 286px), 566px); }
           }
           .wv-seg { width: 42px; }
         }
@@ -718,9 +722,9 @@ export default function WhyVideos() {
           .wv-title { margin-bottom: 4px; }
           .wv-subtitle { display: none; }
           .wv-piece-question { display: none; }
-          .wv-panels { height: clamp(360px, 70svh, 480px); }
+          .wv-panels { height: clamp(430px, calc(20svh + 300px), 440px); }
           @supports not (height: 1svh) {
-            .wv-panels { height: clamp(360px, 70vh, 480px); }
+            .wv-panels { height: clamp(430px, calc(20vh + 300px), 440px); }
           }
         }
 
