@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { whyVideos } from '../data/whyVideos';
+import { whyVideos, WV_MOBILE_MODE } from '../data/whyVideos';
 import MediaPlaceholder from './MediaPlaceholder';
 
 const STEPS = whyVideos.length;
@@ -511,16 +511,15 @@ function MobileScene() {
   );
 }
 
-/* ---------- reduced-motion fallback: plain static list, no scroll-jacking ---------- */
+/* ---------- swipe fallback: horizontal snap row, no sticky, no scroll-jacking.
+   Used below 1024px when WV_MOBILE_MODE === 'swipe', and universally (at any
+   width) as the prefers-reduced-motion fallback — a plain native scroll-snap
+   row has nothing that qualifies as "motion" to reduce. ---------- */
 
-function ReducedCard({ step, index }) {
+const SwipeStep = React.forwardRef(function SwipeStep({ step, index }, ref) {
   return (
-    <div className="wv-rcard">
-      <div className="wv-frame wv-frame-reduced">
-        <div className="wv-frame-inner">
-          <MediaLayer media={step.media} caption={step.caption} stepIndex={index} />
-        </div>
-      </div>
+    <div ref={ref} className="wv-swipe-card" data-index={index}>
+      <MobileMediaFrame media={step.media} caption={step.caption} />
       <div className="wv-piece-numtitle">
         <div className="wv-num">{step.num}</div>
         <h3 className="wv-step-title">{step.title}</h3>
@@ -535,31 +534,91 @@ function ReducedCard({ step, index }) {
       </div>
     </div>
   );
-}
+});
 
-function ReducedList() {
+function SwipeScene() {
+  const rowRef = useRef(null);
+  const cardRefs = useRef([]);
+  const segRefs = useRef([]);
+  const lastActiveRef = useRef(0);
+
+  useEffect(() => {
+    const row = rowRef.current;
+    if (!row) return undefined;
+
+    const setActive = (idx) => {
+      if (idx === lastActiveRef.current) return;
+      lastActiveRef.current = idx;
+      segRefs.current.forEach((el, i) => {
+        if (el) el.classList.toggle('is-filled', i === idx);
+      });
+    };
+
+    // Whichever card is most visible inside the row wins — tracked purely
+    // from IntersectionObserver ratios (root: the row itself, since it's the
+    // scrolling element, not the page), never a scroll listener.
+    const ratios = new Array(STEPS).fill(0);
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        const idx = Number(entry.target.dataset.index);
+        ratios[idx] = entry.intersectionRatio;
+      });
+      let bestIdx = 0;
+      let bestRatio = -1;
+      ratios.forEach((r, i) => {
+        if (r > bestRatio) { bestRatio = r; bestIdx = i; }
+      });
+      setActive(bestIdx);
+    }, { root: row, threshold: [0, 0.25, 0.5, 0.75, 1] });
+
+    cardRefs.current.forEach((el) => { if (el) observer.observe(el); });
+
+    return () => observer.disconnect();
+  }, []);
+
+  const goToCard = (i) => {
+    const row = rowRef.current;
+    const card = cardRefs.current[i];
+    if (!row || !card) return;
+    const target = card.offsetLeft - (row.clientWidth - card.clientWidth) / 2;
+    row.scrollTo({ left: target, behavior: 'smooth' });
+  };
+
   return (
-    <div className="wv-reduced-list">
-      {whyVideos.map((step, i) => (
-        <ReducedCard key={step.num} step={step} index={i} />
-      ))}
+    <div className="wv-swipe-scene">
+      <WvHeader />
+
+      <div className="wv-swipe-row" ref={rowRef} role="group" aria-label="Étapes, glisser pour parcourir">
+        {whyVideos.map((step, i) => (
+          <SwipeStep key={step.num} step={step} index={i} ref={(el) => { cardRefs.current[i] = el; }} />
+        ))}
+      </div>
+
+      <div className="wv-segments" role="group" aria-label="Étapes">
+        {whyVideos.map((_, i) => (
+          <button
+            key={i}
+            type="button"
+            className={`wv-seg${i === 0 ? ' is-filled' : ''}`}
+            aria-label={`Étape ${i + 1}`}
+            onClick={() => goToCard(i)}
+            ref={(el) => { segRefs.current[i] = el; }}
+          >
+            <span className="wv-seg-fill" />
+          </button>
+        ))}
+      </div>
     </div>
   );
 }
 
 /* ---------- main component ---------- */
 
-function isInstagramInApp() {
-  const ua = typeof navigator !== 'undefined' ? navigator.userAgent : '';
-  return ua.includes('Instagram') || ua.includes('FBAN') || ua.includes('FBAV');
-}
-
 export default function WhyVideos() {
   const [reduced, setReduced] = useState(false);
   const [isMobile, setIsMobile] = useState(
     () => typeof window !== 'undefined' && window.matchMedia('(max-width: 1023px)').matches
   );
-  const [isInstagram, setIsInstagram] = useState(false);
 
   useEffect(() => {
     setReduced(window.matchMedia('(prefers-reduced-motion: reduce)').matches);
@@ -569,34 +628,21 @@ export default function WhyVideos() {
     const onChange = (e) => setIsMobile(e.matches);
     mq.addEventListener('change', onChange);
 
-    if (isInstagramInApp()) {
-      setIsInstagram(true);
-      document.documentElement.classList.add('wv-ig-webview');
-    }
-
     return () => mq.removeEventListener('change', onChange);
   }, []);
-
-  // Instagram's in-app browser gets the same static, non-sticky fallback as
-  // prefers-reduced-motion: we can't verify position:sticky is stable in
-  // that WebView, so it never gets the scroll-jacked scene at all.
-  const useStaticFallback = reduced || isInstagram;
 
   return (
     <section
       id="pourquoi-videos"
       aria-labelledby="wv-title"
-      className={`section-pad wv-section ${useStaticFallback ? 'wv-reduced' : ''}`}
+      className={`section-pad wv-section ${reduced ? 'wv-reduced' : ''}`}
     >
       <div className="wv-halo" aria-hidden="true" />
 
-      {useStaticFallback ? (
-        <>
-          <WvHeader />
-          <ReducedList />
-        </>
+      {reduced ? (
+        <SwipeScene />
       ) : isMobile ? (
-        <MobileScene />
+        WV_MOBILE_MODE === 'swipe' ? <SwipeScene /> : <MobileScene />
       ) : (
         <StickyScene />
       )}
@@ -944,6 +990,10 @@ export default function WhyVideos() {
           @supports not (height: 1svh) {
             .wv-msteps { height: clamp(476px, calc(30vh + 286px), 566px); }
           }
+          .wv-swipe-card { height: clamp(476px, calc(30svh + 286px), 566px); }
+          @supports not (height: 1svh) {
+            .wv-swipe-card { height: clamp(476px, calc(30vh + 286px), 566px); }
+          }
           .wv-seg { width: 42px; }
         }
 
@@ -962,6 +1012,10 @@ export default function WhyVideos() {
           .wv-msteps { height: clamp(430px, calc(20svh + 300px), 440px); }
           @supports not (height: 1svh) {
             .wv-msteps { height: clamp(430px, calc(20vh + 300px), 440px); }
+          }
+          .wv-swipe-card { height: clamp(430px, calc(20svh + 300px), 440px); }
+          @supports not (height: 1svh) {
+            .wv-swipe-card { height: clamp(430px, calc(20vh + 300px), 440px); }
           }
         }
 
@@ -1069,31 +1123,56 @@ export default function WhyVideos() {
         }
         .wv-seg.is-filled .wv-seg-fill { transform: scaleX(1); }
 
-        /* ---- reduced motion: static stacked list, no scroll-jacking ---- */
-        .wv-reduced-list {
+        /* ---- swipe fallback: native horizontal scroll-snap row. Used below
+           1024px when WV_MOBILE_MODE === 'swipe', and at any width as the
+           prefers-reduced-motion fallback (see SwipeScene). No JS drag — the
+           browser's own touch/trackpad/wheel scrolling handles it, snapped
+           by the browser itself, nothing to hijack. ---- */
+        .wv-swipe-scene {
           position: relative;
           z-index: 2;
-          width: min(760px, 100%);
-          margin: 32px auto 0;
           display: flex;
           flex-direction: column;
-          gap: 24px;
+          align-items: center;
+          gap: 14px;
+          padding-top: 2.5rem;
+          padding-bottom: 8px;
         }
-        .wv-rcard {
-          background: rgba(255,255,255,0.04);
-          border: 1px solid rgba(255,255,255,0.08);
-          border-radius: 20px;
-          padding: 20px;
+        .wv-swipe-row {
+          display: flex;
+          width: 100%;
+          overflow-x: auto;
+          scroll-snap-type: x mandatory;
+          overscroll-behavior-x: contain;
+          -webkit-overflow-scrolling: touch;
+          touch-action: pan-x pinch-zoom;
+          gap: 16px;
+          padding: 0 7vw;
+          scrollbar-width: none;
+        }
+        .wv-swipe-row::-webkit-scrollbar { display: none; }
+        .wv-swipe-card {
+          flex: 0 0 86vw;
+          max-width: 520px;
+          scroll-snap-align: center;
           display: flex;
           flex-direction: column;
-          gap: 12px;
+          gap: 10px;
+          height: clamp(500px, calc(36svh + 240px), 600px);
         }
-        .wv-rcard .wv-piece-numtitle { display: flex; align-items: baseline; gap: 12px; }
-        .wv-rcard .wv-num { font-size: 40px; margin-bottom: 0; }
-        .wv-rcard .wv-step-title { font-size: 18px; margin: 0; }
-        .wv-frame-reduced { max-width: none; aspect-ratio: 5 / 4; height: auto; }
-        .wv-frame-reduced .wv-media-layer { opacity: 1; }
-        .wv-frame-reduced .wv-media-kenburns { animation: none; }
+        @supports not (height: 1svh) {
+          .wv-swipe-card { height: clamp(500px, calc(36vh + 240px), 600px); }
+        }
+        /* Safety net: at widths where the shared <1024px line-clamp override
+           (below) doesn't apply (desktop-width prefers-reduced-motion), the
+           card text is otherwise unclamped — bound it here so a long "with
+           us" text can never outgrow this card's fixed height. */
+        .wv-swipe-card .wv-card-us p {
+          display: -webkit-box;
+          -webkit-box-orient: vertical;
+          overflow: hidden;
+          -webkit-line-clamp: 4;
+        }
 
         @media (prefers-reduced-motion: reduce) {
           .wv-halo, .wv-gradient-line { animation: none !important; }
