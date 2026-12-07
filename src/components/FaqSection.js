@@ -1,7 +1,5 @@
 import React, { useState } from 'react';
-import { useNavigate } from 'react-router-dom';
 import { faq } from '../data/faq';
-import ArrowButton from './ArrowButton';
 
 function FaqJsonLd() {
   const data = {
@@ -56,7 +54,6 @@ function FaqItem({ item, index, isOpen, onToggle }) {
 }
 
 export default function FaqSection() {
-  const navigate = useNavigate();
   const [openIndex, setOpenIndex] = useState(0);
 
   const toggle = (i) => setOpenIndex((cur) => (cur === i ? null : i));
@@ -76,20 +73,17 @@ export default function FaqSection() {
             <FaqItem key={item.q} item={item} index={i} isOpen={openIndex === i} onToggle={toggle} />
           ))}
         </div>
-
-        <div className="faq-footer-cta">
-          <span className="faq-footer-text">Une autre question?</span>
-          <ArrowButton onClick={() => navigate('/planifier-un-appel')}>
-            Planifier un appel
-          </ArrowButton>
-        </div>
       </div>
 
       <style>{`
         .faq-section {
           position: relative;
           background: #0a0a0a;
-          padding: 110px 60px;
+          /* Bottom padding is larger than the top by exactly the label's own
+             height + margin (measured ~30px), so the space below the last
+             accordion item matches the space above the title — not just
+             above the label — per spec. */
+          padding: 110px 60px 140px;
         }
         .faq-inner {
           position: relative;
@@ -175,21 +169,8 @@ export default function FaqSection() {
           max-width: 760px;
         }
 
-        .faq-footer-cta {
-          display: flex;
-          flex-direction: column;
-          align-items: center;
-          gap: 18px;
-          margin-top: 56px;
-        }
-        .faq-footer-text {
-          font-family: 'DM Sans';
-          font-size: 14px;
-          color: rgba(255,255,255,0.55);
-        }
-
         @media (max-width: 900px) {
-          .faq-section { padding: 64px 20px; }
+          .faq-section { padding: 64px 20px 94px; }
           .faq-question-text { font-size: 14.5px; }
         }
       `}</style>

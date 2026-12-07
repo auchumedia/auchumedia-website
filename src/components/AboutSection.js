@@ -1,7 +1,5 @@
 import React, { useState } from 'react';
-import { useNavigate } from 'react-router-dom';
-import { aboutIntro, aboutPhotos, aboutValues } from '../data/about';
-import ArrowButton from './ArrowButton';
+import { aboutIntro, paragraphs, aboutPhotos } from '../data/about';
 import MediaPlaceholder from './MediaPlaceholder';
 
 const BLUE = '#003DA5';
@@ -28,39 +26,27 @@ function AboutPhoto({ src, caption }) {
 }
 
 export default function AboutSection() {
-  const navigate = useNavigate();
-
   return (
     <section id="a-propos" className="section-pad about-section" style={{ scrollMarginTop: '90px' }}>
       <div className="about-inner">
         <div className="about-label">{aboutIntro.label}</div>
-        <h2 className="about-title">
-          {aboutIntro.titleLines.map((line, i) => (
-            <span key={i} className={line.blue ? 'about-title-blue' : 'about-title-white'}>{line.text}</span>
-          ))}
-        </h2>
-        <p className="about-text">{aboutIntro.text}</p>
 
         <div className="about-grid">
-          <div className="about-photos">
-            {aboutPhotos.map((p) => (
-              <AboutPhoto key={p.caption} src={p.src} caption={p.caption} />
+          <div className="about-text">
+            <h2 className="about-title">
+              {aboutIntro.titleLines.map((line, i) => (
+                <span key={i} className={line.blue ? 'about-title-blue' : 'about-title-white'}>{line.text}</span>
+              ))}
+            </h2>
+            {paragraphs.map((p, i) => (
+              <p className="about-paragraph" key={i}>{p}</p>
             ))}
           </div>
 
-          <div className="about-values">
-            {aboutValues.map((v) => (
-              <div className="about-value" key={v.num}>
-                <div className="about-value-head">
-                  <span className="about-value-num">{v.num}</span>
-                  <h3 className="about-value-title">{v.title}</h3>
-                </div>
-                <p className="about-value-text">{v.text}</p>
-              </div>
+          <div className="about-photos-row">
+            {aboutPhotos.map((p) => (
+              <AboutPhoto key={p.caption} src={p.src} caption={p.caption} />
             ))}
-            <ArrowButton onClick={() => navigate('/planifier-un-appel')} className="about-cta">
-              Planifier un appel
-            </ArrowButton>
           </div>
         </div>
       </div>
@@ -69,7 +55,7 @@ export default function AboutSection() {
         .about-section {
           position: relative;
           background: #ffffff;
-          padding: 110px 60px;
+          padding: 72px 60px;
         }
         .about-inner {
           position: relative;
@@ -85,34 +71,35 @@ export default function AboutSection() {
           color: ${BLUE};
           margin-bottom: 14px;
         }
+
+        .about-grid {
+          display: block;
+        }
+        .about-text {
+          max-width: 620px;
+        }
         .about-title {
           font-family: 'Bebas Neue';
-          font-size: clamp(36px, 5.5vw, 64px);
+          font-size: clamp(32px, 5vw, 56px);
           line-height: 1.05;
           text-transform: uppercase;
-          margin: 0 0 24px;
+          margin: 0 0 20px;
         }
         .about-title-white { color: #0a0a0a; }
         .about-title-blue { color: ${BLUE}; }
-        .about-text {
+        .about-paragraph {
           font-family: 'DM Sans';
-          font-size: 16px;
-          line-height: 1.75;
-          color: rgba(10,10,10,0.6);
-          max-width: 640px;
-          margin: 0 0 56px;
+          font-size: 18px;
+          line-height: 1.7;
+          color: rgba(10,10,10,0.65);
+          margin: 0 0 18px;
         }
+        .about-paragraph:last-child { margin-bottom: 0; }
 
-        .about-grid {
-          display: grid;
-          grid-template-columns: 1fr 1fr;
-          gap: 56px;
-          align-items: start;
-        }
-
-        .about-photos {
+        .about-photos-row {
           display: flex;
           gap: 16px;
+          margin-top: 28px;
         }
         .about-photo-frame {
           position: relative;
@@ -129,44 +116,24 @@ export default function AboutSection() {
           object-fit: cover;
         }
 
-        .about-values {
-          display: flex;
-          flex-direction: column;
-          gap: 32px;
+        @media (min-width: 1024px) {
+          .about-grid {
+            display: grid;
+            grid-template-columns: 1fr auto;
+            gap: 64px;
+            align-items: start;
+          }
+          .about-photos-row {
+            margin-top: 0;
+          }
+          .about-photo-frame {
+            flex: 0 0 220px;
+            width: 220px;
+          }
         }
-        .about-value-head {
-          display: flex;
-          align-items: baseline;
-          gap: 14px;
-          margin-bottom: 8px;
-        }
-        .about-value-num {
-          font-family: 'Bebas Neue';
-          font-size: 32px;
-          line-height: 1;
-          color: ${BLUE};
-        }
-        .about-value-title {
-          font-family: 'DM Sans';
-          font-weight: 700;
-          font-size: 18px;
-          color: #0a0a0a;
-          margin: 0;
-        }
-        .about-value-text {
-          font-family: 'DM Sans';
-          font-size: 14.5px;
-          line-height: 1.65;
-          color: rgba(10,10,10,0.6);
-          margin: 0;
-        }
-        .about-cta { align-self: flex-start; margin-top: 8px; }
 
         @media (max-width: 900px) {
-          .about-section { padding: 64px 20px; }
-          .about-grid { grid-template-columns: 1fr; gap: 36px; }
-          .about-text { margin-bottom: 36px; }
-          .about-value-num { font-size: 28px; }
+          .about-section { padding: 48px 20px; }
         }
       `}</style>
     </section>

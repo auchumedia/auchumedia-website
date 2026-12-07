@@ -17,8 +17,8 @@ export const faq = [
     a: "Pas nécessairement. On s'adapte : toi, ton équipe, tes clients ou les coulisses. On te met à l'aise et on te guide.",
   },
   {
-    q: 'Combien de temps ça prend pour voir des résultats?',
-    a: "La constance est la clé. En général, on voit l'attention et l'engagement augmenter après les premières semaines de publication. Les clients arrivent ensuite avec la communauté.",
+    q: 'Combien de temps avant de voir des résultats?',
+    a: "Dès le premier mois, tu vois déjà les premiers résultats : plus de vues, plus d'engagement, des gens qui commencent à te reconnaître. Les résultats concrets, comme de nouveaux clients et une vraie communauté autour de ton entreprise, arrivent en général autour du 3e mois, quand la constance fait son effet.",
   },
   {
     q: 'Combien ça coûte?',
