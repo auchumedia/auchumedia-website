@@ -157,13 +157,15 @@ const StepPanel = React.forwardRef(function StepPanel({ step, index }, ref) {
         <div className="wv-num">{step.num}</div>
         <h3 className="wv-step-title">{step.title}</h3>
       </div>
-      <div className="wv-piece wv-piece-withus wv-card wv-card-us">
-        <span className="wv-card-label">Avec AuchuMedia</span>
-        <p>{step.withUs}</p>
-      </div>
-      <div className="wv-piece wv-piece-question wv-question">
-        <span className="wv-card-label">La question qu'on se pose</span>
-        <p>« {step.question} »</p>
+      <div className="wv-piece-rightcol">
+        <div className="wv-piece wv-piece-withus wv-card wv-card-us">
+          <span className="wv-card-label">Avec AuchuMedia</span>
+          <p>{step.withUs}</p>
+        </div>
+        <div className="wv-piece wv-piece-question wv-question">
+          <span className="wv-card-label">La question qu'on se pose</span>
+          <p>« {step.question} »</p>
+        </div>
       </div>
     </div>
   );
@@ -478,6 +480,12 @@ export default function WhyVideos() {
           inset: 0;
           display: grid;
           grid-template-columns: ${GRID_COLS};
+          /* Row 1 is pinned to the frame's own rendered height (520px-wide
+             column 2, 5:4 aspect ratio = 416px) as an explicit track, not an
+             auto one — so neither numtitle's centering nor the frame's
+             position can be pulled around by how tall the right column's
+             text happens to be at a given width. */
+          grid-template-rows: 416px;
           column-gap: 40px;
           row-gap: 16px;
           align-content: start;
@@ -486,24 +494,26 @@ export default function WhyVideos() {
           transform: translateZ(0);
           contain: layout paint style;
         }
-
-        /* Invisible spacer matching the frame's own box (same column-2 width,
-           same aspect-ratio) so this grid's row 1 is exactly frame-height —
-           letting wv-piece-numtitle center against the real photo frame
-           instead of an unrelated auto-sized row. */
-        .wv-panel::before {
-          content: '';
-          grid-column: 2;
-          grid-row: 1;
-          width: 100%;
-          max-width: 520px;
-          aspect-ratio: 5 / 4;
-          visibility: hidden;
-          pointer-events: none;
-        }
         .wv-piece-numtitle { grid-column: 1; grid-row: 1; align-self: center; }
-        .wv-piece-withus   { grid-column: 3; grid-row: 1; align-self: start; }
-        .wv-piece-question { grid-column: 3; grid-row: 2; align-self: start; }
+
+        /* Right column: card + question stacked in normal flow (fixed 24px
+           gap), not tied to the shared row-1/row-2 track split used for
+           numtitle/frame centering. Fixed height sized to the longest of
+           the 4 steps' card+gap+question so switching steps never shifts
+           anything; everything stays pinned to the top of this zone. */
+        .wv-piece-rightcol {
+          grid-column: 3;
+          grid-row: 1;
+          align-self: start;
+          display: flex;
+          flex-direction: column;
+          gap: 24px;
+          /* Column 3 narrows as the viewport shrinks toward 1024px, wrapping
+             the card's text onto more lines — this scales the zone's height
+             to match (measured against the longest of the 4 steps at each
+             width), capped at the width where .wv-panels itself caps out. */
+          height: clamp(306px, calc(-95.54vw + 1605px), 627px);
+        }
 
         .wv-num {
           font-family: 'Bebas Neue';
@@ -648,7 +658,7 @@ export default function WhyVideos() {
            the flow; the 4 text panels reflow into a single column below it
            via CSS order, each internally a flex column. ---- */
         @media (max-width: 1023px) {
-          .wv-panel::before { display: none; }
+          .wv-piece-rightcol { display: contents; }
           .wv-header { min-height: auto; }
           .wv-panels {
             display: flex;
