@@ -19,10 +19,11 @@
 // Photo déjà existante pour l'étape 2, à utiliser en remplaçant `media: null`
 // par : { type: 'image', src: 'https://res.cloudinary.com/dr0kwuqqa/image/upload/v1784410798/Capture_d_e%CC%81cran_le_2025-10-03_a%CC%80_11.10.40_v5hyzr.png' }
 
-// Interrupteur pour la mise en page sous 1024px : 'sticky' = scène à défilement
-// piloté (étapes qui changent pendant le scroll, comme sur iPad/ordinateur) ;
-// 'swipe' = rangée horizontale avec scroll-snap, sans aucun scroll-jacking.
-export const WV_MOBILE_MODE = 'sticky';
+// Largeur maximale (inclusive) du mode swipe horizontal (cellulaire). Au-delà
+// (iPad, ordinateur), la scène reste à défilement piloté (MobileScene /
+// StickyScene), inchangée. Remonte à 1023 pour que l'iPad passe au swipe lui
+// aussi si le sticky tremble également sur cet appareil.
+export const WV_SWIPE_MAX_WIDTH = 767;
 
 export const whyVideos = [
   {

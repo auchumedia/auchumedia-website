@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { whyVideos, WV_MOBILE_MODE } from '../data/whyVideos';
+import { whyVideos, WV_SWIPE_MAX_WIDTH } from '../data/whyVideos';
 import MediaPlaceholder from './MediaPlaceholder';
 
 const STEPS = whyVideos.length;
@@ -511,10 +511,13 @@ function MobileScene() {
   );
 }
 
-/* ---------- swipe fallback: horizontal snap row, no sticky, no scroll-jacking.
-   Used below 1024px when WV_MOBILE_MODE === 'swipe', and universally (at any
-   width) as the prefers-reduced-motion fallback — a plain native scroll-snap
-   row has nothing that qualifies as "motion" to reduce. ---------- */
+/* ---------- swipe scene: horizontal scroll-snap row, no sticky, no
+   scroll-jacking, no IntersectionObserver sentinels. Used below
+   WV_SWIPE_MAX_WIDTH (phones), and universally (at any width) as the
+   prefers-reduced-motion fallback. Each card is the exact same content as
+   MobileStep (same frame/numtitle/card/question markup and CSS classes —
+   same visual result), just laid out side by side instead of stacked, and
+   switched by the browser's own scroll-snap instead of opacity. ---------- */
 
 const SwipeStep = React.forwardRef(function SwipeStep({ step, index }, ref) {
   return (
@@ -536,11 +539,23 @@ const SwipeStep = React.forwardRef(function SwipeStep({ step, index }, ref) {
   );
 });
 
-function SwipeScene() {
+function SwipeScene({ reduced }) {
   const rowRef = useRef(null);
   const cardRefs = useRef([]);
   const segRefs = useRef([]);
   const lastActiveRef = useRef(0);
+  const [hintVisible, setHintVisible] = useState(() => {
+    try {
+      return typeof window !== 'undefined' && sessionStorage.getItem('wv-swipe-hint-seen') !== '1';
+    } catch (e) {
+      return true;
+    }
+  });
+
+  const dismissHint = () => {
+    setHintVisible(false);
+    try { sessionStorage.setItem('wv-swipe-hint-seen', '1'); } catch (e) { /* ignore */ }
+  };
 
   useEffect(() => {
     const row = rowRef.current;
@@ -552,36 +567,33 @@ function SwipeScene() {
       segRefs.current.forEach((el, i) => {
         if (el) el.classList.toggle('is-filled', i === idx);
       });
+      dismissHint();
     };
 
-    // Whichever card is most visible inside the row wins — tracked purely
-    // from IntersectionObserver ratios (root: the row itself, since it's the
-    // scrolling element, not the page), never a scroll listener.
-    const ratios = new Array(STEPS).fill(0);
+    // A single observer, root = the row itself (it's the scrolling element,
+    // not the page) — whichever card crosses 60% visible is the active one.
+    // No scroll listener, no setState for the indicators (classList only).
     const observer = new IntersectionObserver((entries) => {
       entries.forEach((entry) => {
-        const idx = Number(entry.target.dataset.index);
-        ratios[idx] = entry.intersectionRatio;
+        if (entry.isIntersecting) {
+          const idx = Number(entry.target.dataset.index);
+          setActive(idx);
+        }
       });
-      let bestIdx = 0;
-      let bestRatio = -1;
-      ratios.forEach((r, i) => {
-        if (r > bestRatio) { bestRatio = r; bestIdx = i; }
-      });
-      setActive(bestIdx);
-    }, { root: row, threshold: [0, 0.25, 0.5, 0.75, 1] });
+    }, { root: row, threshold: 0.6 });
 
     cardRefs.current.forEach((el) => { if (el) observer.observe(el); });
 
     return () => observer.disconnect();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   const goToCard = (i) => {
     const row = rowRef.current;
     const card = cardRefs.current[i];
     if (!row || !card) return;
-    const target = card.offsetLeft - (row.clientWidth - card.clientWidth) / 2;
-    row.scrollTo({ left: target, behavior: 'smooth' });
+    dismissHint();
+    row.scrollTo({ left: card.offsetLeft, behavior: reduced ? 'auto' : 'smooth' });
   };
 
   return (
@@ -608,6 +620,10 @@ function SwipeScene() {
           </button>
         ))}
       </div>
+
+      <span className={`wv-swipe-hint${hintVisible ? '' : ' wv-swipe-hint-hidden'}`} aria-hidden="true">
+        GLISSE →
+      </span>
     </div>
   );
 }
@@ -619,16 +635,27 @@ export default function WhyVideos() {
   const [isMobile, setIsMobile] = useState(
     () => typeof window !== 'undefined' && window.matchMedia('(max-width: 1023px)').matches
   );
+  const [isPhone, setIsPhone] = useState(
+    () => typeof window !== 'undefined' && window.matchMedia(`(max-width: ${WV_SWIPE_MAX_WIDTH}px)`).matches
+  );
 
   useEffect(() => {
     setReduced(window.matchMedia('(prefers-reduced-motion: reduce)').matches);
 
     const mq = window.matchMedia('(max-width: 1023px)');
     setIsMobile(mq.matches);
-    const onChange = (e) => setIsMobile(e.matches);
-    mq.addEventListener('change', onChange);
+    const onMqChange = (e) => setIsMobile(e.matches);
+    mq.addEventListener('change', onMqChange);
 
-    return () => mq.removeEventListener('change', onChange);
+    const phoneMq = window.matchMedia(`(max-width: ${WV_SWIPE_MAX_WIDTH}px)`);
+    setIsPhone(phoneMq.matches);
+    const onPhoneChange = (e) => setIsPhone(e.matches);
+    phoneMq.addEventListener('change', onPhoneChange);
+
+    return () => {
+      mq.removeEventListener('change', onMqChange);
+      phoneMq.removeEventListener('change', onPhoneChange);
+    };
   }, []);
 
   return (
@@ -639,10 +666,10 @@ export default function WhyVideos() {
     >
       <div className="wv-halo" aria-hidden="true" />
 
-      {reduced ? (
-        <SwipeScene />
+      {reduced || isPhone ? (
+        <SwipeScene reduced={reduced} />
       ) : isMobile ? (
-        WV_MOBILE_MODE === 'swipe' ? <SwipeScene /> : <MobileScene />
+        <MobileScene />
       ) : (
         <StickyScene />
       )}
@@ -967,8 +994,8 @@ export default function WhyVideos() {
           .wv-seg { width: 48px; }
         }
 
-        /* iPad: 769–1023px */
-        @media (min-width: 769px) and (max-width: 1023px) {
+        /* iPad: 768–1023px (WV_SWIPE_MAX_WIDTH=767 is the phone/iPad split) */
+        @media (min-width: 768px) and (max-width: 1023px) {
           .wv-section { padding-top: 16px; padding-bottom: 12px; }
           .wv-mframe { height: clamp(260px, 36svh, 360px); }
           @supports not (height: 1svh) {
@@ -976,7 +1003,7 @@ export default function WhyVideos() {
           }
         }
 
-        @media (max-width: 768px) {
+        @media (max-width: 767px) {
           .wv-section { padding-left: 20px; padding-right: 20px; }
           .wv-section { padding-top: 8px; padding-bottom: 8px; }
           .wv-title { font-size: clamp(26px, 8vw, 40px); }
@@ -1123,11 +1150,13 @@ export default function WhyVideos() {
         }
         .wv-seg.is-filled .wv-seg-fill { transform: scaleX(1); }
 
-        /* ---- swipe fallback: native horizontal scroll-snap row. Used below
-           1024px when WV_MOBILE_MODE === 'swipe', and at any width as the
-           prefers-reduced-motion fallback (see SwipeScene). No JS drag — the
-           browser's own touch/trackpad/wheel scrolling handles it, snapped
-           by the browser itself, nothing to hijack. ---- */
+        /* ---- swipe scene: native horizontal scroll-snap row, no sticky, no
+           scroll-jacking. Used below WV_SWIPE_MAX_WIDTH (phones), and at any
+           width as the prefers-reduced-motion fallback. No JS drag, no
+           fade transition between steps — the browser's own touch/trackpad
+           scrolling plus CSS scroll-snap does the whole job; nothing here is
+           an IntersectionObserver sentinel or a sticky-positioned element,
+           so there is nothing left that could stutter. ---- */
         .wv-swipe-scene {
           position: relative;
           z-index: 2;
@@ -1145,16 +1174,20 @@ export default function WhyVideos() {
           scroll-snap-type: x mandatory;
           overscroll-behavior-x: contain;
           -webkit-overflow-scrolling: touch;
-          touch-action: pan-x pinch-zoom;
-          gap: 16px;
-          padding: 0 7vw;
+          /* pan-x: the row claims the horizontal drag for its own snap-
+             scroll. pan-y: explicitly left allowed (not omitted) so a touch
+             starting on the row is still free to scroll the page vertically
+             — the row has no vertical overflow to consume that gesture with,
+             so the browser resolves it against the document as normal. */
+          touch-action: pan-x pan-y;
           scrollbar-width: none;
         }
         .wv-swipe-row::-webkit-scrollbar { display: none; }
         .wv-swipe-card {
-          flex: 0 0 86vw;
-          max-width: 520px;
-          scroll-snap-align: center;
+          flex: 0 0 100%;
+          width: 100%;
+          scroll-snap-align: start;
+          scroll-snap-stop: always;
           display: flex;
           flex-direction: column;
           gap: 10px;
@@ -1172,6 +1205,20 @@ export default function WhyVideos() {
           -webkit-box-orient: vertical;
           overflow: hidden;
           -webkit-line-clamp: 4;
+        }
+        .wv-swipe-hint {
+          font-family: 'DM Sans';
+          font-size: 11px;
+          font-weight: 700;
+          letter-spacing: 0.14em;
+          text-transform: uppercase;
+          color: rgba(255,255,255,0.35);
+          transition: opacity 0.4s ease;
+          opacity: 1;
+        }
+        .wv-swipe-hint-hidden {
+          opacity: 0;
+          pointer-events: none;
         }
 
         @media (prefers-reduced-motion: reduce) {
