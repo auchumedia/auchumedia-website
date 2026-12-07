@@ -1,6 +1,8 @@
 // Témoignages clients — contenu temporaire, à remplacer au fil des mandats.
 // video (optionnel): URL .mp4 (ex. Cloudinary) — si vide, la carte reste texte seulement.
 // poster (optionnel): image de vignette 9:16 affichée avant la lecture de la vidéo.
+// source (optionnel): 'google' affiche la mention "Avis Google" + 5 étoiles bleues
+//   dans la carte ; 'video' (ou absent) garde le rendu actuel.
 export const testimonials = [
   {
     id: 'cardinal',
@@ -9,6 +11,7 @@ export const testimonials = [
     titre: 'Directeur général, Cardinal Asphalte',
     video: '',
     poster: '',
+    source: '',
   },
   {
     id: 'norcan',
@@ -17,6 +20,7 @@ export const testimonials = [
     titre: 'Directrice marketing, Nor-Can',
     video: '',
     poster: '',
+    source: '',
   },
   {
     id: 'remax',
@@ -25,5 +29,6 @@ export const testimonials = [
     titre: 'Courtier immobilier, RE/MAX',
     video: '',
     poster: '',
+    source: '',
   },
 ];

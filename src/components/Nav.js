@@ -1,17 +1,25 @@
-import React, { useState, useEffect } from 'react';
-import { useNavigate, Link } from 'react-router-dom';
+import React, { useState, useEffect, useRef } from 'react';
+import { useNavigate, useLocation, Link } from 'react-router-dom';
 
 const BLUE = '#003DA5';
 
 const NAV_LINKS = [
   { id: 'clients', label: 'Nos clients' },
   { id: 'approche', label: 'Notre approche' },
+  { id: 'avis', label: 'Avis' },
+  { id: 'a-propos', label: 'À propos' },
+  { id: 'faq', label: 'FAQ' },
 ];
 
 export function Nav() {
   const navigate = useNavigate();
+  const location = useLocation();
+  const isHome = location.pathname === '/';
+
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
+  const overlayRef = useRef(null);
+  const linkRefs = useRef([]);
 
   useEffect(() => {
     let raf = null;
@@ -36,10 +44,74 @@ export function Nav() {
     return () => { document.body.style.overflow = ''; };
   }, [mobileOpen]);
 
+  // Close on Escape while the mobile panel is open.
+  useEffect(() => {
+    if (!mobileOpen) return undefined;
+    const onKeyDown = (e) => { if (e.key === 'Escape') setMobileOpen(false); };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [mobileOpen]);
+
+  // Discreet active-link highlight: one IntersectionObserver over the 5
+  // anchored sections, toggling a class directly via refs — no scroll
+  // listener, no setState per scroll frame.
+  useEffect(() => {
+    if (!isHome) return undefined;
+    const targets = NAV_LINKS
+      .map((l) => document.getElementById(l.id))
+      .filter(Boolean);
+    if (targets.length === 0) return undefined;
+
+    const setActiveId = (id) => {
+      linkRefs.current.forEach((el) => {
+        if (el) el.classList.toggle('is-active', el.dataset.navid === id);
+      });
+    };
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) setActiveId(entry.target.id);
+      });
+    }, { root: null, rootMargin: '-45% 0px -50% 0px', threshold: 0 });
+
+    targets.forEach((el) => observer.observe(el));
+    return () => observer.disconnect();
+  }, [isHome]);
+
   const goToSection = (id) => {
     setMobileOpen(false);
+    if (!isHome) {
+      navigate(`/#${id}`);
+      return;
+    }
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const el = document.getElementById(id);
-    if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    if (el) el.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'start' });
+  };
+
+  const renderLink = (l, i, variant) => {
+    const props = {
+      key: l.id,
+      ref: (el) => { linkRefs.current[i + (variant === 'mobile' ? NAV_LINKS.length : 0)] = el; },
+      'data-navid': l.id,
+      className: `nav-link nav-link-${variant}`,
+    };
+    if (isHome) {
+      return (
+        <a {...props} href={`#${l.id}`} onClick={(e) => { e.preventDefault(); goToSection(l.id); }}>
+          {l.label}
+        </a>
+      );
+    }
+    return (
+      <Link {...props} to={`/#${l.id}`} onClick={() => setMobileOpen(false)}>
+        {l.label}
+      </Link>
+    );
+  };
+
+  const onOverlayClick = (e) => {
+    if (e.target === overlayRef.current) setMobileOpen(false);
   };
 
   return (
@@ -61,19 +133,9 @@ export function Nav() {
 
         <div className="pill-nav-center" style={{
           position: 'absolute', left: '50%', transform: 'translateX(-50%)',
-          display: 'flex', alignItems: 'center', gap: '32px',
+          display: 'flex', alignItems: 'center', gap: '26px',
         }}>
-          {NAV_LINKS.map(l => (
-            <a key={l.id} href={`#${l.id}`} onClick={(e) => { e.preventDefault(); goToSection(l.id); }} style={{
-              fontFamily: "'DM Sans'", fontSize: '12px', fontWeight: 700, letterSpacing: '0.08em', textTransform: 'uppercase',
-              color: 'rgba(255,255,255,0.7)', transition: 'color 0.2s',
-            }}
-              onMouseEnter={e => e.currentTarget.style.color = '#fff'}
-              onMouseLeave={e => e.currentTarget.style.color = 'rgba(255,255,255,0.7)'}
-            >
-              {l.label}
-            </a>
-          ))}
+          {NAV_LINKS.map((l, i) => renderLink(l, i, 'desktop'))}
         </div>
 
         <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexShrink: 0 }}>
@@ -92,7 +154,7 @@ export function Nav() {
             </span>
           </button>
 
-          <button onClick={() => setMobileOpen(o => !o)} className="pill-hamburger" aria-label="Menu" style={{
+          <button onClick={() => setMobileOpen((o) => !o)} className="pill-hamburger" aria-label="Menu" aria-expanded={mobileOpen} style={{
             display: 'none', flexDirection: 'column', gap: '5px', background: 'none', border: 'none',
             cursor: 'pointer', padding: '10px', flexShrink: 0,
           }}>
@@ -102,20 +164,19 @@ export function Nav() {
         </div>
       </nav>
 
-      <div className="pill-nav-overlay" style={{
-        position: 'fixed', inset: 0, zIndex: 600, background: '#0a0a0a',
-        display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: '30px',
-        opacity: mobileOpen ? 1 : 0, visibility: mobileOpen ? 'visible' : 'hidden',
-        transform: mobileOpen ? 'none' : 'translateY(-16px)',
-        transition: 'opacity 0.3s ease, transform 0.3s ease, visibility 0.3s',
-      }}>
-        {NAV_LINKS.map(l => (
-          <a key={l.id} href={`#${l.id}`} onClick={(e) => { e.preventDefault(); goToSection(l.id); }} style={{
-            fontFamily: "'Bebas Neue'", fontSize: '36px', color: '#fff', textTransform: 'uppercase', letterSpacing: '0.02em',
-          }}>
-            {l.label}
-          </a>
-        ))}
+      <div
+        ref={overlayRef}
+        className="pill-nav-overlay"
+        onClick={onOverlayClick}
+        style={{
+          position: 'fixed', inset: 0, zIndex: 600, background: '#0a0a0a',
+          display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: '30px',
+          opacity: mobileOpen ? 1 : 0, visibility: mobileOpen ? 'visible' : 'hidden',
+          transform: mobileOpen ? 'none' : 'translateY(-16px)',
+          transition: 'opacity 0.3s ease, transform 0.3s ease, visibility 0.3s',
+        }}
+      >
+        {NAV_LINKS.map((l, i) => renderLink(l, i, 'mobile'))}
         <button onClick={() => { setMobileOpen(false); navigate('/planifier-un-appel'); }} style={{
           marginTop: '14px', fontFamily: "'DM Sans'", fontSize: '13px', fontWeight: 700, letterSpacing: '0.08em', textTransform: 'uppercase',
           color: '#fff', background: BLUE, border: 'none', padding: '16px 30px', borderRadius: '999px', cursor: 'pointer',
@@ -125,7 +186,32 @@ export function Nav() {
       </div>
 
       <style>{`
-        @media (max-width: 768px) {
+        .nav-link {
+          font-family: 'DM Sans';
+          font-weight: 700;
+          text-transform: uppercase;
+          color: rgba(255,255,255,0.7);
+          transition: color 0.2s;
+        }
+        .nav-link:hover { color: #fff; }
+        .nav-link.is-active { color: #fff; }
+        .nav-link-desktop {
+          font-size: 12px;
+          letter-spacing: 0.08em;
+          white-space: nowrap;
+        }
+        .nav-link-mobile {
+          font-family: 'Bebas Neue';
+          font-size: 36px;
+          letter-spacing: 0.02em;
+        }
+
+        /* 5 links need more room than the pill nav has before the centered
+           block (absolutely positioned, independent of the logo/CTA's flex
+           flow) starts overlapping the "Planifier un appel" button — verified
+           empirically, overlap begins under ~865px. 900px matches this
+           project's other desktop/mobile breakpoints. */
+        @media (max-width: 900px) {
           .pill-nav-center { display: none !important; }
           .pill-hamburger { display: flex !important; }
         }

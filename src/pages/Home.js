@@ -9,8 +9,10 @@ import StatsBlock from '../components/StatsBlock';
 import ComparisonTable from '../components/ComparisonTable';
 import WhyVideos from '../components/WhyVideos';
 import Testimonials from '../components/Testimonials';
+import AboutSection from '../components/AboutSection';
+import FaqSection from '../components/FaqSection';
+import Footer from '../components/Footer';
 
-const BLUE = '#003DA5';
 const BLACK = '#0a0a0a';
 
 /* ---------- Shared hooks / helpers ---------- */
@@ -43,11 +45,6 @@ function FadeIn({ children, delay = 0, direction = 'up' }) {
     </div>
   );
 }
-
-const scrollTo = (id) => {
-  const el = document.getElementById(id);
-  if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
-};
 
 /* ---------- Hero ---------- */
 
@@ -156,121 +153,25 @@ function NotreApproche() {
   );
 }
 
-/* ---------- CTA finale ---------- */
-
-function CtaFinale() {
-  const navigate = useNavigate();
-  return (
-    <section className="cta-finale section-pad" style={{ padding: '140px 60px', paddingBottom: '100px', textAlign: 'center', position: 'relative' }}>
-      <FadeIn>
-        <h2 style={{ fontFamily: "'Bebas Neue'", color: '#fff', fontSize: 'clamp(36px, 6vw, 72px)', lineHeight: 1.05, margin: '0 0 24px', textTransform: 'uppercase' }}>
-          Prêts à transformer<br />votre marketing en revenus?
-        </h2>
-        <p style={{ fontFamily: "'DM Sans'", fontSize: '16px', color: 'rgba(255,255,255,0.8)', margin: '0 0 44px' }}>
-          2 spots disponibles. Les mandats se font rares.
-        </p>
-        <div style={{ display: 'flex', gap: '16px', flexWrap: 'wrap', justifyContent: 'center' }}>
-          <button onClick={() => navigate('/planifier-un-appel')} style={{
-            fontFamily: "'DM Sans'", fontSize: '12px', fontWeight: 700, letterSpacing: '0.08em', textTransform: 'uppercase',
-            color: BLUE, background: '#fff', border: '1px solid #fff', padding: '16px 32px', borderRadius: '6px',
-            cursor: 'pointer', transition: 'opacity 0.2s',
-          }}
-            onMouseEnter={e => e.currentTarget.style.opacity = '0.85'}
-            onMouseLeave={e => e.currentTarget.style.opacity = '1'}
-          >
-            Planifier un appel →
-          </button>
-          <button onClick={() => scrollTo('clients')} style={{
-            fontFamily: "'DM Sans'", fontSize: '12px', fontWeight: 700, letterSpacing: '0.08em', textTransform: 'uppercase',
-            color: '#fff', background: 'transparent', border: '1px solid #fff', padding: '16px 32px', borderRadius: '6px',
-            cursor: 'pointer', transition: 'all 0.2s',
-          }}
-            onMouseEnter={e => { e.currentTarget.style.background = '#fff'; e.currentTarget.style.color = BLUE; }}
-            onMouseLeave={e => { e.currentTarget.style.background = 'transparent'; e.currentTarget.style.color = '#fff'; }}
-          >
-            Voir nos clients →
-          </button>
-        </div>
-      </FadeIn>
-
-      <div style={{
-        position: 'absolute',
-        bottom: 0, left: 0, right: 0,
-        height: '150px',
-        background: 'linear-gradient(to bottom, transparent, #ffffff)',
-        pointerEvents: 'none',
-      }} />
-    </section>
-  );
-}
-
-/* ---------- Footer ---------- */
-
-const FOOTER_NAV = [
-  { label: 'Nos clients', action: 'scroll', target: 'clients' },
-  { label: 'Notre approche', action: 'scroll', target: 'approche' },
-  { label: 'Planifier un appel', action: 'navigate', target: '/planifier-un-appel' },
-];
-
-function Footer() {
-  const navigate = useNavigate();
-
-  return (
-    <footer style={{ background: '#ffffff', padding: '60px 60px 40px', marginTop: 0 }}>
-      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: '48px', flexWrap: 'wrap', gap: '32px' }}>
-        <div>
-          <img src="/Copie de AUCHU.png.png" alt="AuchuMedia" style={{ height: '24px', filter: 'invert(1)', marginBottom: '16px' }} />
-          <p style={{ fontSize: '13px', color: '#0a0a0a', maxWidth: '280px', lineHeight: 1.6 }}>
-            L'attention se mérite. On sait comment l'obtenir.
-          </p>
-        </div>
-
-        <div style={{ display: 'flex', gap: '40px', flexWrap: 'wrap' }}>
-          <div>
-            <div style={{ fontSize: '10px', fontWeight: 700, letterSpacing: '0.15em', textTransform: 'uppercase', color: '#0a0a0a', marginBottom: '16px' }}>Navigation</div>
-            {FOOTER_NAV.map(link => (
-              <div
-                key={link.label}
-                onClick={() => link.action === 'scroll' ? scrollTo(link.target) : navigate(link.target)}
-                style={{ fontSize: '13px', color: 'rgba(0,0,0,0.5)', marginBottom: '10px', cursor: 'pointer' }}
-              >
-                {link.label}
-              </div>
-            ))}
-          </div>
-
-          <div>
-            <div style={{ fontSize: '10px', fontWeight: 700, letterSpacing: '0.15em', textTransform: 'uppercase', color: '#0a0a0a', marginBottom: '16px' }}>Contact</div>
-            <a href="mailto:raphael@auchumedia.com" style={{ fontSize: '13px', color: 'rgba(0,0,0,0.5)', display: 'block', marginBottom: '10px', textDecoration: 'none' }}>raphael@auchumedia.com</a>
-            <div style={{ display: 'flex', gap: '12px', marginTop: '16px' }}>
-              <a href="https://instagram.com/auchumedia" target="_blank" rel="noreferrer">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
-                  <rect x="2" y="2" width="20" height="20" rx="5" stroke={BLUE} strokeWidth="2" />
-                  <circle cx="12" cy="12" r="4" stroke={BLUE} strokeWidth="2" />
-                  <circle cx="17.5" cy="6.5" r="1" fill={BLUE} />
-                </svg>
-              </a>
-              <a href="https://tiktok.com/@auchumedia" target="_blank" rel="noreferrer">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
-                  <path d="M9 12a4 4 0 1 0 4 4V4a5 5 0 0 0 5 5" stroke={BLUE} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
-                </svg>
-              </a>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <div style={{ borderTop: '0.5px solid rgba(0,0,0,0.08)', paddingTop: '24px', display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '12px' }}>
-        <span style={{ fontSize: '12px', color: 'rgba(0,0,0,0.5)' }}>© 2026 AuchuMedia Inc. Tous droits réservés.</span>
-        <span style={{ fontSize: '12px', color: 'rgba(0,0,0,0.5)' }}>Montréal, Québec</span>
-      </div>
-    </footer>
-  );
-}
-
 /* ---------- Home ---------- */
 
+// Depuis une autre page, les liens du menu/pied de page pointent vers
+// "/#ancre" (ex: /#faq). Ce hook fait défiler jusqu'à cette ancre une fois
+// la page d'accueil montée (les sections existent alors dans le DOM).
+function useScrollToHashOnMount() {
+  useEffect(() => {
+    const { hash } = window.location;
+    if (!hash) return;
+    const id = hash.slice(1);
+    const el = document.getElementById(id);
+    if (!el) return;
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    el.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'start' });
+  }, []);
+}
+
 export default function Home() {
+  useScrollToHashOnMount();
   return (
     <div style={{ background: '#ffffff', overflowX: 'clip', overflowY: 'visible' }}>
       <Nav />
@@ -280,7 +181,8 @@ export default function Home() {
       <NotreApproche />
       <WhyVideos />
       <Testimonials />
-      <CtaFinale />
+      <AboutSection />
+      <FaqSection />
       <Footer />
 
       <style>{`
@@ -362,17 +264,6 @@ export default function Home() {
         }
         @media (prefers-reduced-motion: reduce) {
           .approche-halo, .approche-gradient-line { animation: none !important; }
-        }
-
-        @keyframes ctaGradient {
-          0% { background-position: 0% 50%; }
-          50% { background-position: 100% 50%; }
-          100% { background-position: 0% 50%; }
-        }
-        .cta-finale {
-          background: linear-gradient(120deg, #003DA5, #0050d6, #002d7a, #003DA5);
-          background-size: 300% 300%;
-          animation: ctaGradient 12s ease infinite;
         }
 
         .testimonial-card { animation: wordFadeIn 0.5s ease; }

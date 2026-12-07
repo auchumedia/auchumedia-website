@@ -61,7 +61,14 @@ function TestimonialCard({ t, index, reveal, reduced, isPlaying, onPlay }) {
         </div>
       )}
       <div className="testi-quote-mark" aria-hidden="true">“</div>
-      <div className="testi-stars" aria-hidden="true">★★★★★</div>
+      {t.source === 'google' ? (
+        <div className="testi-google-badge">
+          <span className="testi-google-stars" aria-hidden="true">★★★★★</span>
+          <span className="testi-google-label">Avis Google</span>
+        </div>
+      ) : (
+        <div className="testi-stars" aria-hidden="true">★★★★★</div>
+      )}
       <p className="testi-texte">"{t.texte}"</p>
       <div className="testi-footer">
         <span className="testi-avatar" aria-hidden="true">{initials(t.nom)}</span>
@@ -214,12 +221,12 @@ export default function Testimonials() {
   };
 
   return (
-    <section id="temoignages" className="section-pad testi-section">
+    <section id="avis" className="section-pad testi-section" style={{ scrollMarginTop: '90px' }}>
       <div className="testi-halo" aria-hidden="true" />
 
       <div className="testi-inner">
         <div ref={headerRef} className={`testi-header ${headerIn || reduced ? 'is-in' : ''}`}>
-          <div className="testi-label">Ils parlent de nous</div>
+          <div className="testi-label">AVIS</div>
           <h2 className="testi-title">
             <span className="testi-title-white">Ce que nos clients </span>
             <span className="testi-gradient-line">Disent.</span>
@@ -441,6 +448,25 @@ export default function Testimonials() {
           font-size: 13px;
           letter-spacing: 2px;
           margin-bottom: 12px;
+        }
+        .testi-google-badge {
+          display: flex;
+          align-items: center;
+          gap: 8px;
+          margin-bottom: 12px;
+        }
+        .testi-google-stars {
+          color: #6fa0ff;
+          font-size: 13px;
+          letter-spacing: 2px;
+        }
+        .testi-google-label {
+          font-family: 'DM Sans';
+          font-size: 11px;
+          font-weight: 700;
+          letter-spacing: 0.06em;
+          text-transform: uppercase;
+          color: rgba(255,255,255,0.45);
         }
         .testi-texte {
           font-family: 'DM Sans';

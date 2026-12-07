@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { Nav } from '../components/Nav';
+import Footer from '../components/Footer';
 
 const BLUE = '#003DA5';
 const BLACK = '#0a0a0a';
@@ -306,6 +307,8 @@ export default function PlanifierAppel() {
           </div>
         </div>
       </div>
+
+      <Footer />
 
       <style>{`
         @keyframes stepFadeIn {
