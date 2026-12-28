@@ -84,15 +84,35 @@ function NotreApproche() {
 // Depuis une autre page, les liens du menu/pied de page pointent vers
 // "/#ancre" (ex: /#faq). Ce hook fait défiler jusqu'à cette ancre une fois
 // la page d'accueil montée (les sections existent alors dans le DOM).
+//
+// Toujours en "auto" (jamais "smooth") pour ce saut initial : tant que les
+// images/polices de toutes les sections au-dessus de la cible n'ont pas fini
+// de charger, leur hauteur peut encore bouger pendant l'animation d'un
+// scroll "smooth", qui vise une position fixe calculée au départ — ce qui
+// fait atterrir le scroll au mauvais endroit une fois l'animation terminée.
+// Un saut instantané, refait après document.fonts.ready puis après l'événement
+// "load", corrige toute dérive (le swap Bebas Neue/DM Sans change assez la
+// hauteur des titres pour décaler les ancres plus basses sur la page) sans
+// jamais avoir à "rattraper" une cible qui bouge pendant une animation.
 function useScrollToHashOnMount() {
   useEffect(() => {
     const { hash } = window.location;
-    if (!hash) return;
+    if (!hash) return undefined;
     const id = hash.slice(1);
-    const el = document.getElementById(id);
-    if (!el) return;
-    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    el.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'start' });
+    let cancelled = false;
+
+    const jump = () => {
+      const el = document.getElementById(id);
+      if (el) el.scrollIntoView({ behavior: 'auto', block: 'start' });
+    };
+
+    jump();
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(() => { if (!cancelled) jump(); });
+    }
+    if (document.readyState === 'complete') return undefined;
+    window.addEventListener('load', jump);
+    return () => { cancelled = true; window.removeEventListener('load', jump); };
   }, []);
 }
 
