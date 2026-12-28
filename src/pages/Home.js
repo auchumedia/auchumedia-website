@@ -8,6 +8,7 @@ import FanShowcase from '../components/FanShowcase';
 import StatsBlock from '../components/StatsBlock';
 import ComparisonTable from '../components/ComparisonTable';
 import WhyVideos from '../components/WhyVideos';
+import ForfaitsSection from '../components/ForfaitsSection';
 import Testimonials from '../components/Testimonials';
 import AboutSection from '../components/AboutSection';
 import FaqSection from '../components/FaqSection';
@@ -180,6 +181,7 @@ export default function Home() {
       <StatsBlock />
       <NotreApproche />
       <WhyVideos />
+      <ForfaitsSection />
       <Testimonials />
       <AboutSection />
       <FaqSection />

@@ -6,6 +6,7 @@ const BLUE = '#003DA5';
 const NAV_LINKS = [
   { id: 'clients', label: 'Nos clients' },
   { id: 'approche', label: 'Notre approche' },
+  { id: 'forfaits', label: 'Forfaits' },
   { id: 'avis', label: 'Avis' },
   { id: 'a-propos', label: 'À propos' },
   { id: 'faq', label: 'FAQ' },

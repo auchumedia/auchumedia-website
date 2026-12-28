@@ -11,7 +11,7 @@ export const aboutIntro = {
 export const paragraphs = [
   "Je m'appelle Raphaël, et avec mon partenaire Benjamin, on a fondé AuchuMedia à Montréal avec une conviction : les gens ne suivent pas des publicités, ils suivent des gens.",
   "Notre expertise, c'est de raconter l'histoire d'une entreprise en vidéo pour qu'on s'y attache. On a travaillé avec des équipes immobilières, des entreprises de construction et des restaurants, et on a appris ce qui fait vraiment réagir : du vrai, des visages et une histoire.",
-  "On fait tout nous-mêmes, du premier brainstorming à la publication. C'est nous que tu rencontres, nous qui tournons et nous qui montons.",
+  "On est derrière chaque projet. Selon le forfait, on tourne nous-mêmes sur le terrain ou notre équipe le fait pour nous, mais c'est toujours nous qui menons la stratégie et qui gardons un oeil sur chaque vidéo.",
 ];
 
 // src prévu: public/about/raphael.jpg, public/about/benjamin.jpg.

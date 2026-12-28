@@ -3,11 +3,11 @@ import React, { useEffect, useRef, useState } from 'react';
 const BLUE = '#003DA5';
 
 const ROWS = [
-  { critere: 'Le volume', classique: '10 à 20 vidéos par mois, produites à la chaîne', auchu: '4 vidéos/mois par client, pensées une à une' },
+  { critere: 'Le volume', classique: '10 à 20 vidéos par mois, produites à la chaîne', auchu: '4 à 8 vidéos/mois, selon le forfait, pensées une à une' },
   { critere: 'Le contenu', classique: 'Contenu générique, recopié sur les tendances', auchu: 'Storytelling propre à ta marque et à ton histoire' },
   { critere: 'Le format', classique: 'Vidéos isolées, sans fil conducteur', auchu: "Séries d'épisodes qui font revenir ton audience" },
   { critere: "L'objectif", classique: 'Publier pour publier', auchu: "Chaque vidéo a un but : capter l'attention, bâtir la confiance, convertir" },
-  { critere: "L'équipe", classique: 'Un junior sur ton compte, un interlocuteur qui change', auchu: 'Raphaël et Benjamin directement sur ton mandat' },
+  { critere: "L'équipe", classique: 'Un junior sur ton compte, un interlocuteur qui change', auchu: 'Raphaël et Benjamin à la stratégie, une équipe dédiée au tournage et au montage' },
 ];
 
 function Check({ delay = 0 }) {

@@ -4,6 +4,7 @@ import { useLocation, Link } from 'react-router-dom';
 const FOOTER_NAV = [
   { id: 'clients', label: 'Nos clients' },
   { id: 'approche', label: 'Notre approche' },
+  { id: 'forfaits', label: 'Forfaits' },
   { id: 'avis', label: 'Avis' },
   { id: 'a-propos', label: 'À propos' },
   { id: 'faq', label: 'FAQ' },

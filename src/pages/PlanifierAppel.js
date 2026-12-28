@@ -14,6 +14,7 @@ const OBJECTIFS = [
   { value: 'exploration', titre: 'Je ne sais pas encore', desc: "J'explore mes options" },
 ];
 
+const FORFAIT_OPTIONS = ['Je ne sais pas encore', 'Signature', 'Créateur'];
 const GESTION_OPTIONS = ['Personne', 'Moi-même', 'Un employé interne', 'Une autre agence', 'Un freelance'];
 const CONTENU_OPTIONS = ['Aucun contenu', 'Photos seulement', 'Vidéos courtes (Reels/TikTok)', 'Un mélange de tout', 'Du contenu promotionnel seulement'];
 const REVENUS_OPTIONS = ['Moins de 500K$', '500K$ à 1M$', '1M$ à 5M$', '5M$ et plus'];
@@ -56,6 +57,7 @@ export default function PlanifierAppel() {
   const [error, setError] = useState(false);
   const [form, setForm] = useState({
     objectif: '',
+    forfait: 'Je ne sais pas encore',
     gestionReseaux: '', typeContenu: '',
     entreprise: '', siteWeb: '', industrie: '', revenus: '',
     projetDescription: '', quandCommencer: '',
@@ -208,6 +210,10 @@ export default function PlanifierAppel() {
                     <select value={form.typeContenu} onChange={e => set('typeContenu', e.target.value)} style={inputStyle}>
                       <option value="">Sélectionner</option>
                       {CONTENU_OPTIONS.map(o => <option key={o} value={o}>{o}</option>)}
+                    </select>
+                    <label style={labelStyle}>Quel forfait t'intéresse ?</label>
+                    <select value={form.forfait} onChange={e => set('forfait', e.target.value)} style={inputStyle}>
+                      {FORFAIT_OPTIONS.map(o => <option key={o} value={o}>{o}</option>)}
                     </select>
                   </StepWrapper>
                 )}
