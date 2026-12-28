@@ -1,7 +1,9 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { testimonials } from '../data/testimonials';
+import { testimonials, googleNote } from '../data/testimonials';
+import useReveal from '../hooks/useReveal';
 
 const FLICK_THRESHOLD = 0.35; // px/ms
+const HAS_GOOGLE_REVIEWS = testimonials.some((t) => t.source === 'google');
 
 function initials(nom) {
   return nom
@@ -13,17 +15,26 @@ function initials(nom) {
     .toUpperCase();
 }
 
+function GoogleG() {
+  return (
+    <svg className="testi-google-g" width="16" height="16" viewBox="0 0 48 48" aria-hidden="true">
+      <path fill="#4285F4" d="M45.1 24.5c0-1.6-.1-3.1-.4-4.6H24v9h11.8c-.5 2.8-2.1 5.1-4.4 6.7v5.5h7.1c4.2-3.8 6.6-9.5 6.6-16.6z" />
+      <path fill="#34A853" d="M24 46c6 0 10.9-2 14.6-5.3l-7.1-5.5c-2 1.3-4.5 2.1-7.5 2.1-5.8 0-10.6-3.9-12.4-9.1H4.3v5.7C8 41.5 15.4 46 24 46z" />
+      <path fill="#FBBC05" d="M11.6 28.2c-.5-1.3-.7-2.7-.7-4.2s.3-2.9.7-4.2v-5.7H4.3C2.8 17 2 20.4 2 24s.8 7 2.3 9.9l7.3-5.7z" />
+      <path fill="#EA4335" d="M24 10.7c3.3 0 6.2 1.1 8.5 3.3l6.3-6.3C34.9 4.1 30 2 24 2 15.4 2 8 6.5 4.3 14.1l7.3 5.7c1.8-5.2 6.6-9.1 12.4-9.1z" />
+    </svg>
+  );
+}
+
 function TestimonialCard({ t, index, reveal, reduced, isPlaying, onPlay }) {
   const [revealed, setRevealed] = useState(false);
-  const [settled, setSettled] = useState(false);
   const videoRef = useRef(null);
 
   useEffect(() => {
     if (!reveal) return undefined;
-    if (reduced) { setRevealed(true); setSettled(true); return undefined; }
-    const t1 = setTimeout(() => setRevealed(true), index * 120);
-    const t2 = setTimeout(() => setSettled(true), index * 120 + 750);
-    return () => { clearTimeout(t1); clearTimeout(t2); };
+    if (reduced) { setRevealed(true); return undefined; }
+    const t1 = setTimeout(() => setRevealed(true), index * 100);
+    return () => clearTimeout(t1);
   }, [reveal, reduced, index]);
 
   useEffect(() => {
@@ -31,9 +42,10 @@ function TestimonialCard({ t, index, reveal, reduced, isPlaying, onPlay }) {
   }, [isPlaying]);
 
   const hasVideo = Boolean(t.video);
+  const isGoogle = t.source === 'google';
 
   return (
-    <article className={`testi-card ${revealed ? 'is-in' : ''} ${settled ? 'is-settled' : ''}`}>
+    <article className={`testi-card carte reveal ${revealed ? 'is-in' : ''}`}>
       {hasVideo && (
         <div className="testi-video-wrap">
           {isPlaying ? (
@@ -60,14 +72,11 @@ function TestimonialCard({ t, index, reveal, reduced, isPlaying, onPlay }) {
           )}
         </div>
       )}
-      <div className="testi-quote-mark" aria-hidden="true">“</div>
-      {t.source === 'google' ? (
+      {isGoogle && (
         <div className="testi-google-badge">
+          <GoogleG />
           <span className="testi-google-stars" aria-hidden="true">★★★★★</span>
-          <span className="testi-google-label">Avis Google</span>
         </div>
-      ) : (
-        <div className="testi-stars" aria-hidden="true">★★★★★</div>
       )}
       <p className="testi-texte">"{t.texte}"</p>
       <div className="testi-footer">
@@ -82,14 +91,13 @@ function TestimonialCard({ t, index, reveal, reduced, isPlaying, onPlay }) {
 }
 
 export default function Testimonials() {
-  const headerRef = useRef(null);
+  const [headerRef, headerIn] = useReveal(0.2);
   const trackRef = useRef(null);
   const dragRef = useRef({
     dragging: false, moved: false, suppressClick: false,
     startX: 0, startScrollLeft: 0, lastX: 0, lastT: 0, velocity: 0,
   });
 
-  const [headerIn, setHeaderIn] = useState(false);
   const [cardsIn, setCardsIn] = useState(false);
   const [activeIndex, setActiveIndex] = useState(0);
   const [playingId, setPlayingId] = useState(null);
@@ -100,14 +108,8 @@ export default function Testimonials() {
   }, []);
 
   useEffect(() => {
-    const el = headerRef.current;
-    if (!el) return undefined;
-    const obs = new IntersectionObserver(([entry]) => {
-      if (entry.isIntersecting) { setHeaderIn(true); setCardsIn(true); obs.disconnect(); }
-    }, { threshold: 0.2 });
-    obs.observe(el);
-    return () => obs.disconnect();
-  }, []);
+    if (headerIn) setCardsIn(true);
+  }, [headerIn]);
 
   useEffect(() => {
     const el = trackRef.current;
@@ -149,7 +151,8 @@ export default function Testimonials() {
 
   const scrollToIndex = (i) => {
     const el = trackRef.current;
-    const child = el?.children[i];
+    const clamped = Math.max(0, Math.min(testimonials.length - 1, i));
+    const child = el?.children[clamped];
     if (!el || !child) return;
     el.scrollTo({
       left: child.offsetLeft - (el.clientWidth - child.clientWidth) / 2,
@@ -220,17 +223,29 @@ export default function Testimonials() {
     setPlayingId(id);
   };
 
-  return (
-    <section id="avis" className="section-pad testi-section" style={{ scrollMarginTop: '90px' }}>
-      <div className="testi-halo" aria-hidden="true" />
+  const atStart = activeIndex <= 0;
+  const atEnd = activeIndex >= testimonials.length - 1;
 
+  return (
+    <section id="avis" className="section-pad testi-section">
       <div className="testi-inner">
-        <div ref={headerRef} className={`testi-header ${headerIn || reduced ? 'is-in' : ''}`}>
-          <div className="testi-label">AVIS</div>
-          <h2 className="testi-title">
-            <span className="testi-title-white">Ce que nos clients </span>
-            <span className="testi-gradient-line">Disent.</span>
-          </h2>
+        <div ref={headerRef} className={`testi-header reveal ${headerIn ? 'is-in' : ''}`}>
+          <div className="testi-header-text">
+            <div className="eyebrow">Avis</div>
+            <h2 className="testi-title">
+              <span className="testi-title-dark">Ce que nos clients </span>
+              <span className="testi-title-blue">disent.</span>
+            </h2>
+            {HAS_GOOGLE_REVIEWS && googleNote.note && googleNote.avis && (
+              <div className="testi-google-summary">
+                {String(googleNote.note).replace('.', ',')} · {googleNote.avis} avis Google
+              </div>
+            )}
+          </div>
+          <div className="testi-arrows">
+            <button type="button" className="bouton-rond-fleche" onClick={() => scrollToIndex(activeIndex - 1)} disabled={atStart} aria-label="Témoignage précédent">←</button>
+            <button type="button" className="bouton-rond-fleche" onClick={() => scrollToIndex(activeIndex + 1)} disabled={atEnd} aria-label="Témoignage suivant">→</button>
+          </div>
         </div>
 
         <div
@@ -256,96 +271,51 @@ export default function Testimonials() {
             />
           ))}
         </div>
-
-        <div className="testi-dots">
-          {testimonials.map((_, i) => (
-            <button
-              key={i}
-              type="button"
-              className={`testi-dot ${i === activeIndex ? 'is-active' : ''}`}
-              onClick={() => scrollToIndex(i)}
-              aria-label={`Témoignage ${i + 1}`}
-            />
-          ))}
-        </div>
       </div>
 
       <style>{`
         .testi-section {
           position: relative;
-          background: #0a0a0a;
-          overflow: clip;
-          padding: 52px 60px 72px;
-          text-align: center;
+          background: var(--gris-pale);
+          padding: 96px 60px;
         }
-
-        .testi-halo {
-          position: absolute;
-          top: 6%;
-          left: 50%;
-          width: 70vw;
-          max-width: 900px;
-          height: 900px;
-          transform: translate(-50%, 0);
-          background: radial-gradient(circle, rgba(0,61,165,0.25), transparent 70%);
-          filter: blur(40px);
-          pointer-events: none;
-          z-index: 0;
-          animation: testiHaloDrift 22s ease-in-out infinite;
-        }
-        @keyframes testiHaloDrift {
-          0%, 100% { transform: translate(-54%, -2%) scale(1); opacity: 0.9; }
-          50% { transform: translate(-46%, 4%) scale(1.08); opacity: 1; }
-        }
-
         .testi-inner {
-          position: relative;
-          z-index: 2;
-          max-width: 960px;
+          max-width: 1100px;
           margin: 0 auto;
         }
 
         .testi-header {
-          opacity: 0;
-          transform: translateY(24px);
-          transition: opacity 0.7s cubic-bezier(.22,1,.36,1), transform 0.7s cubic-bezier(.22,1,.36,1);
-        }
-        .testi-header.is-in { opacity: 1; transform: none; }
-
-        .testi-label {
-          font-family: 'DM Sans';
-          font-size: 12px;
-          font-weight: 700;
-          letter-spacing: 0.15em;
-          text-transform: uppercase;
-          color: #8fb4ff;
-          margin-bottom: 14px;
+          display: flex;
+          align-items: flex-end;
+          justify-content: space-between;
+          gap: 24px;
+          margin-bottom: 40px;
         }
         .testi-title {
-          font-family: 'Bebas Neue';
-          font-size: clamp(40px, 6vw, 84px);
-          line-height: 1.05;
+          margin: 12px 0 0;
+          font-family: var(--font-titre);
+          font-size: clamp(36px, 4.4vw, 56px);
+          line-height: 0.98;
           text-transform: uppercase;
-          white-space: nowrap;
-          margin: 0 0 40px;
         }
-        .testi-title-white { color: #fff; }
-        .testi-gradient-line {
-          background: linear-gradient(100deg, #6fa0ff 0%, #3f78e8 50%, #6fa0ff 100%);
-          background-size: 200% 100%;
-          -webkit-background-clip: text;
-          background-clip: text;
-          color: transparent;
-          animation: testiReflet 6s ease-in-out infinite;
+        .testi-title-dark { color: var(--encre); }
+        .testi-title-blue { color: var(--bleu); }
+        .testi-google-summary {
+          margin-top: 14px;
+          font-family: var(--font-texte);
+          font-size: 14px;
+          font-weight: 700;
+          color: rgba(10,10,10,0.6);
         }
-        @keyframes testiReflet {
-          0% { background-position: 0% 50%; }
-          50% { background-position: 100% 50%; }
-          100% { background-position: 0% 50%; }
+        .testi-arrows {
+          display: flex;
+          gap: 10px;
+          flex-shrink: 0;
+          padding-bottom: 6px;
         }
 
         .testi-track {
-          --card-w: 320px;
+          --card-w: 340px;
           display: flex;
           gap: 20px;
           overflow-x: auto;
@@ -354,7 +324,7 @@ export default function Testimonials() {
           scroll-behavior: auto;
           -webkit-overflow-scrolling: touch;
           touch-action: pan-x pan-y;
-          padding: 4px 4px 20px;
+          padding: 4px 4px 4px;
           cursor: grab;
           user-select: none;
           -webkit-user-select: none;
@@ -366,38 +336,22 @@ export default function Testimonials() {
         .testi-track.no-snap { scroll-snap-type: none; }
 
         .testi-card {
-          position: relative;
           flex: 0 0 var(--card-w);
           width: var(--card-w);
-          scroll-snap-align: center;
-          background: rgba(255,255,255,0.05);
-          border: 1px solid rgba(255,255,255,0.10);
-          border-radius: 22px;
-          padding: 24px;
-          backdrop-filter: blur(6px);
-          -webkit-backdrop-filter: blur(6px);
+          scroll-snap-align: start;
+          background: var(--blanc);
+          border: 1px solid var(--bordure);
+          border-radius: 20px;
           display: flex;
           flex-direction: column;
           text-align: left;
-          opacity: 0;
-          transform: translateY(30px) scale(0.96);
-          transition: opacity 0.7s cubic-bezier(.22,1,.36,1), transform 0.7s cubic-bezier(.22,1,.36,1);
-        }
-        .testi-card.is-in { opacity: 1; transform: none; }
-        .testi-card.is-settled {
-          transition: transform 0.3s cubic-bezier(.22,1,.36,1), border-color 0.3s ease, box-shadow 0.3s ease;
-        }
-        .testi-card:hover {
-          transform: translateY(-6px);
-          border-color: #3f78e8;
-          box-shadow: 0 20px 60px rgba(0,61,165,0.35);
         }
 
         .testi-video-wrap {
           position: relative;
           width: 100%;
           aspect-ratio: 9 / 16;
-          border-radius: 16px;
+          border-radius: 14px;
           overflow: hidden;
           margin-bottom: 16px;
           background: #000;
@@ -428,7 +382,7 @@ export default function Testimonials() {
           width: 48px;
           height: 48px;
           border-radius: 50%;
-          background: #003DA5;
+          background: var(--bleu);
           color: #fff;
           font-size: 16px;
           display: flex;
@@ -436,42 +390,21 @@ export default function Testimonials() {
           justify-content: center;
         }
 
-        .testi-quote-mark {
-          font-family: 'Bebas Neue';
-          font-size: 48px;
-          line-height: 1;
-          color: rgba(63,120,232,0.35);
-          margin-bottom: -12px;
-        }
-        .testi-stars {
-          color: #f5b301;
-          font-size: 13px;
-          letter-spacing: 2px;
-          margin-bottom: 12px;
-        }
         .testi-google-badge {
           display: flex;
           align-items: center;
           gap: 8px;
-          margin-bottom: 12px;
+          margin-bottom: 14px;
         }
         .testi-google-stars {
-          color: #6fa0ff;
+          color: #f5b301;
           font-size: 13px;
           letter-spacing: 2px;
         }
-        .testi-google-label {
-          font-family: 'DM Sans';
-          font-size: 11px;
-          font-weight: 700;
-          letter-spacing: 0.06em;
-          text-transform: uppercase;
-          color: rgba(255,255,255,0.45);
-        }
         .testi-texte {
-          font-family: 'DM Sans';
+          font-family: var(--font-texte);
           font-size: 16px;
-          color: #fff;
+          color: var(--encre);
           line-height: 1.55;
           margin: 0 0 22px;
           flex: 1;
@@ -487,51 +420,31 @@ export default function Testimonials() {
           width: 40px;
           height: 40px;
           border-radius: 50%;
-          background: #003DA5;
+          background: var(--bleu);
           color: #fff;
-          font-family: 'DM Sans';
+          font-family: var(--font-texte);
           font-weight: 700;
           font-size: 13px;
           display: flex;
           align-items: center;
           justify-content: center;
         }
-        .testi-nom { font-family: 'DM Sans'; font-weight: 700; color: #fff; font-size: 13px; }
-        .testi-role { font-family: 'DM Sans'; color: rgba(255,255,255,0.6); font-size: 12px; margin-top: 2px; }
+        .testi-nom { font-family: var(--font-texte); font-weight: 700; color: var(--encre); font-size: 13px; }
+        .testi-role { font-family: var(--font-texte); color: rgba(10,10,10,0.55); font-size: 12px; margin-top: 2px; }
 
-        .testi-dots {
-          display: flex;
-          justify-content: center;
-          gap: 10px;
-          margin-top: 24px;
+        @media (min-width: 1100px) {
+          .testi-track { --card-w: calc((100% - 40px) / 3); }
         }
-        .testi-dot {
-          width: 8px;
-          height: 8px;
-          border-radius: 4px;
-          background: rgba(255,255,255,0.2);
-          border: none;
-          padding: 0;
-          cursor: pointer;
-          transition: all 0.3s ease;
-        }
-        .testi-dot.is-active { width: 24px; background: #6fa0ff; }
-
-        @media (max-width: 1024px) {
+        @media (min-width: 769px) and (max-width: 1099px) {
           .testi-track { --card-w: 300px; }
         }
         @media (max-width: 900px) {
           .testi-section { padding-left: 20px; padding-right: 20px; }
         }
         @media (max-width: 768px) {
-          .testi-section { padding-top: 32px; padding-bottom: 60px; }
-          .testi-title { font-size: min(9.5vw, 56px); margin-bottom: 32px; }
+          .testi-section { padding-top: 56px; padding-bottom: 64px; }
+          .testi-header { flex-direction: column; align-items: flex-start; gap: 16px; }
           .testi-track { --card-w: 78vw; gap: 14px; }
-        }
-
-        @media (prefers-reduced-motion: reduce) {
-          .testi-halo, .testi-gradient-line { animation: none !important; }
-          .testi-header, .testi-card { opacity: 1 !important; transform: none !important; transition: none !important; }
         }
       `}</style>
     </section>

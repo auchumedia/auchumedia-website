@@ -1,8 +1,11 @@
-// Témoignages clients — contenu temporaire, à remplacer au fil des mandats.
+// TODO: les témoignages ci-dessous sont des exemples de démonstration — à
+// remplacer par de vrais avis clients avant de promouvoir le site.
+//
 // video (optionnel): URL .mp4 (ex. Cloudinary) — si vide, la carte reste texte seulement.
 // poster (optionnel): image de vignette 9:16 affichée avant la lecture de la vidéo.
-// source (optionnel): 'google' affiche la mention "Avis Google" + 5 étoiles bleues
-//   dans la carte ; 'video' (ou absent) garde le rendu actuel.
+// source (optionnel): 'google' affiche les 5 étoiles et le logo Google dans la
+//   carte ; sinon (vide), la carte affiche seulement le nom, la fonction et
+//   l'entreprise, sans étoiles.
 export const testimonials = [
   {
     id: 'cardinal',
@@ -32,3 +35,8 @@ export const testimonials = [
     source: '',
   },
 ];
+
+// Affichée au-dessus des cartes seulement si au moins un témoignage a
+// source: 'google' (aucun pour l'instant). À renseigner avec la vraie note
+// et le vrai nombre d'avis une fois le profil Google Business connecté.
+export const googleNote = { note: null, avis: null };
