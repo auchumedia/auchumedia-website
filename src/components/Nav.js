@@ -1,12 +1,9 @@
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { useNavigate, useLocation, Link } from 'react-router-dom';
-
-const BLUE = '#003DA5';
 
 const NAV_LINKS = [
   { id: 'clients', label: 'Nos clients' },
   { id: 'approche', label: 'Notre approche' },
-  { id: 'forfaits', label: 'Forfaits' },
   { id: 'avis', label: 'Avis' },
   { id: 'a-propos', label: 'À propos' },
   { id: 'faq', label: 'FAQ' },
@@ -17,35 +14,32 @@ export function Nav() {
   const location = useLocation();
   const isHome = location.pathname === '/';
 
-  const [scrolled, setScrolled] = useState(false);
+  const [scrolled, setScrolled] = useState(!isHome);
   const [mobileOpen, setMobileOpen] = useState(false);
+  const sentinelRef = useRef(null);
   const overlayRef = useRef(null);
   const linkRefs = useRef([]);
 
+  // Pleine (bleu) dès le départ hors de la page d'accueil (pas de hero bleu
+  // à traverser) ; sur la page d'accueil, bascule une fois la sentinelle
+  // (24px sous le haut du document) sortie de l'écran — IntersectionObserver,
+  // aucun écouteur de scroll.
   useEffect(() => {
-    let raf = null;
-    const check = () => {
-      raf = null;
-      setScrolled(window.scrollY > 20);
-    };
-    const onScroll = () => {
-      if (raf) return;
-      raf = requestAnimationFrame(check);
-    };
-    check();
-    window.addEventListener('scroll', onScroll, { passive: true });
-    return () => {
-      window.removeEventListener('scroll', onScroll);
-      if (raf) cancelAnimationFrame(raf);
-    };
-  }, []);
+    if (!isHome) { setScrolled(true); return undefined; }
+    const el = sentinelRef.current;
+    if (!el) return undefined;
+    const obs = new IntersectionObserver(([entry]) => {
+      setScrolled(!entry.isIntersecting);
+    }, { threshold: 0 });
+    obs.observe(el);
+    return () => obs.disconnect();
+  }, [isHome]);
 
   useEffect(() => {
     document.body.style.overflow = mobileOpen ? 'hidden' : '';
     return () => { document.body.style.overflow = ''; };
   }, [mobileOpen]);
 
-  // Close on Escape while the mobile panel is open.
   useEffect(() => {
     if (!mobileOpen) return undefined;
     const onKeyDown = (e) => { if (e.key === 'Escape') setMobileOpen(false); };
@@ -53,9 +47,6 @@ export function Nav() {
     return () => window.removeEventListener('keydown', onKeyDown);
   }, [mobileOpen]);
 
-  // Discreet active-link highlight: one IntersectionObserver over the 5
-  // anchored sections, toggling a class directly via refs — no scroll
-  // listener, no setState per scroll frame.
   useEffect(() => {
     if (!isHome) return undefined;
     const targets = NAV_LINKS
@@ -117,108 +108,161 @@ export function Nav() {
 
   return (
     <>
-      <nav className="pill-nav" style={{
-        position: 'fixed', top: '14px', left: '50%', transform: 'translateX(-50%)',
-        width: 'calc(100% - 32px)', maxWidth: '1100px', zIndex: 500,
-        display: 'flex', alignItems: 'center', justifyContent: 'space-between',
-        background: '#0a0a0a', color: '#fff',
-        border: '1px solid rgba(255,255,255,0.12)', borderRadius: '999px',
-        backdropFilter: 'blur(16px)', WebkitBackdropFilter: 'blur(16px)',
-        boxShadow: '0 14px 36px rgba(0,0,0,0.2)',
-        padding: scrolled ? '7px 8px 7px 20px' : '12px 10px 12px 26px',
-        transition: 'padding 0.3s ease',
-      }}>
-        <Link to="/" onClick={() => setMobileOpen(false)} style={{ display: 'flex', alignItems: 'center', flexShrink: 0 }}>
-          <img src="/Copie de AUCHU.png.png" alt="AuchuMedia" style={{ height: '20px', width: 'auto' }} />
+      {isHome && (
+        <div ref={sentinelRef} aria-hidden="true" style={{ position: 'absolute', top: '24px', left: 0, width: '1px', height: '1px', pointerEvents: 'none' }} />
+      )}
+
+      <nav className={`site-nav ${scrolled ? 'is-solid' : ''}`}>
+        <Link to="/" onClick={() => setMobileOpen(false)} className="nav-logo">
+          <span className="nav-logo-bold">AUCHU</span><span className="nav-logo-light">MEDIA</span>
         </Link>
 
-        <div className="pill-nav-center" style={{
-          position: 'absolute', left: '50%', transform: 'translateX(-50%)',
-          display: 'flex', alignItems: 'center', gap: '26px',
-        }}>
+        <div className="nav-center">
           {NAV_LINKS.map((l, i) => renderLink(l, i, 'desktop'))}
         </div>
 
-        <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexShrink: 0 }}>
-          <button onClick={() => navigate('/planifier-un-appel')} className="pill-nav-cta arrow-btn" style={{
-            display: 'inline-flex', alignItems: 'center', gap: '12px',
-            fontFamily: "'DM Sans'", fontSize: '11px', fontWeight: 700, letterSpacing: '0.07em', textTransform: 'uppercase',
-            color: '#fff', background: BLUE, border: 'none', borderRadius: '999px', padding: '5px 5px 5px 18px',
-            cursor: 'pointer', whiteSpace: 'nowrap',
-          }}>
-            <span className="arrow-btn-label">Planifier un appel</span>
-            <span className="arrow-btn-square" style={{
-              width: '26px', height: '26px', flexShrink: 0, borderRadius: '7px', background: '#0a0a0a',
-              display: 'inline-flex', alignItems: 'center', justifyContent: 'center',
-            }}>
-              <span className="arrow-btn-arrow" style={{ color: '#fff', fontSize: '13px', display: 'inline-block' }}>→</span>
-            </span>
+        <div className="nav-right">
+          <button onClick={() => navigate('/planifier-un-appel')} className="btn btn-primaire-sur-bleu nav-cta">
+            Planifier un appel
           </button>
 
-          <button onClick={() => setMobileOpen((o) => !o)} className="pill-hamburger" aria-label="Menu" aria-expanded={mobileOpen} style={{
-            display: 'none', flexDirection: 'column', gap: '5px', background: 'none', border: 'none',
-            cursor: 'pointer', padding: '10px', flexShrink: 0,
-          }}>
-            <span style={{ width: '20px', height: '1.5px', background: '#fff', display: 'block', transition: 'all 0.25s', transform: mobileOpen ? 'translateY(3.5px) rotate(45deg)' : 'none' }} />
-            <span style={{ width: '20px', height: '1.5px', background: '#fff', display: 'block', transition: 'all 0.25s', transform: mobileOpen ? 'translateY(-3.5px) rotate(-45deg)' : 'none' }} />
+          <button onClick={() => setMobileOpen((o) => !o)} className="nav-hamburger" aria-label="Menu" aria-expanded={mobileOpen}>
+            <span />
+            <span />
           </button>
         </div>
       </nav>
 
       <div
         ref={overlayRef}
-        className="pill-nav-overlay"
+        className="nav-overlay"
         onClick={onOverlayClick}
         style={{
-          position: 'fixed', inset: 0, zIndex: 600, background: '#0a0a0a',
-          display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: '30px',
-          opacity: mobileOpen ? 1 : 0, visibility: mobileOpen ? 'visible' : 'hidden',
-          transform: mobileOpen ? 'none' : 'translateY(-16px)',
-          transition: 'opacity 0.3s ease, transform 0.3s ease, visibility 0.3s',
+          opacity: mobileOpen ? 1 : 0,
+          visibility: mobileOpen ? 'visible' : 'hidden',
         }}
       >
-        {NAV_LINKS.map((l, i) => renderLink(l, i, 'mobile'))}
-        <button onClick={() => { setMobileOpen(false); navigate('/planifier-un-appel'); }} style={{
-          marginTop: '14px', fontFamily: "'DM Sans'", fontSize: '13px', fontWeight: 700, letterSpacing: '0.08em', textTransform: 'uppercase',
-          color: '#fff', background: BLUE, border: 'none', padding: '16px 30px', borderRadius: '999px', cursor: 'pointer',
-        }}>
-          Planifier un appel →
+        <nav className="nav-overlay-links" aria-label="Menu mobile">
+          {NAV_LINKS.map((l, i) => renderLink(l, i, 'mobile'))}
+        </nav>
+        <button onClick={() => { setMobileOpen(false); navigate('/planifier-un-appel'); }} className="btn btn-primaire-sur-bleu">
+          Planifier un appel
         </button>
       </div>
 
       <style>{`
-        .nav-link {
-          font-family: 'DM Sans';
-          font-weight: 700;
-          text-transform: uppercase;
-          color: rgba(255,255,255,0.7);
-          transition: color 0.2s;
+        .site-nav {
+          position: fixed;
+          top: 0;
+          left: 0;
+          right: 0;
+          z-index: 500;
+          height: 64px;
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          padding: 0 40px;
+          background: transparent;
+          border-bottom: 1px solid transparent;
+          transition: background-color 0.25s ease, border-color 0.25s ease;
         }
-        .nav-link:hover { color: #fff; }
-        .nav-link.is-active { color: #fff; }
-        .nav-link-desktop {
-          font-size: 12px;
-          letter-spacing: 0.08em;
-          white-space: nowrap;
-        }
-        .nav-link-mobile {
-          font-family: 'Bebas Neue';
-          font-size: 36px;
-          letter-spacing: 0.02em;
+        .site-nav.is-solid {
+          background: var(--bleu);
+          border-bottom-color: rgba(255,255,255,0.14);
         }
 
-        /* 5 links need more room than the pill nav has before the centered
-           block (absolutely positioned, independent of the logo/CTA's flex
-           flow) starts overlapping the "Planifier un appel" button — verified
-           empirically, overlap begins under ~865px. 900px matches this
-           project's other desktop/mobile breakpoints. */
-        @media (max-width: 900px) {
-          .pill-nav-center { display: none !important; }
-          .pill-hamburger { display: flex !important; }
+        .nav-logo {
+          font-family: var(--font-titre);
+          font-size: 22px;
+          line-height: 1;
+          text-transform: uppercase;
+          flex-shrink: 0;
+          color: #fff;
         }
-        @media (max-width: 480px) {
-          .pill-nav-cta .arrow-btn-label { display: none !important; }
-          .pill-nav-cta { padding: 5px !important; }
+        .nav-logo-bold { font-weight: 400; }
+        .nav-logo-light { opacity: 0.6; }
+
+        .nav-center {
+          display: flex;
+          align-items: center;
+          gap: 32px;
+        }
+        .nav-link {
+          font-family: var(--font-texte);
+          font-weight: 600;
+          font-size: 16px;
+          color: #fff;
+          position: relative;
+          padding-bottom: 4px;
+          white-space: nowrap;
+        }
+        .nav-link::after {
+          content: '';
+          position: absolute;
+          left: 0;
+          right: 100%;
+          bottom: 0;
+          height: 1px;
+          background: #fff;
+          transition: right 0.25s ease;
+        }
+        .nav-link.is-active::after { right: 0; }
+        .nav-link-mobile {
+          font-family: var(--font-titre);
+          font-size: 34px;
+          letter-spacing: 0.02em;
+          text-transform: uppercase;
+        }
+        .nav-link-mobile::after { display: none; }
+
+        .nav-right {
+          display: flex;
+          align-items: center;
+          gap: 12px;
+          flex-shrink: 0;
+        }
+        .nav-cta { height: 40px; padding: 0 20px; font-size: 15px; }
+
+        .nav-hamburger {
+          display: none;
+          flex-direction: column;
+          gap: 5px;
+          background: none;
+          border: none;
+          cursor: pointer;
+          padding: 10px;
+        }
+        .nav-hamburger span {
+          width: 22px;
+          height: 2px;
+          background: #fff;
+          display: block;
+        }
+
+        .nav-overlay {
+          position: fixed;
+          inset: 0;
+          z-index: 600;
+          background: var(--bleu);
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+          justify-content: center;
+          gap: 40px;
+          transition: opacity 0.25s ease, visibility 0.25s;
+        }
+        .nav-overlay-links {
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+          gap: 28px;
+        }
+
+        @media (max-width: 900px) {
+          .site-nav { padding: 0 20px; }
+          .nav-center { display: none; }
+          .nav-cta { display: none; }
+          .nav-hamburger { display: flex; }
         }
       `}</style>
     </>
