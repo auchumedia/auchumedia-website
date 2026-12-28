@@ -6,6 +6,7 @@ export default function FanShowcase() {
   const sectionRef = useRef(null);
   return (
     <section ref={sectionRef} id="clients" className="fan-section" aria-label="Nos clients actuels">
+      <div className="eyebrow fan-eyebrow">Nos clients</div>
       <h2 className="fan-title">Nos clients actuels</h2>
 
       <FanCoverflow fan={fan} sectionRef={sectionRef} />
@@ -17,10 +18,16 @@ export default function FanShowcase() {
           padding: 40px 0 0;
           overflow: clip;
         }
+        .fan-eyebrow {
+          text-align: center;
+          margin-top: 64px;
+          margin-bottom: 16px;
+        }
         .fan-title {
-          font-family: 'Bebas Neue';
-          color: #003DA5;
-          font-size: clamp(40px, 6vw, 72px);
+          font-family: var(--font-titre);
+          color: var(--bleu);
+          font-size: clamp(40px, 4.4vw, 64px);
+          line-height: 0.98;
           text-align: center;
           margin: 0 0 48px;
           text-transform: uppercase;
