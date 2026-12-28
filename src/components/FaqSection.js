@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { faq } from '../data/faq';
+import useReveal from '../hooks/useReveal';
 
 function FaqJsonLd() {
   const data = {
@@ -27,7 +28,7 @@ function FaqItem({ item, index, isOpen, onToggle }) {
   const panelId = `faq-panel-${index}`;
   const buttonId = `faq-button-${index}`;
   return (
-    <div className="faq-item">
+    <div className="faq-item carte">
       <button
         type="button"
         id={buttonId}
@@ -55,16 +56,17 @@ function FaqItem({ item, index, isOpen, onToggle }) {
 
 export default function FaqSection() {
   const [openIndex, setOpenIndex] = useState(0);
+  const [ref, isIn] = useReveal(0.1);
 
   const toggle = (i) => setOpenIndex((cur) => (cur === i ? null : i));
 
   return (
-    <section id="faq" className="section-pad faq-section" style={{ scrollMarginTop: '90px' }}>
+    <section id="faq" className="section-pad faq-section">
       <FaqJsonLd />
-      <div className="faq-inner">
-        <div className="faq-label">FAQ</div>
+      <div ref={ref} className={`faq-inner reveal ${isIn ? 'is-in' : ''}`}>
+        <div className="eyebrow">FAQ</div>
         <h2 className="faq-title">
-          <span className="faq-title-white">Questions </span>
+          <span className="faq-title-dark">Questions </span>
           <span className="faq-title-blue">fréquentes</span>
         </h2>
 
@@ -78,47 +80,37 @@ export default function FaqSection() {
       <style>{`
         .faq-section {
           position: relative;
-          background: #0a0a0a;
-          /* Bottom padding is larger than the top by exactly the label's own
-             height + margin (measured ~30px), so the space below the last
-             accordion item matches the space above the title — not just
-             above the label — per spec. */
-          padding: 110px 60px 140px;
+          background: var(--gris-pale);
+          padding: 96px 60px;
         }
         .faq-inner {
           position: relative;
-          z-index: 2;
           max-width: 860px;
           margin: 0 auto;
           text-align: center;
         }
-        .faq-label {
-          font-family: 'DM Sans';
-          font-size: 12px;
-          font-weight: 700;
-          letter-spacing: 0.15em;
-          text-transform: uppercase;
-          color: #8fb4ff;
-          margin-bottom: 14px;
-        }
+        .faq-inner .eyebrow { margin-bottom: 14px; }
         .faq-title {
-          font-family: 'Bebas Neue';
-          font-size: clamp(36px, 5.5vw, 64px);
-          line-height: 1.05;
+          font-family: var(--font-titre);
+          font-size: clamp(36px, 4.4vw, 64px);
+          line-height: 0.98;
           text-transform: uppercase;
-          margin: 0 0 48px;
+          margin: 12px 0 48px;
         }
-        .faq-title-white { color: #fff; }
-        .faq-title-blue { color: #6fa0ff; }
+        .faq-title-dark { color: var(--encre); }
+        .faq-title-blue { color: var(--bleu); }
 
         .faq-accordion {
           text-align: left;
+          display: flex;
+          flex-direction: column;
+          gap: 14px;
         }
         .faq-item {
-          border-bottom: 1px solid rgba(255,255,255,0.12);
-        }
-        .faq-item:first-child {
-          border-top: 1px solid rgba(255,255,255,0.12);
+          background: var(--blanc);
+          border: 1px solid var(--bordure);
+          border-radius: 16px;
+          padding: 0 24px;
         }
         .faq-question {
           width: 100%;
@@ -129,23 +121,28 @@ export default function FaqSection() {
           background: none;
           border: none;
           cursor: pointer;
-          padding: 24px 0;
+          padding: 22px 0;
           text-align: left;
         }
         .faq-question-text {
-          font-family: 'DM Sans';
+          font-family: var(--font-texte);
           font-weight: 700;
           font-size: 16px;
-          color: #fff;
+          color: var(--encre);
         }
         .faq-icon {
           flex-shrink: 0;
-          font-family: 'DM Sans';
-          font-size: 20px;
+          width: 28px;
+          height: 28px;
+          border-radius: 50%;
+          background: var(--gris-pale);
+          font-family: var(--font-texte);
+          font-size: 18px;
           font-weight: 400;
-          color: #6fa0ff;
-          width: 24px;
-          text-align: center;
+          color: var(--bleu);
+          display: flex;
+          align-items: center;
+          justify-content: center;
         }
         .faq-panel-wrap {
           display: grid;
@@ -160,17 +157,16 @@ export default function FaqSection() {
           min-height: 0;
         }
         .faq-answer {
-          font-family: 'DM Sans';
+          font-family: var(--font-texte);
           font-size: 14.5px;
           line-height: 1.7;
-          color: rgba(255,255,255,0.65);
+          color: rgba(10,10,10,0.65);
           margin: 0;
-          padding-bottom: 24px;
-          max-width: 760px;
+          padding-bottom: 22px;
         }
 
         @media (max-width: 900px) {
-          .faq-section { padding: 64px 20px 94px; }
+          .faq-section { padding: 56px 20px; }
           .faq-question-text { font-size: 14.5px; }
         }
       `}</style>

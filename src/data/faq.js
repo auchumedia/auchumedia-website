@@ -6,11 +6,7 @@ export const faq = [
   },
   {
     q: 'Combien de vidéos on reçoit par mois?',
-    a: 'Ça dépend du forfait. Avec Signature, tu reçois 4 vidéos par mois. Avec Créateur, tu peux choisir 4 ou 8 vidéos par mois. Dans les deux cas, on préfère la qualité et la constance à 20 vidéos génériques.',
-  },
-  {
-    q: 'Quelle est la différence entre Signature et Créateur?',
-    a: "Avec Signature, Raphaël et Benjamin viennent tourner sur place avec de l'équipement professionnel. Avec Créateur, notre équipe tourne au cellulaire, avec un résultat professionnel, et on garde la main sur la stratégie. Les deux incluent la stratégie, le montage et la publication.",
+    a: "On s'adapte à ton rythme. En général, on part sur 4 vidéos par mois, et on peut en faire plus si tu veux être plus présent. On préfère la qualité et la constance à 20 vidéos génériques.",
   },
   {
     q: "Qu'est-ce qui vous différencie d'une agence classique?",
@@ -26,7 +22,7 @@ export const faq = [
   },
   {
     q: 'Combien ça coûte?',
-    a: 'Ça dépend du forfait et du rythme de publication. On en parle pendant un appel découverte, sans engagement.',
+    a: 'Ça dépend de tes objectifs et du rythme de publication. On en parle pendant un appel découverte, sans engagement.',
   },
   {
     q: 'Comment on commence?',
