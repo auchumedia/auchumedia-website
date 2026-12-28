@@ -83,20 +83,19 @@ export function Nav() {
 
   const renderLink = (l, i, variant) => {
     const props = {
-      key: l.id,
       ref: (el) => { linkRefs.current[i + (variant === 'mobile' ? NAV_LINKS.length : 0)] = el; },
       'data-navid': l.id,
       className: `nav-link nav-link-${variant}`,
     };
     if (isHome) {
       return (
-        <a {...props} href={`#${l.id}`} onClick={(e) => { e.preventDefault(); goToSection(l.id); }}>
+        <a key={l.id} {...props} href={`#${l.id}`} onClick={(e) => { e.preventDefault(); goToSection(l.id); }}>
           {l.label}
         </a>
       );
     }
     return (
-      <Link {...props} to={`/#${l.id}`} onClick={() => setMobileOpen(false)}>
+      <Link key={l.id} {...props} to={`/#${l.id}`} onClick={() => setMobileOpen(false)}>
         {l.label}
       </Link>
     );
