@@ -4,7 +4,6 @@ import { useLocation, Link } from 'react-router-dom';
 const FOOTER_NAV = [
   { id: 'clients', label: 'Nos clients' },
   { id: 'approche', label: 'Notre approche' },
-  { id: 'forfaits', label: 'Forfaits' },
   { id: 'avis', label: 'Avis' },
   { id: 'a-propos', label: 'À propos' },
   { id: 'faq', label: 'FAQ' },
@@ -63,7 +62,7 @@ export default function Footer() {
       <style>{`
         .site-footer {
           position: relative;
-          background: #0a0a0a;
+          background: #111111;
           border-top: 1px solid rgba(255,255,255,0.1);
           padding: 48px 60px 32px;
         }
@@ -79,7 +78,7 @@ export default function Footer() {
           padding-bottom: 32px;
         }
         .footer-logo {
-          font-family: 'Bebas Neue';
+          font-family: var(--font-titre);
           font-size: 20px;
           line-height: 1;
           text-transform: uppercase;
@@ -102,7 +101,7 @@ export default function Footer() {
           flex-shrink: 0;
         }
         .footer-link {
-          font-family: 'DM Sans';
+          font-family: var(--font-texte);
           font-size: 12px;
           font-weight: 700;
           letter-spacing: 0.08em;
@@ -122,7 +121,7 @@ export default function Footer() {
           align-items: center;
           flex-wrap: wrap;
           gap: 12px;
-          font-family: 'DM Sans';
+          font-family: var(--font-texte);
           font-size: 12px;
           color: rgba(255,255,255,0.4);
         }
