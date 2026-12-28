@@ -1,8 +1,7 @@
 import React, { useState } from 'react';
 import { aboutIntro, paragraphs, aboutPhotos } from '../data/about';
 import MediaPlaceholder from './MediaPlaceholder';
-
-const BLUE = '#003DA5';
+import useReveal from '../hooks/useReveal';
 
 function AboutPhoto({ src, caption }) {
   const [failed, setFailed] = useState(false);
@@ -26,16 +25,17 @@ function AboutPhoto({ src, caption }) {
 }
 
 export default function AboutSection() {
+  const [ref, isIn] = useReveal(0.15);
   return (
-    <section id="a-propos" className="section-pad about-section" style={{ scrollMarginTop: '90px' }}>
-      <div className="about-inner">
-        <div className="about-label">{aboutIntro.label}</div>
+    <section id="a-propos" className="section-pad about-section">
+      <div ref={ref} className={`about-inner reveal ${isIn ? 'is-in' : ''}`}>
+        <div className="eyebrow">{aboutIntro.label}</div>
 
         <div className="about-grid">
           <div className="about-text">
             <h2 className="about-title">
               {aboutIntro.titleLines.map((line, i) => (
-                <span key={i} className={line.blue ? 'about-title-blue' : 'about-title-white'}>{line.text}</span>
+                <span key={i} className={line.blue ? 'about-title-blue' : 'about-title-dark'}>{line.text}</span>
               ))}
             </h2>
             {paragraphs.map((p, i) => (
@@ -54,23 +54,15 @@ export default function AboutSection() {
       <style>{`
         .about-section {
           position: relative;
-          background: #ffffff;
-          padding: 72px 60px;
+          background: var(--blanc);
+          padding: 96px 60px;
         }
         .about-inner {
           position: relative;
           max-width: 1100px;
           margin: 0 auto;
         }
-        .about-label {
-          font-family: 'DM Sans';
-          font-size: 12px;
-          font-weight: 700;
-          letter-spacing: 0.15em;
-          text-transform: uppercase;
-          color: ${BLUE};
-          margin-bottom: 14px;
-        }
+        .about-inner .eyebrow { margin-bottom: 14px; }
 
         .about-grid {
           display: block;
@@ -79,18 +71,18 @@ export default function AboutSection() {
           max-width: 620px;
         }
         .about-title {
-          font-family: 'Bebas Neue';
+          font-family: var(--font-titre);
           font-size: clamp(32px, 5vw, 56px);
-          line-height: 1.05;
+          line-height: 0.98;
           text-transform: uppercase;
-          margin: 0 0 20px;
+          margin: 12px 0 20px;
         }
-        .about-title-white { color: #0a0a0a; }
-        .about-title-blue { color: ${BLUE}; }
+        .about-title-dark { color: var(--encre); }
+        .about-title-blue { color: var(--bleu); }
         .about-paragraph {
-          font-family: 'DM Sans';
+          font-family: var(--font-texte);
           font-size: 18px;
-          line-height: 1.7;
+          line-height: 1.6;
           color: rgba(10,10,10,0.65);
           margin: 0 0 18px;
         }
