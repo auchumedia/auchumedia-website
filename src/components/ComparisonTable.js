@@ -24,7 +24,7 @@ function Cross() {
 }
 
 function AuchuLogo() {
-  return <img className="ct-auchu-logo" src="/AUCHU.png.png" alt="AuchuMedia" />;
+  return <img className="ct-auchu-logo" src="/auchu-logo-dark.svg" width="135" height="22" alt="AuchuMedia" />;
 }
 
 export default function ComparisonTable() {

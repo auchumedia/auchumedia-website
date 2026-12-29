@@ -34,13 +34,11 @@ export default function Hero() {
           </Reveal>
 
           <Reveal delay={0.08}>
-            <h1 className="hero-title">
-              <span className="desktop-line">L'ATTENTION SE MÉRITE.</span>
-              <span className="desktop-line hero-accent"><br />ON SAIT COMMENT L'OBTENIR.</span>
-              <span className="mobile-only">
-                <span className="mobile-line">L'ATTENTION</span>
-                <span className="mobile-line">SE MÉRITE. <span className="hero-accent">ON SAIT</span></span>
-                <span className="mobile-line hero-accent">COMMENT L'OBTENIR.</span>
+            <h1 className="hero-title" aria-label="L'attention se mérite. On sait comment l'obtenir.">
+              <span aria-hidden="true">
+                <span className="hero-title-line">L'ATTENTION SE</span>
+                <span className="hero-title-line">MÉRITE. <span className="hero-accent">ON SAIT</span></span>
+                <span className="hero-title-line hero-accent">COMMENT L'OBTENIR.</span>
               </span>
             </h1>
           </Reveal>
@@ -105,14 +103,21 @@ export default function Hero() {
           align-items: center;
         }
 
+        .hero-text {
+          container-type: inline-size;
+        }
         .hero-title {
           font-family: var(--font-titre);
           color: var(--creme);
-          font-size: clamp(56px, 6.6vw, 96px);
+          font-size: clamp(32px, 14cqw, 96px);
           line-height: 0.95;
           letter-spacing: 0.01em;
           text-transform: uppercase;
           margin: 20px 0 0;
+        }
+        .hero-title-line {
+          display: block;
+          white-space: nowrap;
         }
         .hero-accent { color: var(--orange); }
         .hero-subtitle {
@@ -138,13 +143,12 @@ export default function Hero() {
         }
 
         @media (min-width: 769px) {
-          .mobile-only, .subtitle-mobile-only { display: none; }
+          .subtitle-mobile-only { display: none; }
           .desktop-line { display: inline; }
         }
         @media (max-width: 768px) {
           .hero-section { padding: 96px 20px 40px; }
           .desktop-line { display: none; }
-          .mobile-only { display: block; font-size: min(12.5vw, 64px); }
           .subtitle-mobile-only { display: block; font-size: min(4.1vw, 17.5px); }
           .mobile-line { display: block; white-space: nowrap; }
           .hero-subtitle { max-width: none; }
