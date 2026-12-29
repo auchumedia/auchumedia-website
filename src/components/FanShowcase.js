@@ -36,20 +36,10 @@ export default function FanShowcase() {
           aspect-ratio: 9 / 14;
           border-radius: 22px;
           overflow: hidden;
-          border: 1px solid rgba(var(--orange-rgb), 0.55);
           box-shadow: 0 20px 44px rgba(var(--brun-profond-rgb), 0.18);
           display: flex;
           align-items: center;
           justify-content: center;
-        }
-        .fan-card::after {
-          content: '';
-          position: absolute;
-          inset: 8px;
-          border: 1px solid rgba(var(--creme-rgb), 0.35);
-          border-radius: 18px;
-          pointer-events: none;
-          z-index: 3;
         }
         .fan-card-placeholder-name {
           position: relative;
@@ -99,13 +89,13 @@ export default function FanShowcase() {
           font-weight: 400;
           font-size: 11px;
           letter-spacing: 0.18em;
-          color: var(--orange);
+          color: var(--creme);
         }
         .fan-card-videos {
           font-family: var(--font-texte);
           font-size: 12px;
-          color: var(--creme);
-          opacity: 0.8;
+          color: var(--orange);
+          text-shadow: 0 1px 2px rgba(var(--brun-profond-rgb), 0.9), 0 2px 8px rgba(var(--brun-profond-rgb), 0.5);
           margin-top: 3px;
         }
 

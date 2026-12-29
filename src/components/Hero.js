@@ -2,7 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import HeroVideoFrame from './HeroVideoFrame';
 
-function Reveal({ children, delay = 0 }) {
+function Reveal({ children, delay = 0, className }) {
   const [show, setShow] = useState(false);
   useEffect(() => {
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -11,7 +11,10 @@ function Reveal({ children, delay = 0 }) {
     return () => clearTimeout(t);
   }, []);
   return (
-    <div className="hero-reveal" style={{ opacity: show ? 1 : 0, transform: show ? 'none' : 'translateY(12px)', transitionDelay: `${delay}s` }}>
+    <div
+      className={className ? `hero-reveal ${className}` : 'hero-reveal'}
+      style={{ opacity: show ? 1 : 0, transform: show ? 'none' : 'translateY(12px)', transitionDelay: `${delay}s` }}
+    >
       {children}
     </div>
   );
@@ -28,7 +31,7 @@ export default function Hero() {
   return (
     <section id="top" className="hero-section">
       <div className="hero-inner">
-        <div className="hero-text">
+        <div className="hero-text-top">
           <Reveal>
             <span className="eyebrow eyebrow-orange">AGENCE DE CONTENU VIDÉO · MONTRÉAL</span>
           </Reveal>
@@ -53,23 +56,19 @@ export default function Hero() {
               </span>
             </p>
           </Reveal>
-
-          <Reveal delay={0.24}>
-            <div className="hero-actions">
-              <button type="button" className="btn btn-primaire-sombre" onClick={() => navigate('/planifier-un-appel')}>
-                Planifier un appel
-              </button>
-              <button type="button" className="lien-secondaire lien-secondaire-sombre" onClick={scrollToApproche}>
-                Voir comment →
-              </button>
-            </div>
-          </Reveal>
         </div>
 
-        <Reveal delay={0.12}>
-          <div className="hero-video-col">
-            <HeroVideoFrame />
-          </div>
+        <Reveal delay={0.12} className="hero-video-col">
+          <HeroVideoFrame />
+        </Reveal>
+
+        <Reveal delay={0.24} className="hero-actions">
+          <button type="button" className="btn btn-primaire-sombre" onClick={() => navigate('/planifier-un-appel')}>
+            Planifier un appel
+          </button>
+          <button type="button" className="lien-secondaire lien-secondaire-sombre" onClick={scrollToApproche}>
+            Voir comment →
+          </button>
         </Reveal>
       </div>
 
@@ -99,11 +98,16 @@ export default function Hero() {
           margin: 0 auto;
           display: grid;
           grid-template-columns: 1fr;
-          gap: 48px;
+          grid-template-areas:
+            "text"
+            "video"
+            "actions";
+          row-gap: 36px;
           align-items: center;
         }
 
-        .hero-text {
+        .hero-text-top {
+          grid-area: text;
           container-type: inline-size;
         }
         .hero-title {
@@ -129,17 +133,24 @@ export default function Hero() {
           margin: 28px 0 0;
         }
         .hero-actions {
+          grid-area: actions;
           display: flex;
           align-items: center;
           flex-wrap: wrap;
           gap: 28px;
-          margin-top: 36px;
         }
 
-        .hero-video-col { width: 100%; }
+        .hero-video-col { grid-area: video; width: 100%; }
 
         @media (min-width: 1024px) {
-          .hero-inner { grid-template-columns: 1fr 1fr; gap: 72px; }
+          .hero-inner {
+            grid-template-columns: 1fr 1fr;
+            grid-template-areas:
+              "text video"
+              "actions video";
+            column-gap: 72px;
+            row-gap: 36px;
+          }
         }
 
         @media (min-width: 769px) {
