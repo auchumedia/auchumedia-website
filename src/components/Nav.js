@@ -225,11 +225,11 @@ export function Nav() {
           height: 40px;
           padding: 0 20px;
           font-size: 12px;
-          background: var(--sombre-profond);
+          background: var(--brun);
           color: var(--creme);
           border: none;
         }
-        .nav-cta:hover { background: var(--sombre); }
+        .nav-cta:hover { background: var(--brun-clair); }
         .nav-cta-mobile { height: 52px; padding: 0 28px; font-size: 13px; }
 
         .nav-hamburger {

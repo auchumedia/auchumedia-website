@@ -114,7 +114,7 @@ export default function Hero() {
           text-transform: uppercase;
           margin: 20px 0 0;
         }
-        .hero-accent { color: var(--sombre-profond); }
+        .hero-accent { color: var(--brun); }
         .hero-subtitle {
           font-family: var(--font-texte);
           font-size: 18px;

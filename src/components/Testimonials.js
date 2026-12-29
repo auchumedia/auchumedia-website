@@ -277,7 +277,7 @@ export default function Testimonials() {
       <style>{`
         .testi-section {
           position: relative;
-          background: var(--creme);
+          background: var(--creme-fond);
           padding: 96px 60px;
         }
         .testi-inner {

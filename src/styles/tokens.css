@@ -17,6 +17,10 @@
   --accent-texte-rgb: 138, 58, 15;
   --encre-rgb: 31, 22, 18;
   --erreur-rgb: 150, 58, 46;
+  --brun-rgb: 58, 28, 12;
+  --brun-clair-rgb: 74, 37, 20;
+  --creme-fond-rgb: 243, 235, 221;
+  --orange-sur-sombre-rgb: 217, 103, 42;
 
   --sombre-profond: #140D0A;
   --principal: #B84F17;
@@ -31,6 +35,14 @@
   --accent-texte: #8A3A0F;
   --encre: #1F1612;
   --erreur: #963A2E;
+  /* Brun chocolat : accent sur fond orange (marque secondaire). */
+  --brun: #3A1C0C;
+  --brun-clair: #4A2514;
+  /* Crème d'origine : fond de toutes les sections claires. --creme reste
+     réservé aux textes sur fond orange ou brun. */
+  --creme-fond: #F3EBDD;
+  /* Orange légèrement éclairci : accent sur fond brun (--sombre). */
+  --orange-sur-sombre: #D9672A;
 
   /* Texte sur fond sombre / clair — opacités choisies pour le contraste AA */
   --creme-texte: rgba(var(--creme-rgb), 0.88);
@@ -62,13 +74,13 @@
   color: var(--accent-texte);
 }
 .eyebrow-sombre {
-  color: var(--creme);
+  color: var(--orange-sur-sombre);
 }
 /* Variante brune sur fond orange (hero, À propos) : plus de contraste que
    le brun pur à cette petite taille, donc DM Sans 700/14px au lieu de
    600/12px. */
 .eyebrow-brun {
-  color: var(--sombre-profond);
+  color: var(--brun);
   font-weight: 700;
   font-size: 14px;
 }
@@ -118,9 +130,9 @@ h2.titre, .h2-style {
   white-space: nowrap;
   transition: background-color 0.2s ease, color 0.2s ease;
 }
-/* Primaire sur fond sombre ou orange : fond brun le plus foncé, texte crème. */
-.btn-primaire-sombre { background: var(--sombre-profond); color: var(--creme); }
-.btn-primaire-sombre:hover { background: var(--sombre); }
+/* Primaire sur fond sombre ou orange : fond brun chocolat, texte crème. */
+.btn-primaire-sombre { background: var(--brun); color: var(--creme); }
+.btn-primaire-sombre:hover { background: var(--brun-clair); }
 /* Primaire sur fond clair (crème/sable) : fond principal, texte crème. */
 .btn-primaire-clair { background: var(--principal); color: var(--creme); }
 .btn-primaire-clair:hover { background: var(--principal-fonce); }
@@ -156,7 +168,7 @@ h2.titre, .h2-style {
   color: var(--accent-texte);
   transition: gap 0.2s ease, opacity 0.2s ease;
 }
-.lien-secondaire-sombre { color: var(--sombre-profond); }
+.lien-secondaire-sombre { color: var(--brun); }
 .lien-secondaire-sombre:hover { color: var(--creme); }
 .lien-secondaire:hover { gap: 12px; opacity: 0.8; }
 

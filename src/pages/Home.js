@@ -123,7 +123,7 @@ function useScrollToHashOnMount() {
 export default function Home() {
   useScrollToHashOnMount();
   return (
-    <div style={{ background: 'var(--creme)', overflowX: 'clip', overflowY: 'visible' }}>
+    <div style={{ background: 'var(--creme-fond)', overflowX: 'clip', overflowY: 'visible' }}>
       <Nav />
       <Hero />
       <FanShowcase />

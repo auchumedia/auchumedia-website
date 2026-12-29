@@ -79,7 +79,7 @@ export default function AboutSection() {
           margin: 12px 0 20px;
         }
         .about-title-dark { color: var(--creme); }
-        .about-title-blue { color: var(--sombre-profond); }
+        .about-title-blue { color: var(--brun); }
         .about-paragraph {
           font-family: var(--font-texte);
           font-size: 18px;

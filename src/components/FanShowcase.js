@@ -15,7 +15,7 @@ export default function FanShowcase() {
       <style>{`
         .fan-section {
           position: relative;
-          background: var(--creme);
+          background: var(--creme-fond);
           padding: 64px 0 0;
           overflow: clip;
         }

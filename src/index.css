@@ -9,7 +9,7 @@ html {
 }
 
 body {
-  background: var(--creme);
+  background: var(--creme-fond);
   color: var(--encre);
   font-family: 'DM Sans', sans-serif;
   -webkit-font-smoothing: antialiased;
@@ -27,7 +27,7 @@ section {
 }
 
 ::-webkit-scrollbar { width: 4px; }
-::-webkit-scrollbar-track { background: var(--creme); }
+::-webkit-scrollbar-track { background: var(--creme-fond); }
 ::-webkit-scrollbar-thumb { background: var(--accent); border-radius: 2px; }
 
 a { text-decoration: none; color: inherit; }

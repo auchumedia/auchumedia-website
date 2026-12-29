@@ -82,7 +82,7 @@ export default function FaqSection() {
       <style>{`
         .faq-section {
           position: relative;
-          background: var(--creme);
+          background: var(--creme-fond);
           padding: 96px 60px;
         }
         .faq-inner {
