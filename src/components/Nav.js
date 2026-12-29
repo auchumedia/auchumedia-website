@@ -1,9 +1,14 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { useNavigate, useLocation, Link } from 'react-router-dom';
 
+// `observeId`, quand présent, est l'élément observé par l'IntersectionObserver
+// de mise en surbrillance ci-dessous (distinct de l'ancre de défilement `id`).
+// "Notre approche" doit s'activer sur le haut de la section #approche
+// (titre + visuel + tableau) et jamais en même temps que "Avis", qui
+// s'active sur le bloc #avis plus bas dans la même section.
 const NAV_LINKS = [
   { id: 'clients', label: 'Nos clients' },
-  { id: 'approche', label: 'Notre approche' },
+  { id: 'approche', label: 'Notre approche', observeId: 'approche-top' },
   { id: 'avis', label: 'Avis' },
   { id: 'a-propos', label: 'À propos' },
   { id: 'faq', label: 'FAQ' },
@@ -49,8 +54,9 @@ export function Nav() {
 
   useEffect(() => {
     if (!isHome) return undefined;
-    const targets = NAV_LINKS
-      .map((l) => document.getElementById(l.id))
+    const observedIdToNavId = new Map(NAV_LINKS.map((l) => [l.observeId || l.id, l.id]));
+    const targets = Array.from(observedIdToNavId.keys())
+      .map((observedId) => document.getElementById(observedId))
       .filter(Boolean);
     if (targets.length === 0) return undefined;
 
@@ -62,7 +68,7 @@ export function Nav() {
 
     const observer = new IntersectionObserver((entries) => {
       entries.forEach((entry) => {
-        if (entry.isIntersecting) setActiveId(entry.target.id);
+        if (entry.isIntersecting) setActiveId(observedIdToNavId.get(entry.target.id));
       });
     }, { root: null, rootMargin: '-45% 0px -50% 0px', threshold: 0 });
 

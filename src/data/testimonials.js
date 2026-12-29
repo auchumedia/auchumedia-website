@@ -1,5 +1,5 @@
-// TODO: les témoignages ci-dessous sont des exemples de démonstration — à
-// remplacer par de vrais avis clients avant de promouvoir le site.
+// TODO: Les témoignages actuels sont des exemples; viser au moins 6 vrais
+// avis pour un défilement varié.
 //
 // video (optionnel): URL .mp4 (ex. Cloudinary) — si vide, la carte reste texte seulement.
 // poster (optionnel): image de vignette 9:16 affichée avant la lecture de la vidéo.
