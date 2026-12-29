@@ -22,7 +22,7 @@ const QUAND_OPTIONS = ['Dès que possible', 'Dans 1-3 mois', 'Dans 3-6 mois', "J
 
 const inputStyle = {
   width: '100%', background: 'var(--ivoire-carte)', border: '1px solid rgba(var(--laiton-rgb),0.3)',
-  borderRadius: 'var(--rayon-carte)', padding: '13px 16px', color: ENCRE, fontSize: '14px',
+  borderRadius: 'var(--radius-carte)', padding: '13px 16px', color: ENCRE, fontSize: '14px',
   outline: 'none', fontFamily: "'DM Sans'", marginBottom: '16px',
 };
 
@@ -32,8 +32,8 @@ const labelStyle = {
 };
 
 const titreStyle = {
-  fontFamily: "'Cormorant Garamond'", fontWeight: 600, color: ENCRE, fontSize: '32px',
-  margin: '0 0 28px', textTransform: 'uppercase', letterSpacing: '0.04em',
+  fontFamily: "'Bebas Neue'", color: ENCRE, fontSize: '36px',
+  margin: '0 0 28px', textTransform: 'uppercase', letterSpacing: '0.01em',
 };
 
 function ProgressBar({ step }) {
@@ -113,7 +113,7 @@ export default function PlanifierAppel() {
             <div style={{ fontFamily: "'DM Sans'", fontSize: '12px', fontWeight: 700, letterSpacing: '0.15em', textTransform: 'uppercase', color: 'var(--laiton-clair)', marginBottom: '20px' }}>
               Appel découverte
             </div>
-            <h1 style={{ fontFamily: "'Cormorant Garamond'", fontWeight: 600, color: IVOIRE, fontSize: 'clamp(36px, 4vw, 52px)', lineHeight: 1.05, margin: '0 0 24px', textTransform: 'uppercase', letterSpacing: '0.04em' }}>
+            <h1 style={{ fontFamily: "'Bebas Neue'", color: IVOIRE, fontSize: 'clamp(40px, 4.4vw, 56px)', lineHeight: 0.98, margin: '0 0 24px', textTransform: 'uppercase', letterSpacing: '0.01em' }}>
               Planifier un appel
             </h1>
             <p style={{ fontFamily: "'DM Sans'", fontSize: '15px', color: 'var(--ivoire-texte)', lineHeight: 1.75, marginBottom: '40px' }}>
@@ -127,7 +127,7 @@ export default function PlanifierAppel() {
                 border: '1px solid var(--laiton)',
                 display: 'flex', alignItems: 'center', justifyContent: 'center',
               }}>
-                <span style={{ fontFamily: "'Cormorant Garamond'", fontWeight: 600, color: IVOIRE, fontSize: '20px' }}>RA</span>
+                <span style={{ fontFamily: "'Bebas Neue'", color: IVOIRE, fontSize: '22px' }}>RA</span>
               </div>
               <div>
                 <div style={{ fontFamily: "'DM Sans'", fontSize: '13px', fontWeight: 700, color: IVOIRE }}>
@@ -156,7 +156,7 @@ export default function PlanifierAppel() {
             {submitted ? (
               <div className="step-anim" style={{ textAlign: 'center', padding: '48px 0' }}>
                 <div style={{ fontSize: '40px', marginBottom: '16px' }}>🎯</div>
-                <h2 style={{ fontFamily: "'Cormorant Garamond'", fontWeight: 600, color: ENCRE, fontSize: '32px', margin: '0 0 12px', textTransform: 'uppercase' }}>
+                <h2 style={{ fontFamily: "'Bebas Neue'", color: ENCRE, fontSize: '36px', margin: '0 0 12px', textTransform: 'uppercase', letterSpacing: '0.01em' }}>
                   Demande reçue !
                 </h2>
                 <p style={{ fontFamily: "'DM Sans'", fontSize: '15px', color: 'var(--encre-texte)' }}>
@@ -184,7 +184,7 @@ export default function PlanifierAppel() {
                         <div key={o.value} onClick={() => set('objectif', o.value)} style={{
                           border: `1px solid ${form.objectif === o.value ? MARINE : 'rgba(var(--laiton-rgb),0.3)'}`,
                           background: form.objectif === o.value ? 'rgba(var(--marine-rgb),0.06)' : 'var(--ivoire-carte)',
-                          borderRadius: 'var(--rayon-carte)', padding: '18px 20px', cursor: 'pointer', transition: 'all 0.2s ease',
+                          borderRadius: 'var(--radius-carte)', padding: '18px 20px', cursor: 'pointer', transition: 'all 0.2s ease',
                         }}
                           onMouseEnter={e => { if (form.objectif !== o.value) e.currentTarget.style.borderColor = MARINE; }}
                           onMouseLeave={e => { if (form.objectif !== o.value) e.currentTarget.style.borderColor = 'rgba(var(--laiton-rgb),0.3)'; }}
@@ -277,9 +277,9 @@ export default function PlanifierAppel() {
                 <div style={{ display: 'flex', justifyContent: 'space-between', marginTop: '20px', gap: '12px' }}>
                   {step > 1 ? (
                     <button type="button" onClick={prev} style={{
-                      fontFamily: "'DM Sans'", fontSize: '13px', fontWeight: 600, letterSpacing: '0.16em', textTransform: 'uppercase',
+                      fontFamily: "'DM Sans'", fontSize: '14px', fontWeight: 700, letterSpacing: '0.1em', textTransform: 'uppercase',
                       color: 'var(--laiton-texte)', background: 'transparent', border: '1px solid var(--laiton)', padding: '15px 26px',
-                      borderRadius: 'var(--rayon-bouton)', cursor: 'pointer',
+                      borderRadius: 'var(--radius-bouton)', cursor: 'pointer',
                     }}>
                       ← Précédent
                     </button>
@@ -287,16 +287,16 @@ export default function PlanifierAppel() {
 
                   {step < TOTAL_STEPS ? (
                     <button type="button" onClick={next} disabled={!canNext()} style={{
-                      fontFamily: "'DM Sans'", fontSize: '13px', fontWeight: 600, letterSpacing: '0.16em', textTransform: 'uppercase',
-                      color: IVOIRE, background: MARINE, border: 'none', padding: '15px 26px', borderRadius: 'var(--rayon-bouton)',
+                      fontFamily: "'DM Sans'", fontSize: '14px', fontWeight: 700, letterSpacing: '0.1em', textTransform: 'uppercase',
+                      color: IVOIRE, background: MARINE, border: 'none', padding: '15px 26px', borderRadius: 'var(--radius-bouton)',
                       cursor: canNext() ? 'pointer' : 'default', opacity: canNext() ? 1 : 0.5, transition: 'opacity 0.2s',
                     }}>
                       Suivant →
                     </button>
                   ) : (
                     <button type="submit" disabled={sending} style={{
-                      fontFamily: "'DM Sans'", fontSize: '13px', fontWeight: 600, letterSpacing: '0.16em', textTransform: 'uppercase',
-                      color: IVOIRE, background: MARINE, border: 'none', padding: '15px 26px', borderRadius: 'var(--rayon-bouton)',
+                      fontFamily: "'DM Sans'", fontSize: '14px', fontWeight: 700, letterSpacing: '0.1em', textTransform: 'uppercase',
+                      color: IVOIRE, background: MARINE, border: 'none', padding: '15px 26px', borderRadius: 'var(--radius-bouton)',
                       cursor: sending ? 'default' : 'pointer', opacity: sending ? 0.6 : 1, transition: 'opacity 0.2s',
                     }}>
                       {sending ? 'Envoi...' : 'Envoyer →'}

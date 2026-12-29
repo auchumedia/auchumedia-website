@@ -20,14 +20,13 @@ export default function FanShowcase() {
           overflow: clip;
         }
         .fan-title {
-          font-family: var(--font-serif);
-          font-weight: 600;
+          font-family: var(--font-titre);
           color: var(--marine);
           font-size: clamp(36px, 4.6vw, 64px);
-          line-height: 1.05;
+          line-height: 0.98;
           text-align: center;
           text-transform: uppercase;
-          letter-spacing: 0.06em;
+          letter-spacing: 0.01em;
           margin: 0 0 20px;
           padding: 0 40px;
         }
@@ -55,10 +54,9 @@ export default function FanShowcase() {
         .fan-card-placeholder-name {
           position: relative;
           z-index: 1;
-          font-family: var(--font-serif);
-          font-weight: 600;
-          font-style: italic;
+          font-family: var(--font-titre);
           font-size: 24px;
+          letter-spacing: 0.01em;
           color: rgba(var(--ivoire-rgb), 0.45);
           text-align: center;
           padding: 0 14px;
@@ -76,10 +74,9 @@ export default function FanShowcase() {
           z-index: 2;
         }
         .fan-card-name {
-          font-family: var(--font-serif);
-          font-style: italic;
-          font-weight: 600;
-          font-size: 22px;
+          font-family: var(--font-titre);
+          font-size: 24px;
+          letter-spacing: 0.01em;
           color: var(--ivoire);
           text-shadow: 0 2px 8px rgba(var(--marine-profond-rgb), 0.5);
           margin-bottom: 6px;
@@ -91,9 +88,8 @@ export default function FanShowcase() {
           text-shadow: 0 2px 8px rgba(var(--marine-profond-rgb), 0.4);
         }
         .fan-card-views-number {
-          font-family: var(--font-serif);
-          font-weight: 700;
-          font-size: 34px;
+          font-family: var(--font-titre);
+          font-size: 36px;
           line-height: 1;
           color: var(--ivoire);
           font-variant-numeric: lining-nums;
@@ -116,8 +112,8 @@ export default function FanShowcase() {
         @media (max-width: 768px) {
           .fan-title { font-size: clamp(32px, 9vw, 48px); margin: 0 0 16px; padding: 0 20px; }
           .fan-card-text { top: 10px; left: 10px; right: 10px; }
-          .fan-card-name { font-size: 18px; }
-          .fan-card-views-number { font-size: 26px; }
+          .fan-card-name { font-size: 19px; }
+          .fan-card-views-number { font-size: 28px; }
           .fan-card-views-suffix { font-size: 10px; }
           .fan-card-videos { font-size: 11px; }
           .fan-card-placeholder-name { font-size: 16px; }

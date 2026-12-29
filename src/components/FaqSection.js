@@ -93,11 +93,10 @@ export default function FaqSection() {
         }
         .faq-inner .eyebrow { margin-bottom: 14px; }
         .faq-title {
-          font-family: var(--font-serif);
-          font-weight: 600;
-          letter-spacing: 0.05em;
+          font-family: var(--font-titre);
+          letter-spacing: 0.01em;
           font-size: clamp(36px, 4.4vw, 64px);
-          line-height: 1.05;
+          line-height: 0.98;
           text-transform: uppercase;
           margin: 12px 0 0;
         }
@@ -124,9 +123,9 @@ export default function FaqSection() {
           text-align: left;
         }
         .faq-question-text {
-          font-family: var(--font-serif);
+          font-family: var(--font-texte);
           font-weight: 600;
-          font-size: 24px;
+          font-size: 20px;
           color: var(--encre);
         }
         .faq-icon {

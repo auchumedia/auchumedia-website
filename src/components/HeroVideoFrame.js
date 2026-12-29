@@ -1,38 +1,11 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { heroVideo } from '../data/hero';
-import { fan } from '../data/showcase';
-
-const lemireFillion = fan.find((c) => c.name === 'Équipe Lemire Fillion');
-const maher = fan.find((c) => c.name === 'Équipe Maher');
-const norcan = fan.find((c) => c.name === 'Nor-Can');
-const cardinal = fan.find((c) => c.name === 'Cardinal Asphalte');
 
 function PlayGlyph() {
   return (
     <span className="hvf-play-glyph" aria-hidden="true">
       <span className="hvf-play-triangle" />
     </span>
-  );
-}
-
-// Apparition douce au chargement (pas au scroll : le hero est déjà visible),
-// décalée de 80ms par carte. Respecte prefers-reduced-motion (affichage
-// immédiat, sans transition).
-function TiltedCard({ client, className, delayMs }) {
-  const [show, setShow] = useState(false);
-  useEffect(() => {
-    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (reduced) { setShow(true); return undefined; }
-    const t = setTimeout(() => setShow(true), 20 + delayMs);
-    return () => clearTimeout(t);
-  }, [delayMs]);
-
-  if (!client) return null;
-  return (
-    <div className={`hvf-tilted-card ${className} ${show ? 'is-in' : ''}`}>
-      <img src={client.img} alt="" loading="lazy" decoding="async" />
-      {client.views && <span className="hvf-tilted-pill">{client.views}</span>}
-    </div>
   );
 }
 
@@ -70,13 +43,6 @@ export default function HeroVideoFrame() {
 
   return (
     <div className="hvf-wrap">
-      <div className="hvf-tilted-cards" aria-hidden="true">
-        <TiltedCard client={lemireFillion} className="hvf-tilted-card-tl" delayMs={0} />
-        <TiltedCard client={norcan} className="hvf-tilted-card-tr" delayMs={80} />
-        <TiltedCard client={cardinal} className="hvf-tilted-card-bl" delayMs={160} />
-        <TiltedCard client={maher} className="hvf-tilted-card-br" delayMs={240} />
-      </div>
-
       <div className="hvf-frame cadre-double" style={{ aspectRatio: ratio }}>
         {hasSrc ? (
           <button
@@ -124,7 +90,7 @@ export default function HeroVideoFrame() {
         }
         .hvf-frame {
           width: 100%;
-          border-radius: var(--rayon-cadre);
+          border-radius: var(--radius-cadre);
           overflow: hidden;
           background: var(--marine-clair);
         }
@@ -179,71 +145,6 @@ export default function HeroVideoFrame() {
           border-top: 12px solid transparent;
           border-bottom: 12px solid transparent;
           border-left: 19px solid var(--marine);
-        }
-
-        .hvf-tilted-cards { display: none; }
-        .hvf-tilted-card {
-          position: absolute;
-          opacity: 0;
-          transform: translateY(12px) rotate(var(--rot, 0deg));
-          transition: opacity 500ms ease, transform 500ms ease;
-          border-radius: var(--rayon-cadre);
-          overflow: hidden;
-          border: 3px solid var(--ivoire);
-          box-shadow: 0 24px 48px rgba(var(--marine-profond-rgb), 0.45);
-          z-index: 2;
-        }
-        .hvf-tilted-card.is-in {
-          opacity: 1;
-          transform: rotate(var(--rot, 0deg));
-        }
-        .hvf-tilted-card img {
-          width: 100%;
-          height: 100%;
-          object-fit: cover;
-          display: block;
-        }
-        .hvf-tilted-pill {
-          position: absolute;
-          left: 10px;
-          bottom: 10px;
-          font-family: var(--font-serif);
-          font-weight: 700;
-          font-size: 16px;
-          letter-spacing: 0.02em;
-          color: var(--ivoire);
-          background: rgba(var(--marine-profond-rgb), 0.75);
-          padding: 4px 12px;
-          border-radius: 999px;
-          font-variant-numeric: lining-nums;
-        }
-        @media (prefers-reduced-motion: reduce) {
-          .hvf-tilted-card { transition: none; }
-        }
-
-        /* Tablette : seulement Maher et Nor-Can, plus petites. */
-        @media (min-width: 768px) and (max-width: 1023px) {
-          .hvf-tilted-cards { display: block; }
-          .hvf-tilted-card { width: 108px; aspect-ratio: 3 / 4; }
-          .hvf-tilted-card-tl, .hvf-tilted-card-bl { display: none; }
-          .hvf-tilted-card-tr { top: -18px; right: -22px; --rot: 6deg; }
-          .hvf-tilted-card-br { bottom: -18px; right: -22px; --rot: -7deg; }
-        }
-
-        /* Desktop : les 4 coins, cartes agrandies (~+30%). Décalage vertical
-           volontairement généreux (-130px) : avec un cadre 16/9 assez bas,
-           ancrer les cartes près du bord (comme avant, -28px) les faisait
-           plonger jusqu'au centre du cadre et se chevaucher entre elles —
-           les pousser plus loin dans la marge au-dessus/en dessous du cadre
-           (le hero centre la colonne vidéo verticalement, cette marge existe
-           déjà) les garde distinctes et dégagées du bouton de lecture. */
-        @media (min-width: 1024px) {
-          .hvf-tilted-cards { display: block; }
-          .hvf-tilted-card { width: 166px; aspect-ratio: 3 / 4; }
-          .hvf-tilted-card-tl { top: -130px; left: -36px; --rot: -7deg; }
-          .hvf-tilted-card-tr { top: -130px; right: -36px; --rot: 6deg; }
-          .hvf-tilted-card-bl { bottom: -180px; left: -36px; --rot: 4deg; }
-          .hvf-tilted-card-br { bottom: -180px; right: -36px; --rot: -8deg; }
         }
 
         .hvf-dialog {

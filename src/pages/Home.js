@@ -53,7 +53,7 @@ function NotreApproche() {
     >
       <div>
         <FadeIn>
-          <h2 style={{ fontFamily: 'var(--font-serif)', fontWeight: 600, letterSpacing: '0.05em', textAlign: 'center', fontSize: 'clamp(36px, 5.5vw, 64px)', lineHeight: 1.05, margin: '0 auto 20px', textTransform: 'uppercase', maxWidth: '760px', color: 'var(--encre)' }}>
+          <h2 style={{ fontFamily: 'var(--font-titre)', letterSpacing: '0.01em', textAlign: 'center', fontSize: 'clamp(36px, 5.5vw, 64px)', lineHeight: 0.98, margin: '0 auto 20px', textTransform: 'uppercase', maxWidth: '760px', color: 'var(--encre)' }}>
             Pas du contenu de masse.<br />
             <span style={{ color: 'var(--marine)' }}>Du contenu qui marque.</span>
           </h2>
@@ -95,9 +95,8 @@ function NotreApproche() {
 // scroll "smooth", qui vise une position fixe calculée au départ — ce qui
 // fait atterrir le scroll au mauvais endroit une fois l'animation terminée.
 // Un saut instantané, refait après document.fonts.ready puis après l'événement
-// "load", corrige toute dérive (le swap de Cormorant Garamond/DM Sans change
-// assez la hauteur des titres pour décaler les ancres plus basses sur la
-// page) sans
+// "load", corrige toute dérive (le swap de Bebas Neue/DM Sans change assez la
+// hauteur des titres pour décaler les ancres plus basses sur la page) sans
 // jamais avoir à "rattraper" une cible qui bouge pendant une animation.
 function useScrollToHashOnMount() {
   useEffect(() => {

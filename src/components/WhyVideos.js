@@ -88,11 +88,10 @@ export default function WhyVideos() {
         }
         .wv-title {
           margin: 12px 0 0;
-          font-family: var(--font-serif);
-          font-weight: 600;
-          letter-spacing: 0.05em;
+          font-family: var(--font-titre);
+          letter-spacing: 0.01em;
           font-size: clamp(38px, 4.6vw, 64px);
-          line-height: 1.05;
+          line-height: 0.98;
           text-transform: uppercase;
         }
         .wv-title-ivoire { color: var(--ivoire); }
@@ -116,7 +115,7 @@ export default function WhyVideos() {
         .wv-card {
           background: var(--marine-clair);
           border: 1px solid rgba(var(--laiton-rgb), 0.35);
-          border-radius: var(--rayon-carte);
+          border-radius: var(--radius-carte);
           display: flex;
           flex-direction: column;
         }
@@ -124,7 +123,7 @@ export default function WhyVideos() {
           position: relative;
           width: 100%;
           aspect-ratio: 16 / 10;
-          border-radius: var(--rayon-cadre);
+          border-radius: var(--radius-cadre);
           overflow: hidden;
           margin-bottom: 20px;
         }
@@ -136,8 +135,7 @@ export default function WhyVideos() {
           object-fit: cover;
         }
         .wv-num {
-          font-family: var(--font-serif);
-          font-weight: 700;
+          font-family: var(--font-titre);
           font-size: 56px;
           line-height: 1;
           color: var(--laiton-clair);
@@ -145,10 +143,10 @@ export default function WhyVideos() {
           margin-bottom: 4px;
         }
         .wv-card-title {
-          font-family: var(--font-serif);
-          font-weight: 600;
-          font-size: 28px;
-          line-height: 1.05;
+          font-family: var(--font-titre);
+          letter-spacing: 0.01em;
+          font-size: 32px;
+          line-height: 1;
           color: var(--ivoire);
           margin: 0 0 12px;
         }
@@ -160,10 +158,10 @@ export default function WhyVideos() {
           margin: 0 0 20px;
         }
         .wv-card-question {
-          font-family: var(--font-serif);
-          font-style: italic;
-          font-size: 19px;
-          line-height: 1.4;
+          font-family: var(--font-texte);
+          font-weight: 500;
+          font-size: 16px;
+          line-height: 1.5;
           color: var(--ivoire);
           border-left: 1px solid var(--laiton);
           padding-left: 14px;

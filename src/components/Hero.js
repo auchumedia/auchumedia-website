@@ -106,15 +106,15 @@ export default function Hero() {
         }
 
         .hero-title {
-          font-family: var(--font-serif);
-          font-weight: 600;
+          font-family: var(--font-titre);
           color: var(--ivoire);
-          font-size: clamp(52px, 6.2vw, 92px);
-          line-height: 1.02;
+          font-size: clamp(56px, 6.6vw, 96px);
+          line-height: 0.95;
+          letter-spacing: 0.01em;
           text-transform: uppercase;
           margin: 20px 0 0;
         }
-        .hero-accent { color: var(--laiton-clair); font-style: italic; }
+        .hero-accent { color: var(--laiton-clair); }
         .hero-subtitle {
           font-family: var(--font-texte);
           font-size: 18px;
@@ -135,7 +135,6 @@ export default function Hero() {
 
         @media (min-width: 1024px) {
           .hero-inner { grid-template-columns: 1fr 1fr; gap: 72px; }
-          .hero-video-col { padding: 0 36px 36px 0; }
         }
 
         @media (min-width: 769px) {

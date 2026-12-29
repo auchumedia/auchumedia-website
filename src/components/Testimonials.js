@@ -294,11 +294,10 @@ export default function Testimonials() {
         }
         .testi-title {
           margin: 12px 0 0;
-          font-family: var(--font-serif);
-          font-weight: 600;
-          letter-spacing: 0.05em;
+          font-family: var(--font-titre);
+          letter-spacing: 0.01em;
           font-size: clamp(36px, 4.4vw, 56px);
-          line-height: 1.05;
+          line-height: 0.98;
           text-transform: uppercase;
         }
         .testi-title-dark { color: var(--encre); }
@@ -360,7 +359,7 @@ export default function Testimonials() {
           scroll-snap-align: start;
           background: var(--ivoire-carte);
           border: 1px solid rgba(var(--laiton-rgb), 0.35);
-          border-radius: var(--rayon-carte);
+          border-radius: var(--radius-carte);
           display: flex;
           flex-direction: column;
           text-align: left;
@@ -370,7 +369,7 @@ export default function Testimonials() {
           position: relative;
           width: 100%;
           aspect-ratio: 9 / 16;
-          border-radius: var(--rayon-cadre);
+          border-radius: var(--radius-cadre);
           overflow: hidden;
           margin-bottom: 16px;
           background: var(--marine-profond);
@@ -422,18 +421,18 @@ export default function Testimonials() {
         }
         .testi-quote-mark {
           display: block;
-          font-family: var(--font-serif);
-          font-size: 48px;
+          font-family: var(--font-titre);
+          font-size: 40px;
           line-height: 1;
           color: var(--laiton);
-          margin-bottom: -6px;
+          margin-bottom: 2px;
         }
         .testi-texte {
-          font-family: var(--font-serif);
-          font-style: italic;
-          font-size: 22px;
+          font-family: var(--font-texte);
+          font-weight: 500;
+          font-size: 20px;
           color: var(--encre);
-          line-height: 1.45;
+          line-height: 1.55;
           margin: 0 0 22px;
           flex: 1;
         }

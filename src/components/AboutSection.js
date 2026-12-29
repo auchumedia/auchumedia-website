@@ -71,16 +71,15 @@ export default function AboutSection() {
           max-width: 620px;
         }
         .about-title {
-          font-family: var(--font-serif);
-          font-weight: 600;
-          letter-spacing: 0.05em;
+          font-family: var(--font-titre);
+          letter-spacing: 0.01em;
           font-size: clamp(32px, 5vw, 56px);
-          line-height: 1.05;
+          line-height: 0.98;
           text-transform: uppercase;
           margin: 12px 0 20px;
         }
         .about-title-dark { color: var(--ivoire); }
-        .about-title-blue { color: var(--laiton-clair); font-style: italic; }
+        .about-title-blue { color: var(--laiton-clair); }
         .about-paragraph {
           font-family: var(--font-texte);
           font-size: 18px;
@@ -98,7 +97,7 @@ export default function AboutSection() {
         .about-photo-frame {
           flex: 1 1 50%;
           aspect-ratio: 4 / 5;
-          border-radius: var(--rayon-cadre);
+          border-radius: var(--radius-cadre);
           overflow: hidden;
         }
         .about-photo-img {

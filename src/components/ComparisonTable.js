@@ -109,7 +109,7 @@ export default function ComparisonTable() {
         }
         .ct2-card-bg {
           background: var(--ivoire-carte);
-          border-radius: var(--rayon-carte);
+          border-radius: var(--radius-carte);
           box-shadow: 0 24px 50px rgba(var(--marine-rgb), 0.1);
           margin: -28px 0;
           z-index: 1;
@@ -168,7 +168,7 @@ export default function ComparisonTable() {
           .ct-mobile { display: flex; flex-direction: column; gap: 12px; }
           .ct-card {
             background: var(--ivoire-carte);
-            border-radius: var(--rayon-carte);
+            border-radius: var(--radius-carte);
             padding: 20px;
           }
           .ct-card-title {

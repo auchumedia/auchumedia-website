@@ -209,10 +209,9 @@ export function Nav() {
         }
         .nav-link.is-active::after { right: 0; }
         .nav-link-mobile {
-          font-family: var(--font-serif);
-          font-weight: 600;
+          font-family: var(--font-titre);
           font-size: 34px;
-          letter-spacing: 0.04em;
+          letter-spacing: 0.01em;
         }
         .nav-link-mobile::after { display: none; }
 

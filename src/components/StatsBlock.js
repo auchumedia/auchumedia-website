@@ -122,7 +122,7 @@ export default function StatsBlock() {
           margin-bottom: -93px;
           background: var(--marine);
           box-shadow: 0 10px 40px rgba(var(--marine-rgb), 0.4);
-          border-radius: var(--rayon-cadre);
+          border-radius: var(--radius-cadre);
           display: flex;
           padding: 40px 32px;
         }
@@ -139,8 +139,7 @@ export default function StatsBlock() {
           display: flex;
           align-items: baseline;
           justify-content: center;
-          font-family: var(--font-serif);
-          font-weight: 600;
+          font-family: var(--font-titre);
           font-size: clamp(56px, 7vw, 104px);
           line-height: 1;
           color: var(--ivoire);
@@ -150,12 +149,12 @@ export default function StatsBlock() {
         .odo-digit {
           display: inline-block;
           overflow: hidden;
-          height: 1.08em;
-          line-height: 1.08;
+          height: 1em;
+          line-height: 1;
           vertical-align: top;
         }
         .odo-track { display: block; will-change: transform; font-variant-numeric: lining-nums tabular-nums; }
-        .odo-row { display: block; height: 1.08em; line-height: 1.08; }
+        .odo-row { display: block; height: 1em; line-height: 1; }
         .odo-sep { display: inline-block; width: 0.28em; }
 
         .stats-label {

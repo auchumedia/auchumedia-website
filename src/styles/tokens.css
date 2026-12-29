@@ -1,7 +1,7 @@
-/* AuchuMedia — design tokens "old money". Toute couleur, police ou rayon
-   utilisé dans un composant doit passer par une variable définie ici : pour
-   changer la palette ou les typos du site, il ne doit y avoir qu'un seul
-   fichier à modifier. */
+/* AuchuMedia — design tokens "old money", version typo moderne. Toute
+   couleur, police ou rayon utilisé dans un composant doit passer par une
+   variable définie ici : pour changer la palette ou les typos du site, il
+   ne doit y avoir qu'un seul fichier à modifier. */
 :root {
   /* ---- Couleurs (triplets RGB pour composer des rgba() en alpha) ---- */
   --marine-profond-rgb: 9, 26, 64;
@@ -32,14 +32,17 @@
   --ivoire-texte: rgba(var(--ivoire-rgb), 0.86);
   --encre-texte: rgba(var(--encre-rgb), 0.72);
 
-  /* ---- Typographie ---- */
-  --font-serif: 'Cormorant Garamond', serif;
+  /* ---- Typographie ----
+     Un seul endroit à changer pour remplacer la police d'affichage : cette
+     variable (et le chargement de la police dans public/index.html). */
+  --font-titre: 'Bebas Neue', sans-serif;
   --font-texte: 'DM Sans', sans-serif;
 
-  /* ---- Rayons ---- */
-  --rayon-carte: 6px;
-  --rayon-cadre: 4px;
-  --rayon-bouton: 2px;
+  /* ---- Rayons : version "plus douce" (pas de grands arrondis 20-24px,
+     pas de rectangles stricts 2-4px non plus). ---- */
+  --radius-carte: 12px;
+  --radius-cadre: 10px;
+  --radius-bouton: 8px;
 }
 
 /* Étiquette (ancienne "eyebrow" mono) : DM Sans 600 majuscules. Couleur par
@@ -59,23 +62,20 @@
 }
 
 h1.titre, .h1-style {
-  font-family: var(--font-serif);
-  font-weight: 600;
+  font-family: var(--font-titre);
   text-transform: uppercase;
-  font-size: clamp(52px, 6.2vw, 92px);
-  line-height: 1.02;
+  letter-spacing: 0.01em;
+  font-size: clamp(56px, 6.6vw, 96px);
+  line-height: 0.95;
   margin: 0;
-  font-variant-numeric: lining-nums;
 }
 h2.titre, .h2-style {
-  font-family: var(--font-serif);
-  font-weight: 600;
+  font-family: var(--font-titre);
   text-transform: uppercase;
-  letter-spacing: 0.05em;
-  font-size: clamp(38px, 4.6vw, 64px);
-  line-height: 1.05;
+  letter-spacing: 0.01em;
+  font-size: clamp(40px, 4.6vw, 64px);
+  line-height: 0.98;
   margin: 0;
-  font-variant-numeric: lining-nums;
 }
 
 .texte {
@@ -87,7 +87,7 @@ h2.titre, .h2-style {
   .texte { font-size: 18px; }
 }
 
-/* ---- Boutons : rectangulaires (rayon 2px), DM Sans 600 majuscules ---- */
+/* ---- Boutons : DM Sans 700 majuscules, rayon doux ---- */
 .btn {
   display: inline-flex;
   align-items: center;
@@ -95,13 +95,13 @@ h2.titre, .h2-style {
   gap: 10px;
   height: 52px;
   padding: 0 28px;
-  border-radius: var(--rayon-bouton);
+  border-radius: var(--radius-bouton);
   border: none;
   cursor: pointer;
   font-family: var(--font-texte);
-  font-weight: 600;
-  font-size: 13px;
-  letter-spacing: 0.16em;
+  font-weight: 700;
+  font-size: 14px;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
   white-space: nowrap;
   transition: background-color 0.2s ease, color 0.2s ease;
@@ -127,8 +127,10 @@ h2.titre, .h2-style {
   align-items: center;
   gap: 8px;
   font-family: var(--font-texte);
-  font-weight: 600;
-  font-size: 15px;
+  font-weight: 700;
+  font-size: 14px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
   background: none;
   border: none;
   cursor: pointer;
@@ -139,15 +141,15 @@ h2.titre, .h2-style {
 .lien-secondaire:hover { gap: 12px; opacity: 0.8; }
 
 .carte {
-  border-radius: var(--rayon-carte);
+  border-radius: var(--radius-carte);
   padding: 32px;
 }
 @media (max-width: 768px) {
   .carte { padding: 24px; }
 }
 
-/* ---- Ornement récurrent sous un titre centré : filet laiton (56px au
-   total) avec un losange de 6px au milieu. ---- */
+/* ---- Ornement récurrent sous un titre centré : simple trait laiton de
+   40px (plus de losange). ---- */
 .ornement {
   display: flex;
   align-items: center;
@@ -155,33 +157,15 @@ h2.titre, .h2-style {
   margin: 0 0 40px;
 }
 .ornement-line {
-  width: 25px;
+  width: 40px;
   height: 1px;
   background: var(--laiton);
-  flex-shrink: 0;
-}
-.ornement-diamond {
-  width: 6px;
-  height: 6px;
-  background: var(--laiton);
-  transform: rotate(45deg);
-  flex-shrink: 0;
 }
 
-/* ---- Double cadre laiton, pour les cadres importants (vidéo du hero,
-   bloc de stats, photos de À propos) : filet extérieur plein, filet
-   intérieur à 8px à 45% d'opacité. ---- */
+/* ---- Cadre simple laiton à 40%, pour les cadres importants (vidéo du
+   hero, bloc de stats, photos de À propos, tableau). ---- */
 .cadre-double {
-  position: relative;
-  border: 1px solid var(--laiton);
-}
-.cadre-double::after {
-  content: '';
-  position: absolute;
-  inset: 8px;
-  border: 1px solid rgba(var(--laiton-rgb), 0.45);
-  border-radius: inherit;
-  pointer-events: none;
+  border: 1px solid rgba(var(--laiton-rgb), 0.4);
 }
 
 /* Apparition douce unique au premier passage dans la zone visible. */
