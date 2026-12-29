@@ -24,11 +24,7 @@ function Cross() {
 }
 
 function AuchuLogo() {
-  return (
-    <span className="ct-auchu-logo">
-      <span className="ct-auchu-logo-bold">AUCHU</span><span className="ct-auchu-logo-light">MEDIA</span>
-    </span>
-  );
+  return <img className="ct-auchu-logo" src="/AUCHU.png.png" alt="AuchuMedia" />;
 }
 
 export default function ComparisonTable() {
@@ -135,13 +131,9 @@ export default function ComparisonTable() {
           padding: 40px 32px 22px;
         }
         .ct-auchu-logo {
-          font-family: var(--font-titre);
-          font-size: 22px;
-          line-height: 1;
-          text-transform: uppercase;
-          color: var(--encre);
+          height: 22px;
+          width: auto;
         }
-        .ct-auchu-logo-light { opacity: 0.55; }
 
         .ct2-label {
           position: relative; z-index: 2;
@@ -209,7 +201,7 @@ export default function ComparisonTable() {
           .ct2-auchu span { font-size: 14px; }
           .ct2-auchu-last { padding-bottom: 28px; }
           .ct2-header-auchu { padding: 28px 22px 16px; }
-          .ct-auchu-logo { font-size: 19px; }
+          .ct-auchu-logo { height: 19px; }
         }
       `}</style>
     </div>

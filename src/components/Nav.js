@@ -113,7 +113,7 @@ export function Nav() {
 
       <nav className={`site-nav ${scrolled ? 'is-solid' : ''}`}>
         <Link to="/" onClick={() => setMobileOpen(false)} className="nav-logo">
-          <span className="nav-logo-bold">AUCHU</span><span className="nav-logo-light">MEDIA</span>
+          <img src="/Copie de AUCHU.png.png" alt="AuchuMedia" />
         </Link>
 
         <div className="nav-center">
@@ -171,15 +171,15 @@ export function Nav() {
         }
 
         .nav-logo {
-          font-family: var(--font-titre);
-          font-size: 22px;
-          line-height: 1;
-          text-transform: uppercase;
+          display: inline-flex;
+          align-items: center;
           flex-shrink: 0;
-          color: #fff;
         }
-        .nav-logo-bold { font-weight: 400; }
-        .nav-logo-light { opacity: 0.6; }
+        .nav-logo img {
+          height: 28px;
+          width: auto;
+          display: block;
+        }
 
         .nav-center {
           display: flex;
@@ -262,6 +262,7 @@ export function Nav() {
           .nav-center { display: none; }
           .nav-cta { display: none; }
           .nav-hamburger { display: flex; }
+          .nav-logo img { height: 24px; }
         }
       `}</style>
     </>

@@ -30,7 +30,7 @@ export default function Footer() {
       <div className="footer-inner">
         <div className="footer-row">
           <Link to="/" className="footer-logo">
-            <span className="footer-logo-bold">AUCHU</span><span className="footer-logo-light">MEDIA</span>
+            <img src="/Copie de AUCHU.png.png" alt="AuchuMedia" />
           </Link>
 
           <nav className="footer-nav" aria-label="Pied de page">
@@ -78,14 +78,15 @@ export default function Footer() {
           padding-bottom: 32px;
         }
         .footer-logo {
-          font-family: var(--font-titre);
-          font-size: 20px;
-          line-height: 1;
-          text-transform: uppercase;
+          display: inline-flex;
+          align-items: center;
           flex-shrink: 0;
         }
-        .footer-logo-bold { color: #ffffff; }
-        .footer-logo-light { color: rgba(255,255,255,0.5); }
+        .footer-logo img {
+          height: 22px;
+          width: auto;
+          display: block;
+        }
 
         .footer-nav {
           display: flex;
