@@ -56,7 +56,7 @@ function FaqItem({ item, index, isOpen, onToggle }) {
 }
 
 export default function FaqSection() {
-  const [openIndex, setOpenIndex] = useState(0);
+  const [openIndex, setOpenIndex] = useState(null);
   const [ref, isIn] = useReveal(0.1);
 
   const toggle = (i) => setOpenIndex((cur) => (cur === i ? null : i));

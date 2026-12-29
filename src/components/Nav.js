@@ -119,7 +119,7 @@ export function Nav() {
 
       <nav className={`site-nav ${scrolled ? 'is-solid' : ''}`}>
         <Link to="/" onClick={() => setMobileOpen(false)} className="nav-logo">
-          <img src="/Copie de AUCHU.png.png" alt="AuchuMedia" />
+          <img src="/auchu-logo-white.svg" width="169" height="28" alt="AuchuMedia" />
         </Link>
 
         <div className="nav-center">

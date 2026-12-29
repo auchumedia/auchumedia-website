@@ -9,9 +9,18 @@ const FOOTER_NAV = [
   { id: 'faq', label: 'FAQ' },
 ];
 
-// Lien Instagram réellement existant pour AuchuMedia (voir Nav/ancien pied de
-// page). Aucun autre réseau trouvé ailleurs dans le projet.
-const INSTAGRAM_URL = 'https://instagram.com/auchumedia';
+// Compte Instagram personnel de Raphaël.
+const INSTAGRAM_URL = 'https://www.instagram.com/raphauch8/';
+
+function InstagramIcon() {
+  return (
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <rect x="2" y="2" width="20" height="20" rx="5" ry="5" />
+      <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+      <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" />
+    </svg>
+  );
+}
 
 export default function Footer() {
   const location = useLocation();
@@ -30,7 +39,7 @@ export default function Footer() {
       <div className="footer-inner">
         <div className="footer-row">
           <Link to="/" className="footer-logo">
-            <img src="/Copie de AUCHU.png.png" alt="AuchuMedia" />
+            <img src="/auchu-logo-white.svg" width="135" height="22" alt="AuchuMedia" />
           </Link>
 
           <nav className="footer-nav" aria-label="Pied de page">
@@ -48,8 +57,15 @@ export default function Footer() {
           </nav>
 
           <div className="footer-contact">
-            <a href="mailto:raphael@auchumedia.com" className="footer-link">raphael@auchumedia.com</a>
-            <a href={INSTAGRAM_URL} target="_blank" rel="noreferrer" className="footer-link">Instagram</a>
+            <a
+              href={INSTAGRAM_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="footer-link footer-instagram"
+              aria-label="Instagram de Raphaël, @raphauch8"
+            >
+              <InstagramIcon />
+            </a>
           </div>
         </div>
 
@@ -113,6 +129,14 @@ export default function Footer() {
           transition: color 0.2s;
         }
         .footer-link:hover { color: var(--orange); }
+        .footer-instagram {
+          display: inline-flex;
+          align-items: center;
+          justify-content: center;
+          width: 44px;
+          height: 44px;
+          margin: -10px;
+        }
 
         .footer-bottom {
           border-top: 1px solid rgba(var(--orange-rgb), 0.2);
