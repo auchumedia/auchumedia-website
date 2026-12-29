@@ -62,8 +62,8 @@ export default function Footer() {
       <style>{`
         .site-footer {
           position: relative;
-          background: var(--sombre-profond);
-          border-top: 1px solid rgba(var(--accent-rgb), 0.35);
+          background: var(--brun-profond);
+          border-top: 1px solid rgba(var(--orange-rgb), 0.35);
           padding: 48px 60px 32px;
         }
         .footer-inner {
@@ -112,10 +112,10 @@ export default function Footer() {
           white-space: nowrap;
           transition: color 0.2s;
         }
-        .footer-link:hover { color: var(--accent-clair); }
+        .footer-link:hover { color: var(--orange); }
 
         .footer-bottom {
-          border-top: 1px solid rgba(var(--accent-rgb), 0.2);
+          border-top: 1px solid rgba(var(--orange-rgb), 0.2);
           padding-top: 24px;
           display: flex;
           justify-content: space-between;

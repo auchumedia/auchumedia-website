@@ -1,48 +1,50 @@
-/* AuchuMedia — design tokens "orange vintage". Toute couleur, police ou
-   rayon utilisé dans un composant doit passer par une variable définie ici :
-   pour changer la palette ou les typos du site, il ne doit y avoir qu'un
-   seul fichier à modifier. */
+/* AuchuMedia — design tokens. Brun = couleur principale (tous les grands
+   fonds foncés) ; orange = couleur secondaire (accents, boutons, filets).
+   Toute couleur, police ou rayon utilisé dans un composant doit passer par
+   une variable définie ici : pour changer la palette ou les typos du site,
+   il ne doit y avoir qu'un seul fichier à modifier. */
 :root {
   /* ---- Couleurs (triplets RGB pour composer des rgba() en alpha) ---- */
-  --sombre-profond-rgb: 20, 13, 10;
-  --principal-rgb: 184, 79, 23;
-  --principal-fonce-rgb: 143, 61, 18;
-  --sombre-rgb: 31, 22, 18;
-  --sombre-carte-rgb: 51, 36, 27;
-  --sable-rgb: 233, 222, 201;
-  --creme-rgb: 247, 246, 221;
+  --brun-principal-rgb: 31, 22, 18;
+  --brun-carte-rgb: 51, 36, 27;
+  --brun-chocolat-rgb: 58, 28, 12;
+  --brun-profond-rgb: 20, 13, 10;
+  --orange-rgb: 217, 103, 42;
+  --orange-fonce-rgb: 184, 79, 23;
+  --orange-clair-rgb: 226, 122, 63;
+  --creme-fond-rgb: 243, 235, 221;
   --creme-carte-rgb: 251, 246, 236;
-  --accent-rgb: 217, 169, 106;
-  --accent-clair-rgb: 240, 217, 176;
+  --creme-rgb: 247, 246, 221;
   --accent-texte-rgb: 138, 58, 15;
   --encre-rgb: 31, 22, 18;
   --erreur-rgb: 150, 58, 46;
-  --brun-rgb: 58, 28, 12;
-  --brun-clair-rgb: 74, 37, 20;
-  --creme-fond-rgb: 243, 235, 221;
-  --orange-sur-sombre-rgb: 217, 103, 42;
 
-  --sombre-profond: #140D0A;
-  --principal: #B84F17;
-  --principal-fonce: #8F3D12;
-  --sombre: #1F1612;
-  --sombre-carte: #33241B;
-  --sable: #E9DEC9;
-  --creme: #F7F6DD;
+  /* Brun : fond principal de toutes les grandes sections foncées (hero, nav,
+     stats, Pourquoi nos vidéos, pied de page). */
+  --brun-principal: #1F1612;
+  --brun-carte: #33241B;
+  /* Brun chocolat : accent sur fond orange (seule section encore orange :
+     À propos) et survols. */
+  --brun-chocolat: #3A1C0C;
+  --brun-profond: #140D0A;
+
+  /* Orange : couleur secondaire — accents de titres, étiquettes, boutons et
+     filets sur fond brun. */
+  --orange: #D9672A;
+  /* Orange foncé : fond de la section À propos (seul grand fond orange
+     restant) ; sert aussi d'accent sur fond clair (mots mis en valeur, ✓,
+     ornements). */
+  --orange-fonce: #B84F17;
+  /* Survol des boutons orange sur fond brun. */
+  --orange-clair: #E27A3F;
+
+  --creme-fond: #F3EBDD;
   --creme-carte: #FBF6EC;
-  --accent: #D9A96A;
-  --accent-clair: #F0D9B0;
+  /* Blanc sali : textes sur fond brun ou orange. */
+  --creme: #F7F6DD;
   --accent-texte: #8A3A0F;
   --encre: #1F1612;
   --erreur: #963A2E;
-  /* Brun chocolat : accent sur fond orange (marque secondaire). */
-  --brun: #3A1C0C;
-  --brun-clair: #4A2514;
-  /* Crème d'origine : fond de toutes les sections claires. --creme reste
-     réservé aux textes sur fond orange ou brun. */
-  --creme-fond: #F3EBDD;
-  /* Orange légèrement éclairci : accent sur fond brun (--sombre). */
-  --orange-sur-sombre: #D9672A;
 
   /* Texte sur fond sombre / clair — opacités choisies pour le contraste AA */
   --creme-texte: rgba(var(--creme-rgb), 0.88);
@@ -62,8 +64,8 @@
 }
 
 /* Étiquette (ancienne "eyebrow" mono) : DM Sans 600 majuscules. Couleur par
-   défaut pensée pour un fond clair (crème/sable) ; .eyebrow-sombre pour un
-   fond sombre ou orange. */
+   défaut pensée pour un fond clair (crème) ; .eyebrow-sombre pour un fond
+   brun (orange, 12px/600, ex. Pourquoi nos vidéos). */
 .eyebrow {
   display: inline-block;
   font-family: var(--font-texte);
@@ -74,13 +76,19 @@
   color: var(--accent-texte);
 }
 .eyebrow-sombre {
-  color: var(--orange-sur-sombre);
+  color: var(--orange);
 }
-/* Variante brune sur fond orange (hero, À propos) : plus de contraste que
-   le brun pur à cette petite taille, donc DM Sans 700/14px au lieu de
-   600/12px. */
+/* Variante brun chocolat sur fond orange (À propos, seule section restée
+   orange) : plus de contraste que le brun pur à cette petite taille, donc
+   DM Sans 700/14px au lieu de 600/12px. */
 .eyebrow-brun {
-  color: var(--brun);
+  color: var(--brun-chocolat);
+  font-weight: 700;
+  font-size: 14px;
+}
+/* Variante orange sur fond brun (hero) : même traitement 700/14px. */
+.eyebrow-orange {
+  color: var(--orange);
   font-weight: 700;
   font-size: 14px;
 }
@@ -130,26 +138,26 @@ h2.titre, .h2-style {
   white-space: nowrap;
   transition: background-color 0.2s ease, color 0.2s ease;
 }
-/* Primaire sur fond sombre ou orange : fond brun chocolat, texte crème. */
-.btn-primaire-sombre { background: var(--brun); color: var(--creme); }
-.btn-primaire-sombre:hover { background: var(--brun-clair); }
-/* Primaire sur fond clair (crème/sable) : fond principal, texte crème. */
-.btn-primaire-clair { background: var(--principal); color: var(--creme); }
-.btn-primaire-clair:hover { background: var(--principal-fonce); }
-/* Secondaire sur fond sombre/orange : contour accent, remplissage crème au survol. */
+/* Primaire sur fond brun (ou orange) : fond orange, texte brun principal. */
+.btn-primaire-sombre { background: var(--orange); color: var(--brun-principal); }
+.btn-primaire-sombre:hover { background: var(--orange-clair); }
+/* Primaire sur fond clair (crème) : fond brun principal, texte crème. */
+.btn-primaire-clair { background: var(--brun-principal); color: var(--creme); }
+.btn-primaire-clair:hover { background: var(--brun-carte); }
+/* Secondaire sur fond brun/orange : contour orange, remplissage crème au survol. */
 .btn-secondaire {
   background: transparent;
-  color: var(--accent-clair);
-  border: 1px solid var(--accent);
+  color: var(--orange);
+  border: 1px solid var(--orange);
 }
-.btn-secondaire:hover { background: var(--creme); color: var(--sombre); }
+.btn-secondaire:hover { background: var(--creme); color: var(--brun-principal); }
 /* Secondaire sur fond clair : contour accent-texte. */
 .btn-secondaire-clair {
   background: transparent;
   color: var(--accent-texte);
   border: 1px solid var(--accent-texte);
 }
-.btn-secondaire-clair:hover { background: var(--principal); color: var(--creme); border-color: var(--principal); }
+.btn-secondaire-clair:hover { background: var(--brun-principal); color: var(--creme); border-color: var(--brun-principal); }
 
 /* Lien secondaire simple (remplace les anciens boutons ronds à flèche) :
    texte + flèche, l'écart entre les deux s'agrandit légèrement au survol. */
@@ -168,7 +176,7 @@ h2.titre, .h2-style {
   color: var(--accent-texte);
   transition: gap 0.2s ease, opacity 0.2s ease;
 }
-.lien-secondaire-sombre { color: var(--brun); }
+.lien-secondaire-sombre { color: var(--orange); }
 .lien-secondaire-sombre:hover { color: var(--creme); }
 .lien-secondaire:hover { gap: 12px; opacity: 0.8; }
 
@@ -180,8 +188,8 @@ h2.titre, .h2-style {
   .carte { padding: 24px; }
 }
 
-/* ---- Ornement récurrent sous un titre centré : simple trait accent de
-   40px (plus de losange). ---- */
+/* ---- Ornement récurrent sous un titre centré : simple trait de 40px
+   (plus de losange). ---- */
 .ornement {
   display: flex;
   align-items: center;
@@ -191,13 +199,14 @@ h2.titre, .h2-style {
 .ornement-line {
   width: 40px;
   height: 1px;
-  background: var(--accent);
+  background: var(--orange-fonce);
 }
 
-/* ---- Cadre simple accent à 40%, pour les cadres importants sur fond
-   sombre ou orange (vidéo du hero, bloc de stats, photos de À propos). ---- */
+/* ---- Cadre simple orange à 40%, pour les cadres importants sur fond
+   brun ou orange (vidéo du hero, photos de À propos et de Pourquoi nos
+   vidéos). ---- */
 .cadre-double {
-  border: 1px solid rgba(var(--accent-rgb), 0.4);
+  border: 1px solid rgba(var(--orange-rgb), 0.4);
 }
 /* Variante pour les cadres sur fond clair (tableau "Notre approche") :
    filet accent-texte à 35%. */

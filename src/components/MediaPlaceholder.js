@@ -13,7 +13,7 @@ export default function MediaPlaceholder({ label, caption }) {
           position: relative;
           width: 100%;
           height: 100%;
-          background: var(--sombre-carte);
+          background: var(--brun-carte);
           overflow: hidden;
           display: flex;
           flex-direction: column;
@@ -29,7 +29,7 @@ export default function MediaPlaceholder({ label, caption }) {
           font-weight: 600;
           letter-spacing: 0.24em;
           text-transform: uppercase;
-          color: var(--accent-clair);
+          color: var(--orange);
         }
         .media-placeholder-caption {
           font-family: var(--font-texte);
@@ -37,7 +37,7 @@ export default function MediaPlaceholder({ label, caption }) {
           font-weight: 600;
           letter-spacing: 0.1em;
           text-transform: uppercase;
-          color: rgba(var(--accent-clair-rgb), 0.6);
+          color: rgba(var(--orange-rgb), 0.6);
         }
       `}</style>
     </div>

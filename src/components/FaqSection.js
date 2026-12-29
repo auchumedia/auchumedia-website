@@ -101,7 +101,7 @@ export default function FaqSection() {
           margin: 12px 0 0;
         }
         .faq-title-dark { color: var(--encre); }
-        .faq-title-blue { color: var(--principal); }
+        .faq-title-blue { color: var(--orange-fonce); }
 
         .faq-accordion {
           text-align: left;
@@ -132,7 +132,7 @@ export default function FaqSection() {
           flex-shrink: 0;
           width: 36px;
           height: 36px;
-          border: 1px solid var(--accent);
+          border: 1px solid var(--accent-texte);
           background: transparent;
           font-family: var(--font-texte);
           font-size: 18px;

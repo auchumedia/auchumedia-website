@@ -21,7 +21,7 @@ export default function FanShowcase() {
         }
         .fan-title {
           font-family: var(--font-titre);
-          color: var(--principal);
+          color: var(--orange-fonce);
           font-size: clamp(36px, 4.6vw, 64px);
           line-height: 0.98;
           text-align: center;
@@ -36,8 +36,8 @@ export default function FanShowcase() {
           aspect-ratio: 9 / 14;
           border-radius: 22px;
           overflow: hidden;
-          border: 1px solid rgba(var(--accent-rgb), 0.55);
-          box-shadow: 0 20px 44px rgba(var(--sombre-profond-rgb), 0.18);
+          border: 1px solid rgba(var(--orange-rgb), 0.55);
+          box-shadow: 0 20px 44px rgba(var(--brun-profond-rgb), 0.18);
           display: flex;
           align-items: center;
           justify-content: center;
@@ -64,7 +64,7 @@ export default function FanShowcase() {
         .fan-card-overlay {
           position: absolute;
           inset: 0;
-          background: linear-gradient(to bottom, rgba(var(--sombre-profond-rgb), 0.7) 0%, rgba(var(--sombre-profond-rgb), 0) 44%);
+          background: linear-gradient(to bottom, rgba(var(--brun-profond-rgb), 0.7) 0%, rgba(var(--brun-profond-rgb), 0) 44%);
         }
         .fan-card-text {
           position: absolute;
@@ -78,14 +78,14 @@ export default function FanShowcase() {
           font-size: 24px;
           letter-spacing: 0.01em;
           color: var(--creme);
-          text-shadow: 0 2px 8px rgba(var(--sombre-profond-rgb), 0.5);
+          text-shadow: 0 2px 8px rgba(var(--brun-profond-rgb), 0.5);
           margin-bottom: 6px;
         }
         .fan-card-views {
           display: flex;
           align-items: baseline;
           gap: 6px;
-          text-shadow: 0 2px 8px rgba(var(--sombre-profond-rgb), 0.4);
+          text-shadow: 0 2px 8px rgba(var(--brun-profond-rgb), 0.4);
         }
         .fan-card-views-number {
           font-family: var(--font-titre);
@@ -99,7 +99,7 @@ export default function FanShowcase() {
           font-weight: 400;
           font-size: 11px;
           letter-spacing: 0.18em;
-          color: var(--accent-clair);
+          color: var(--orange);
         }
         .fan-card-videos {
           font-family: var(--font-texte);

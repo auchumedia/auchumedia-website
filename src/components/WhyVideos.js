@@ -77,7 +77,7 @@ export default function WhyVideos() {
       <style>{`
         .wv-section {
           position: relative;
-          background: var(--sombre);
+          background: var(--brun-principal);
           padding: 96px 60px;
         }
         .wv-header {
@@ -95,7 +95,7 @@ export default function WhyVideos() {
           text-transform: uppercase;
         }
         .wv-title-creme { color: var(--creme); }
-        .wv-title-accent { color: var(--orange-sur-sombre); }
+        .wv-title-accent { color: var(--orange); }
         .wv-subtitle {
           font-family: var(--font-texte);
           font-size: 17px;
@@ -113,8 +113,8 @@ export default function WhyVideos() {
           gap: 24px;
         }
         .wv-card {
-          background: var(--sombre-carte);
-          border: 1px solid rgba(var(--orange-sur-sombre-rgb), 0.35);
+          background: var(--brun-carte);
+          border: 1px solid rgba(var(--orange-rgb), 0.35);
           border-radius: var(--radius-carte);
           display: flex;
           flex-direction: column;
@@ -138,7 +138,7 @@ export default function WhyVideos() {
           font-family: var(--font-titre);
           font-size: 56px;
           line-height: 1;
-          color: var(--orange-sur-sombre);
+          color: var(--orange);
           font-variant-numeric: lining-nums;
           margin-bottom: 4px;
         }
@@ -163,7 +163,7 @@ export default function WhyVideos() {
           font-size: 16px;
           line-height: 1.5;
           color: var(--creme);
-          border-left: 1px solid var(--orange-sur-sombre);
+          border-left: 1px solid var(--orange);
           padding-left: 14px;
           margin: auto 0 0;
         }

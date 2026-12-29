@@ -54,7 +54,7 @@ export default function AboutSection() {
       <style>{`
         .about-section {
           position: relative;
-          background: var(--principal);
+          background: var(--orange-fonce);
           padding: 96px 60px;
         }
         .about-inner {
@@ -79,7 +79,7 @@ export default function AboutSection() {
           margin: 12px 0 20px;
         }
         .about-title-dark { color: var(--creme); }
-        .about-title-blue { color: var(--brun); }
+        .about-title-blue { color: var(--brun-chocolat); }
         .about-paragraph {
           font-family: var(--font-texte);
           font-size: 18px;

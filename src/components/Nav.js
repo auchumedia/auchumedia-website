@@ -172,8 +172,8 @@ export function Nav() {
           transition: background-color 0.25s ease, border-color 0.25s ease;
         }
         .site-nav.is-solid {
-          background: var(--principal);
-          border-bottom-color: rgba(var(--accent-rgb), 0.35);
+          background: var(--brun-principal);
+          border-bottom-color: rgba(var(--orange-rgb), 0.35);
         }
 
         .nav-logo {
@@ -210,7 +210,7 @@ export function Nav() {
           right: 100%;
           bottom: 0;
           height: 1px;
-          background: var(--creme);
+          background: var(--orange);
           transition: right 0.25s ease;
         }
         .nav-link.is-active::after { right: 0; }
@@ -231,11 +231,11 @@ export function Nav() {
           height: 40px;
           padding: 0 20px;
           font-size: 12px;
-          background: var(--brun);
-          color: var(--creme);
+          background: var(--orange);
+          color: var(--brun-principal);
           border: none;
         }
-        .nav-cta:hover { background: var(--brun-clair); }
+        .nav-cta:hover { background: var(--orange-clair); }
         .nav-cta-mobile { height: 52px; padding: 0 28px; font-size: 13px; }
 
         .nav-hamburger {
@@ -258,7 +258,7 @@ export function Nav() {
           position: fixed;
           inset: 0;
           z-index: 600;
-          background: var(--principal);
+          background: var(--brun-principal);
           display: flex;
           flex-direction: column;
           align-items: center;

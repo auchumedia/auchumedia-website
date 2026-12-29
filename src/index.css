@@ -28,11 +28,11 @@ section {
 
 ::-webkit-scrollbar { width: 4px; }
 ::-webkit-scrollbar-track { background: var(--creme-fond); }
-::-webkit-scrollbar-thumb { background: var(--accent); border-radius: 2px; }
+::-webkit-scrollbar-thumb { background: var(--orange); border-radius: 2px; }
 
 a { text-decoration: none; color: inherit; }
 
 button { font-family: inherit; }
 
 input, textarea { font-family: inherit; }
-input:focus, textarea:focus { border-color: var(--accent) !important; }
+input:focus, textarea:focus { border-color: var(--orange) !important; }

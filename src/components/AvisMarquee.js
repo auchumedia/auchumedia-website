@@ -3,7 +3,7 @@ import { testimonials, googleNote } from '../data/testimonials';
 import useReveal from '../hooks/useReveal';
 
 const SPEED_PX_PER_MS = 40 / 1000; // ~40px/s
-const RESUME_DELAY_MS = 2500;
+const RESUME_DELAY_MS = 1500;
 const MIN_WIDTH_MULTIPLE = 3;
 
 const HAS_GOOGLE_REVIEWS = testimonials.some((t) => t.source === 'google');
@@ -163,15 +163,9 @@ export default function AvisMarquee() {
     outer.addEventListener('pointerup', endDrag);
     outer.addEventListener('pointercancel', endDrag);
 
-    const onMouseEnter = () => { st.interacting = true; };
-    const onMouseLeave = () => {
-      if (st.dragging) return;
-      st.interacting = false;
-      st.resumeAt = performance.now() + RESUME_DELAY_MS;
-    };
-    outer.addEventListener('mouseenter', onMouseEnter);
-    outer.addEventListener('mouseleave', onMouseLeave);
-
+    // Pas de pause au survol de la souris (demande explicite) : seul un
+    // vrai geste — toucher, drag souris (pointerdown/move/up ci-dessus),
+    // ou focus clavier (ci-dessous) — met le défilement en pause.
     const onFocusIn = () => { st.interacting = true; };
     const onFocusOut = (e) => {
       if (!outer.contains(e.relatedTarget)) {
@@ -191,8 +185,6 @@ export default function AvisMarquee() {
       outer.removeEventListener('pointermove', onPointerMove);
       outer.removeEventListener('pointerup', endDrag);
       outer.removeEventListener('pointercancel', endDrag);
-      outer.removeEventListener('mouseenter', onMouseEnter);
-      outer.removeEventListener('mouseleave', onMouseLeave);
       outer.removeEventListener('focusin', onFocusIn);
       outer.removeEventListener('focusout', onFocusOut);
     };
@@ -251,7 +243,7 @@ export default function AvisMarquee() {
           text-transform: uppercase;
         }
         .avm-title-dark { color: var(--encre); }
-        .avm-title-blue { color: var(--principal); }
+        .avm-title-blue { color: var(--orange-fonce); }
         .avm-google-summary {
           margin-top: 14px;
           font-family: var(--font-texte);
@@ -305,7 +297,7 @@ export default function AvisMarquee() {
           font-family: var(--font-titre);
           font-size: 26px;
           line-height: 1;
-          color: rgba(var(--accent-rgb), 0.6);
+          color: rgba(var(--orange-fonce-rgb), 0.6);
           margin-bottom: 4px;
         }
         .avm-texte {
@@ -328,7 +320,7 @@ export default function AvisMarquee() {
           width: 40px;
           height: 40px;
           border-radius: 50%;
-          background: var(--principal);
+          background: var(--orange-fonce);
           color: var(--creme);
           font-family: var(--font-texte);
           font-weight: 700;

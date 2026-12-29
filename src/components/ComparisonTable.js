@@ -98,7 +98,7 @@ export default function ComparisonTable() {
         .ct-check {
           flex-shrink: 0; width: 20px; height: 20px; border-radius: 50%;
           display: inline-flex; align-items: center; justify-content: center;
-          background: var(--principal);
+          background: var(--orange-fonce);
         }
 
         /* ---- desktop / iPad 3-column table ---- */
@@ -110,7 +110,7 @@ export default function ComparisonTable() {
         .ct2-card-bg {
           background: var(--creme-carte);
           border-radius: var(--radius-carte);
-          box-shadow: 0 24px 50px rgba(var(--principal-rgb), 0.1);
+          box-shadow: 0 24px 50px rgba(var(--orange-fonce-rgb), 0.1);
           margin: -28px 0;
           z-index: 1;
         }

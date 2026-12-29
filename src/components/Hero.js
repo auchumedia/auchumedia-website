@@ -30,7 +30,7 @@ export default function Hero() {
       <div className="hero-inner">
         <div className="hero-text">
           <Reveal>
-            <span className="eyebrow eyebrow-brun">AGENCE DE CONTENU VIDÉO · MONTRÉAL</span>
+            <span className="eyebrow eyebrow-orange">AGENCE DE CONTENU VIDÉO · MONTRÉAL</span>
           </Reveal>
 
           <Reveal delay={0.08}>
@@ -85,7 +85,7 @@ export default function Hero() {
 
         .hero-section {
           position: relative;
-          background: var(--principal);
+          background: var(--brun-principal);
           min-height: min(100svh, 880px);
           padding: 120px 40px 56px;
           display: flex;
@@ -114,7 +114,7 @@ export default function Hero() {
           text-transform: uppercase;
           margin: 20px 0 0;
         }
-        .hero-accent { color: var(--brun); }
+        .hero-accent { color: var(--orange); }
         .hero-subtitle {
           font-family: var(--font-texte);
           font-size: 18px;

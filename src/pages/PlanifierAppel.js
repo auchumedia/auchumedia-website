@@ -2,10 +2,12 @@ import React, { useState } from 'react';
 import { Nav } from '../components/Nav';
 import Footer from '../components/Footer';
 
-const PRINCIPAL = 'var(--principal)';
+const ORANGE_FONCE = 'var(--orange-fonce)';
+const BRUN_PRINCIPAL = 'var(--brun-principal)';
 const CREME = 'var(--creme)';
+const CREME_FOND = 'var(--creme-fond)';
 const ENCRE = 'var(--encre)';
-const LEFT_BG = 'var(--principal)';
+const LEFT_BG = 'var(--brun-principal)';
 const TOTAL_STEPS = 5;
 
 const OBJECTIFS = [
@@ -21,7 +23,7 @@ const REVENUS_OPTIONS = ['Moins de 500K$', '500K$ à 1M$', '1M$ à 5M$', '5M$ et
 const QUAND_OPTIONS = ['Dès que possible', 'Dans 1-3 mois', 'Dans 3-6 mois', "J'explore seulement"];
 
 const inputStyle = {
-  width: '100%', background: 'var(--creme-carte)', border: '1px solid rgba(var(--accent-rgb),0.3)',
+  width: '100%', background: 'var(--creme-carte)', border: '1px solid rgba(var(--accent-texte-rgb),0.3)',
   borderRadius: 'var(--radius-carte)', padding: '13px 16px', color: ENCRE, fontSize: '14px',
   outline: 'none', fontFamily: "'DM Sans'", marginBottom: '16px',
 };
@@ -38,9 +40,9 @@ const titreStyle = {
 
 function ProgressBar({ step }) {
   return (
-    <div style={{ width: '100%', height: '4px', background: 'rgba(var(--accent-rgb),0.2)', borderRadius: '2px', overflow: 'hidden' }}>
+    <div style={{ width: '100%', height: '4px', background: 'rgba(var(--orange-rgb),0.2)', borderRadius: '2px', overflow: 'hidden' }}>
       <div style={{
-        height: '100%', width: `${(step / TOTAL_STEPS) * 100}%`, background: 'var(--accent)',
+        height: '100%', width: `${(step / TOTAL_STEPS) * 100}%`, background: 'var(--orange)',
         borderRadius: '2px', transition: 'width 0.4s ease',
       }} />
     </div>
@@ -101,7 +103,7 @@ export default function PlanifierAppel() {
   };
 
   return (
-    <div style={{ background: CREME, minHeight: '100vh', overflowX: 'clip' }}>
+    <div style={{ background: CREME_FOND, minHeight: '100vh', overflowX: 'clip' }}>
       <Nav />
 
       <div className="planifier-grid" style={{
@@ -123,8 +125,8 @@ export default function PlanifierAppel() {
             <div style={{ display: 'flex', alignItems: 'center', gap: '14px', marginBottom: '32px' }}>
               <div style={{
                 width: '56px', height: '56px', borderRadius: '50%', flexShrink: 0,
-                background: 'linear-gradient(135deg, var(--principal-fonce), var(--sombre-profond))',
-                border: '1px solid var(--accent)',
+                background: 'linear-gradient(135deg, var(--brun-carte), var(--brun-profond))',
+                border: '1px solid var(--orange)',
                 display: 'flex', alignItems: 'center', justifyContent: 'center',
               }}>
                 <span style={{ fontFamily: "'Bebas Neue'", color: CREME, fontSize: '22px' }}>RA</span>
@@ -140,7 +142,7 @@ export default function PlanifierAppel() {
             </div>
 
             <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '32px' }}>
-              <span style={{ color: 'var(--sombre-profond)', fontSize: '14px', letterSpacing: '1px' }}>★★★★★</span>
+              <span style={{ color: 'var(--orange)', fontSize: '14px', letterSpacing: '1px' }}>★★★★★</span>
               <span style={{ fontFamily: "'DM Sans'", fontSize: '12px', color: 'var(--creme)' }}>
                 4.9 · Avis Google
               </span>
@@ -182,12 +184,12 @@ export default function PlanifierAppel() {
                     <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
                       {OBJECTIFS.map(o => (
                         <div key={o.value} onClick={() => set('objectif', o.value)} style={{
-                          border: `1px solid ${form.objectif === o.value ? PRINCIPAL : 'rgba(var(--accent-rgb),0.3)'}`,
-                          background: form.objectif === o.value ? 'rgba(var(--principal-rgb),0.06)' : 'var(--creme-carte)',
+                          border: `1px solid ${form.objectif === o.value ? ORANGE_FONCE : 'rgba(var(--accent-texte-rgb),0.3)'}`,
+                          background: form.objectif === o.value ? 'rgba(var(--orange-fonce-rgb),0.06)' : 'var(--creme-carte)',
                           borderRadius: 'var(--radius-carte)', padding: '18px 20px', cursor: 'pointer', transition: 'all 0.2s ease',
                         }}
-                          onMouseEnter={e => { if (form.objectif !== o.value) e.currentTarget.style.borderColor = PRINCIPAL; }}
-                          onMouseLeave={e => { if (form.objectif !== o.value) e.currentTarget.style.borderColor = 'rgba(var(--accent-rgb),0.3)'; }}
+                          onMouseEnter={e => { if (form.objectif !== o.value) e.currentTarget.style.borderColor = ORANGE_FONCE; }}
+                          onMouseLeave={e => { if (form.objectif !== o.value) e.currentTarget.style.borderColor = 'rgba(var(--accent-texte-rgb),0.3)'; }}
                         >
                           <div style={{ fontFamily: "'DM Sans'", fontSize: '14px', fontWeight: 700, color: ENCRE, marginBottom: '4px' }}>
                             {o.titre}
@@ -288,7 +290,7 @@ export default function PlanifierAppel() {
                   {step < TOTAL_STEPS ? (
                     <button type="button" onClick={next} disabled={!canNext()} style={{
                       fontFamily: "'DM Sans'", fontSize: '14px', fontWeight: 700, letterSpacing: '0.1em', textTransform: 'uppercase',
-                      color: CREME, background: PRINCIPAL, border: 'none', padding: '15px 26px', borderRadius: 'var(--radius-bouton)',
+                      color: CREME, background: BRUN_PRINCIPAL, border: 'none', padding: '15px 26px', borderRadius: 'var(--radius-bouton)',
                       cursor: canNext() ? 'pointer' : 'default', opacity: canNext() ? 1 : 0.5, transition: 'opacity 0.2s',
                     }}>
                       Suivant →
@@ -296,7 +298,7 @@ export default function PlanifierAppel() {
                   ) : (
                     <button type="submit" disabled={sending} style={{
                       fontFamily: "'DM Sans'", fontSize: '14px', fontWeight: 700, letterSpacing: '0.1em', textTransform: 'uppercase',
-                      color: CREME, background: PRINCIPAL, border: 'none', padding: '15px 26px', borderRadius: 'var(--radius-bouton)',
+                      color: CREME, background: BRUN_PRINCIPAL, border: 'none', padding: '15px 26px', borderRadius: 'var(--radius-bouton)',
                       cursor: sending ? 'default' : 'pointer', opacity: sending ? 0.6 : 1, transition: 'opacity 0.2s',
                     }}>
                       {sending ? 'Envoi...' : 'Envoyer →'}
