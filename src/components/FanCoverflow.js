@@ -330,7 +330,7 @@ export default function FanCoverflow({ fan, sectionRef }) {
           margin-top: 18px;
           font-family: var(--font-texte);
           font-size: 12px;
-          color: rgba(var(--encre-rgb), 0.4);
+          color: rgba(var(--encre-rgb), 0.65);
           transition: opacity 0.4s ease;
           opacity: 1;
         }
@@ -352,14 +352,14 @@ export default function FanCoverflow({ fan, sectionRef }) {
           width: 7px;
           height: 7px;
           border-radius: 4px;
-          background: rgba(11,31,75,0.25);
+          background: rgba(var(--principal-rgb), 0.25);
           border: none;
           padding: 0;
           cursor: pointer;
           transition: width 0.25s ease, background 0.25s ease;
         }
         .fan-dot-active {
-          background: var(--marine);
+          background: var(--principal);
           width: 20px;
         }
         @media (max-width: 768px) {

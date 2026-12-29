@@ -166,8 +166,8 @@ export function Nav() {
           transition: background-color 0.25s ease, border-color 0.25s ease;
         }
         .site-nav.is-solid {
-          background: var(--marine);
-          border-bottom-color: rgba(var(--laiton-rgb), 0.35);
+          background: var(--principal);
+          border-bottom-color: rgba(var(--accent-rgb), 0.35);
         }
 
         .nav-logo {
@@ -192,7 +192,7 @@ export function Nav() {
           font-size: 14px;
           letter-spacing: 0.12em;
           text-transform: uppercase;
-          color: var(--ivoire-texte);
+          color: var(--creme);
           position: relative;
           padding-bottom: 4px;
           white-space: nowrap;
@@ -204,7 +204,7 @@ export function Nav() {
           right: 100%;
           bottom: 0;
           height: 1px;
-          background: var(--laiton-clair);
+          background: var(--creme);
           transition: right 0.25s ease;
         }
         .nav-link.is-active::after { right: 0; }
@@ -225,11 +225,11 @@ export function Nav() {
           height: 40px;
           padding: 0 20px;
           font-size: 12px;
-          background: transparent;
-          color: var(--ivoire);
-          border: 1px solid var(--laiton);
+          background: var(--sombre-profond);
+          color: var(--creme);
+          border: none;
         }
-        .nav-cta:hover { background: var(--ivoire); color: var(--marine); }
+        .nav-cta:hover { background: var(--sombre); }
         .nav-cta-mobile { height: 52px; padding: 0 28px; font-size: 13px; }
 
         .nav-hamburger {
@@ -244,7 +244,7 @@ export function Nav() {
         .nav-hamburger span {
           width: 22px;
           height: 2px;
-          background: var(--ivoire);
+          background: var(--creme);
           display: block;
         }
 
@@ -252,7 +252,7 @@ export function Nav() {
           position: fixed;
           inset: 0;
           z-index: 600;
-          background: var(--marine);
+          background: var(--principal);
           display: flex;
           flex-direction: column;
           align-items: center;

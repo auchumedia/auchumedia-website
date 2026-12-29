@@ -99,7 +99,7 @@ export default function StatsBlock() {
 
   return (
     <div className="stats-wrap">
-      <div ref={ref} className="stats-block cadre-double">
+      <div ref={ref} className="stats-block">
         {stats.map((s) => (
           <div className="stats-col" key={s.client || s.label}>
             <StatValue stat={s} active={active} reduced={reduced} />
@@ -120,8 +120,9 @@ export default function StatsBlock() {
           max-width: 820px;
           margin: 0 auto;
           margin-bottom: -93px;
-          background: var(--marine);
-          box-shadow: 0 10px 40px rgba(var(--marine-rgb), 0.4);
+          background: var(--principal);
+          border: 1px solid rgba(var(--creme-rgb), 0.45);
+          box-shadow: 0 10px 40px rgba(var(--sombre-profond-rgb), 0.4);
           border-radius: var(--radius-cadre);
           display: flex;
           padding: 40px 32px;
@@ -130,7 +131,7 @@ export default function StatsBlock() {
           position: relative;
           flex: 1;
           padding: 0 24px;
-          border-left: 1px solid rgba(var(--laiton-rgb), 0.35);
+          border-left: 1px solid rgba(var(--creme-rgb), 0.45);
           text-align: center;
         }
         .stats-col:first-child { border-left: none; }
@@ -142,7 +143,7 @@ export default function StatsBlock() {
           font-family: var(--font-titre);
           font-size: clamp(56px, 7vw, 104px);
           line-height: 1;
-          color: var(--ivoire);
+          color: var(--creme);
           font-variant-numeric: lining-nums tabular-nums;
         }
         .stats-fixed { display: inline-block; }
@@ -162,7 +163,7 @@ export default function StatsBlock() {
           font-size: 12px;
           text-transform: uppercase;
           letter-spacing: 0.22em;
-          color: var(--laiton-clair);
+          color: var(--creme);
           margin-top: 12px;
           line-height: 1.5;
         }

@@ -1,35 +1,39 @@
-/* AuchuMedia — design tokens "old money", version typo moderne. Toute
-   couleur, police ou rayon utilisé dans un composant doit passer par une
-   variable définie ici : pour changer la palette ou les typos du site, il
-   ne doit y avoir qu'un seul fichier à modifier. */
+/* AuchuMedia — design tokens "orange vintage". Toute couleur, police ou
+   rayon utilisé dans un composant doit passer par une variable définie ici :
+   pour changer la palette ou les typos du site, il ne doit y avoir qu'un
+   seul fichier à modifier. */
 :root {
   /* ---- Couleurs (triplets RGB pour composer des rgba() en alpha) ---- */
-  --marine-profond-rgb: 9, 26, 64;
-  --marine-rgb: 11, 31, 75;
-  --marine-clair-rgb: 27, 53, 115;
-  --brume-rgb: 228, 234, 244;
-  --ivoire-rgb: 245, 239, 227;
-  --ivoire-carte-rgb: 251, 247, 238;
-  --laiton-rgb: 168, 130, 63;
-  --laiton-clair-rgb: 217, 192, 138;
-  --laiton-texte-rgb: 122, 92, 39;
-  --encre-rgb: 17, 24, 43;
+  --sombre-profond-rgb: 20, 13, 10;
+  --principal-rgb: 184, 79, 23;
+  --principal-fonce-rgb: 143, 61, 18;
+  --sombre-rgb: 31, 22, 18;
+  --sombre-carte-rgb: 51, 36, 27;
+  --sable-rgb: 233, 222, 201;
+  --creme-rgb: 247, 246, 221;
+  --creme-carte-rgb: 251, 246, 236;
+  --accent-rgb: 217, 169, 106;
+  --accent-clair-rgb: 240, 217, 176;
+  --accent-texte-rgb: 138, 58, 15;
+  --encre-rgb: 31, 22, 18;
   --erreur-rgb: 150, 58, 46;
 
-  --marine-profond: #091A40;
-  --marine: #0B1F4B;
-  --marine-clair: #1B3573;
-  --brume: #E4EAF4;
-  --ivoire: #F5EFE3;
-  --ivoire-carte: #FBF7EE;
-  --laiton: #A8823F;
-  --laiton-clair: #D9C08A;
-  --laiton-texte: #7A5C27;
-  --encre: #11182B;
+  --sombre-profond: #140D0A;
+  --principal: #B84F17;
+  --principal-fonce: #8F3D12;
+  --sombre: #1F1612;
+  --sombre-carte: #33241B;
+  --sable: #E9DEC9;
+  --creme: #F7F6DD;
+  --creme-carte: #FBF6EC;
+  --accent: #D9A96A;
+  --accent-clair: #F0D9B0;
+  --accent-texte: #8A3A0F;
+  --encre: #1F1612;
   --erreur: #963A2E;
 
   /* Texte sur fond sombre / clair — opacités choisies pour le contraste AA */
-  --ivoire-texte: rgba(var(--ivoire-rgb), 0.86);
+  --creme-texte: rgba(var(--creme-rgb), 0.88);
   --encre-texte: rgba(var(--encre-rgb), 0.72);
 
   /* ---- Typographie ----
@@ -46,8 +50,8 @@
 }
 
 /* Étiquette (ancienne "eyebrow" mono) : DM Sans 600 majuscules. Couleur par
-   défaut pensée pour un fond clair (ivoire/brume) ; .eyebrow-sombre pour un
-   fond marine. */
+   défaut pensée pour un fond clair (crème/sable) ; .eyebrow-sombre pour un
+   fond sombre ou orange. */
 .eyebrow {
   display: inline-block;
   font-family: var(--font-texte);
@@ -55,10 +59,18 @@
   font-size: 12px;
   text-transform: uppercase;
   letter-spacing: 0.24em;
-  color: var(--laiton-texte);
+  color: var(--accent-texte);
 }
 .eyebrow-sombre {
-  color: var(--laiton-clair);
+  color: var(--creme);
+}
+/* Variante brune sur fond orange (hero, À propos) : plus de contraste que
+   le brun pur à cette petite taille, donc DM Sans 700/14px au lieu de
+   600/12px. */
+.eyebrow-brun {
+  color: var(--sombre-profond);
+  font-weight: 700;
+  font-size: 14px;
 }
 
 h1.titre, .h1-style {
@@ -106,19 +118,26 @@ h2.titre, .h2-style {
   white-space: nowrap;
   transition: background-color 0.2s ease, color 0.2s ease;
 }
-/* Primaire sur fond sombre (marine) : fond ivoire, texte marine. */
-.btn-primaire-sombre { background: var(--ivoire); color: var(--marine); }
-.btn-primaire-sombre:hover { background: var(--laiton-clair); }
-/* Primaire sur fond clair (ivoire/brume) : fond marine, texte ivoire. */
-.btn-primaire-clair { background: var(--marine); color: var(--ivoire); }
-.btn-primaire-clair:hover { background: var(--marine-clair); }
-/* Secondaire : contour laiton, texte laiton, remplissage ivoire au survol. */
+/* Primaire sur fond sombre ou orange : fond brun le plus foncé, texte crème. */
+.btn-primaire-sombre { background: var(--sombre-profond); color: var(--creme); }
+.btn-primaire-sombre:hover { background: var(--sombre); }
+/* Primaire sur fond clair (crème/sable) : fond principal, texte crème. */
+.btn-primaire-clair { background: var(--principal); color: var(--creme); }
+.btn-primaire-clair:hover { background: var(--principal-fonce); }
+/* Secondaire sur fond sombre/orange : contour accent, remplissage crème au survol. */
 .btn-secondaire {
   background: transparent;
-  color: var(--laiton-clair);
-  border: 1px solid var(--laiton);
+  color: var(--accent-clair);
+  border: 1px solid var(--accent);
 }
-.btn-secondaire:hover { background: var(--ivoire); color: var(--marine); }
+.btn-secondaire:hover { background: var(--creme); color: var(--sombre); }
+/* Secondaire sur fond clair : contour accent-texte. */
+.btn-secondaire-clair {
+  background: transparent;
+  color: var(--accent-texte);
+  border: 1px solid var(--accent-texte);
+}
+.btn-secondaire-clair:hover { background: var(--principal); color: var(--creme); border-color: var(--principal); }
 
 /* Lien secondaire simple (remplace les anciens boutons ronds à flèche) :
    texte + flèche, l'écart entre les deux s'agrandit légèrement au survol. */
@@ -134,10 +153,11 @@ h2.titre, .h2-style {
   background: none;
   border: none;
   cursor: pointer;
-  color: var(--laiton-texte);
+  color: var(--accent-texte);
   transition: gap 0.2s ease, opacity 0.2s ease;
 }
-.lien-secondaire-sombre { color: var(--laiton-clair); }
+.lien-secondaire-sombre { color: var(--sombre-profond); }
+.lien-secondaire-sombre:hover { color: var(--creme); }
 .lien-secondaire:hover { gap: 12px; opacity: 0.8; }
 
 .carte {
@@ -148,7 +168,7 @@ h2.titre, .h2-style {
   .carte { padding: 24px; }
 }
 
-/* ---- Ornement récurrent sous un titre centré : simple trait laiton de
+/* ---- Ornement récurrent sous un titre centré : simple trait accent de
    40px (plus de losange). ---- */
 .ornement {
   display: flex;
@@ -159,13 +179,18 @@ h2.titre, .h2-style {
 .ornement-line {
   width: 40px;
   height: 1px;
-  background: var(--laiton);
+  background: var(--accent);
 }
 
-/* ---- Cadre simple laiton à 40%, pour les cadres importants (vidéo du
-   hero, bloc de stats, photos de À propos, tableau). ---- */
+/* ---- Cadre simple accent à 40%, pour les cadres importants sur fond
+   sombre ou orange (vidéo du hero, bloc de stats, photos de À propos). ---- */
 .cadre-double {
-  border: 1px solid rgba(var(--laiton-rgb), 0.4);
+  border: 1px solid rgba(var(--accent-rgb), 0.4);
+}
+/* Variante pour les cadres sur fond clair (tableau "Notre approche") :
+   filet accent-texte à 35%. */
+.cadre-double-clair {
+  border: 1px solid rgba(var(--accent-texte-rgb), 0.35);
 }
 
 /* Apparition douce unique au premier passage dans la zone visible. */

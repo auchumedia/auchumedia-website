@@ -29,7 +29,7 @@ export default function AboutSection() {
   return (
     <section id="a-propos" className="section-pad about-section">
       <div ref={ref} className={`about-inner reveal ${isIn ? 'is-in' : ''}`}>
-        <div className="eyebrow eyebrow-sombre">{aboutIntro.label}</div>
+        <div className="eyebrow eyebrow-brun">{aboutIntro.label}</div>
 
         <div className="about-grid">
           <div className="about-text">
@@ -54,7 +54,7 @@ export default function AboutSection() {
       <style>{`
         .about-section {
           position: relative;
-          background: var(--marine-clair);
+          background: var(--principal);
           padding: 96px 60px;
         }
         .about-inner {
@@ -78,13 +78,13 @@ export default function AboutSection() {
           text-transform: uppercase;
           margin: 12px 0 20px;
         }
-        .about-title-dark { color: var(--ivoire); }
-        .about-title-blue { color: var(--laiton-clair); }
+        .about-title-dark { color: var(--creme); }
+        .about-title-blue { color: var(--sombre-profond); }
         .about-paragraph {
           font-family: var(--font-texte);
           font-size: 18px;
           line-height: 1.65;
-          color: var(--ivoire-texte);
+          color: var(--creme);
           margin: 0 0 18px;
         }
         .about-paragraph:last-child { margin-bottom: 0; }
@@ -106,6 +106,10 @@ export default function AboutSection() {
           width: 100%;
           height: 100%;
           object-fit: cover;
+        }
+        .about-photo-frame .media-placeholder-label,
+        .about-photo-frame .media-placeholder-caption {
+          color: var(--creme);
         }
 
         @media (min-width: 1024px) {

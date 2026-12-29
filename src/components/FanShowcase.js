@@ -15,13 +15,13 @@ export default function FanShowcase() {
       <style>{`
         .fan-section {
           position: relative;
-          background: var(--ivoire);
+          background: var(--creme);
           padding: 64px 0 0;
           overflow: clip;
         }
         .fan-title {
           font-family: var(--font-titre);
-          color: var(--marine);
+          color: var(--principal);
           font-size: clamp(36px, 4.6vw, 64px);
           line-height: 0.98;
           text-align: center;
@@ -36,8 +36,8 @@ export default function FanShowcase() {
           aspect-ratio: 9 / 14;
           border-radius: 22px;
           overflow: hidden;
-          border: 1px solid rgba(var(--laiton-rgb), 0.55);
-          box-shadow: 0 20px 44px rgba(var(--marine-profond-rgb), 0.18);
+          border: 1px solid rgba(var(--accent-rgb), 0.55);
+          box-shadow: 0 20px 44px rgba(var(--sombre-profond-rgb), 0.18);
           display: flex;
           align-items: center;
           justify-content: center;
@@ -46,7 +46,7 @@ export default function FanShowcase() {
           content: '';
           position: absolute;
           inset: 8px;
-          border: 1px solid rgba(var(--ivoire-rgb), 0.35);
+          border: 1px solid rgba(var(--creme-rgb), 0.35);
           border-radius: 18px;
           pointer-events: none;
           z-index: 3;
@@ -57,14 +57,14 @@ export default function FanShowcase() {
           font-family: var(--font-titre);
           font-size: 24px;
           letter-spacing: 0.01em;
-          color: rgba(var(--ivoire-rgb), 0.45);
+          color: rgba(var(--creme-rgb), 0.45);
           text-align: center;
           padding: 0 14px;
         }
         .fan-card-overlay {
           position: absolute;
           inset: 0;
-          background: linear-gradient(to bottom, rgba(var(--marine-profond-rgb), 0.7) 0%, rgba(var(--marine-profond-rgb), 0) 44%);
+          background: linear-gradient(to bottom, rgba(var(--sombre-profond-rgb), 0.7) 0%, rgba(var(--sombre-profond-rgb), 0) 44%);
         }
         .fan-card-text {
           position: absolute;
@@ -77,21 +77,21 @@ export default function FanShowcase() {
           font-family: var(--font-titre);
           font-size: 24px;
           letter-spacing: 0.01em;
-          color: var(--ivoire);
-          text-shadow: 0 2px 8px rgba(var(--marine-profond-rgb), 0.5);
+          color: var(--creme);
+          text-shadow: 0 2px 8px rgba(var(--sombre-profond-rgb), 0.5);
           margin-bottom: 6px;
         }
         .fan-card-views {
           display: flex;
           align-items: baseline;
           gap: 6px;
-          text-shadow: 0 2px 8px rgba(var(--marine-profond-rgb), 0.4);
+          text-shadow: 0 2px 8px rgba(var(--sombre-profond-rgb), 0.4);
         }
         .fan-card-views-number {
           font-family: var(--font-titre);
           font-size: 36px;
           line-height: 1;
-          color: var(--ivoire);
+          color: var(--creme);
           font-variant-numeric: lining-nums;
         }
         .fan-card-views-suffix {
@@ -99,12 +99,12 @@ export default function FanShowcase() {
           font-weight: 400;
           font-size: 11px;
           letter-spacing: 0.18em;
-          color: var(--laiton-clair);
+          color: var(--accent-clair);
         }
         .fan-card-videos {
           font-family: var(--font-texte);
           font-size: 12px;
-          color: var(--ivoire);
+          color: var(--creme);
           opacity: 0.8;
           margin-top: 3px;
         }

@@ -1,8 +1,8 @@
 import React from 'react';
 
-// Remplissage "photo à venir" : un simple aplat marine avec l'étiquette
-// centrée. Le cadre (bordure, double filet laiton) est fourni par le parent
-// via .cadre-double — ce composant ne dessine plus sa propre bordure.
+// Remplissage "photo à venir" : un simple aplat sombre avec l'étiquette
+// centrée. Le cadre (bordure, filet accent) est fourni par le parent via
+// .cadre-double — ce composant ne dessine plus sa propre bordure.
 export default function MediaPlaceholder({ label, caption }) {
   return (
     <div className="media-placeholder">
@@ -13,7 +13,7 @@ export default function MediaPlaceholder({ label, caption }) {
           position: relative;
           width: 100%;
           height: 100%;
-          background: var(--marine-clair);
+          background: var(--sombre-carte);
           overflow: hidden;
           display: flex;
           flex-direction: column;
@@ -29,7 +29,7 @@ export default function MediaPlaceholder({ label, caption }) {
           font-weight: 600;
           letter-spacing: 0.24em;
           text-transform: uppercase;
-          color: var(--laiton-clair);
+          color: var(--accent-clair);
         }
         .media-placeholder-caption {
           font-family: var(--font-texte);
@@ -37,7 +37,7 @@ export default function MediaPlaceholder({ label, caption }) {
           font-weight: 600;
           letter-spacing: 0.1em;
           text-transform: uppercase;
-          color: rgba(var(--laiton-clair-rgb), 0.6);
+          color: rgba(var(--accent-clair-rgb), 0.6);
         }
       `}</style>
     </div>

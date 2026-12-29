@@ -2,10 +2,10 @@ import React, { useState } from 'react';
 import { Nav } from '../components/Nav';
 import Footer from '../components/Footer';
 
-const MARINE = 'var(--marine)';
-const IVOIRE = 'var(--ivoire)';
+const PRINCIPAL = 'var(--principal)';
+const CREME = 'var(--creme)';
 const ENCRE = 'var(--encre)';
-const LEFT_BG = 'var(--marine)';
+const LEFT_BG = 'var(--principal)';
 const TOTAL_STEPS = 5;
 
 const OBJECTIFS = [
@@ -21,7 +21,7 @@ const REVENUS_OPTIONS = ['Moins de 500K$', '500K$ à 1M$', '1M$ à 5M$', '5M$ et
 const QUAND_OPTIONS = ['Dès que possible', 'Dans 1-3 mois', 'Dans 3-6 mois', "J'explore seulement"];
 
 const inputStyle = {
-  width: '100%', background: 'var(--ivoire-carte)', border: '1px solid rgba(var(--laiton-rgb),0.3)',
+  width: '100%', background: 'var(--creme-carte)', border: '1px solid rgba(var(--accent-rgb),0.3)',
   borderRadius: 'var(--radius-carte)', padding: '13px 16px', color: ENCRE, fontSize: '14px',
   outline: 'none', fontFamily: "'DM Sans'", marginBottom: '16px',
 };
@@ -38,9 +38,9 @@ const titreStyle = {
 
 function ProgressBar({ step }) {
   return (
-    <div style={{ width: '100%', height: '4px', background: 'rgba(var(--laiton-rgb),0.2)', borderRadius: '2px', overflow: 'hidden' }}>
+    <div style={{ width: '100%', height: '4px', background: 'rgba(var(--accent-rgb),0.2)', borderRadius: '2px', overflow: 'hidden' }}>
       <div style={{
-        height: '100%', width: `${(step / TOTAL_STEPS) * 100}%`, background: 'var(--laiton)',
+        height: '100%', width: `${(step / TOTAL_STEPS) * 100}%`, background: 'var(--accent)',
         borderRadius: '2px', transition: 'width 0.4s ease',
       }} />
     </div>
@@ -101,7 +101,7 @@ export default function PlanifierAppel() {
   };
 
   return (
-    <div style={{ background: IVOIRE, minHeight: '100vh', overflowX: 'clip' }}>
+    <div style={{ background: CREME, minHeight: '100vh', overflowX: 'clip' }}>
       <Nav />
 
       <div className="planifier-grid" style={{
@@ -110,38 +110,38 @@ export default function PlanifierAppel() {
         {/* Colonne gauche */}
         <div className="planifier-left" style={{ background: LEFT_BG, padding: '72px 56px' }}>
           <div className="planifier-sticky" style={{ position: 'sticky', top: '104px' }}>
-            <div style={{ fontFamily: "'DM Sans'", fontSize: '12px', fontWeight: 700, letterSpacing: '0.15em', textTransform: 'uppercase', color: 'var(--laiton-clair)', marginBottom: '20px' }}>
+            <div style={{ fontFamily: "'DM Sans'", fontSize: '12px', fontWeight: 700, letterSpacing: '0.15em', textTransform: 'uppercase', color: 'var(--creme)', marginBottom: '20px' }}>
               Appel découverte
             </div>
-            <h1 style={{ fontFamily: "'Bebas Neue'", color: IVOIRE, fontSize: 'clamp(40px, 4.4vw, 56px)', lineHeight: 0.98, margin: '0 0 24px', textTransform: 'uppercase', letterSpacing: '0.01em' }}>
+            <h1 style={{ fontFamily: "'Bebas Neue'", color: CREME, fontSize: 'clamp(40px, 4.4vw, 56px)', lineHeight: 0.98, margin: '0 0 24px', textTransform: 'uppercase', letterSpacing: '0.01em' }}>
               Planifier un appel
             </h1>
-            <p style={{ fontFamily: "'DM Sans'", fontSize: '15px', color: 'var(--ivoire-texte)', lineHeight: 1.75, marginBottom: '40px' }}>
+            <p style={{ fontFamily: "'DM Sans'", fontSize: '15px', color: 'var(--creme)', lineHeight: 1.75, marginBottom: '40px' }}>
               Parle-nous de ton entreprise et de tes objectifs. On prendra le temps de voir si AuchuMedia est le bon partenaire pour toi. Sans obligation.
             </p>
 
             <div style={{ display: 'flex', alignItems: 'center', gap: '14px', marginBottom: '32px' }}>
               <div style={{
                 width: '56px', height: '56px', borderRadius: '50%', flexShrink: 0,
-                background: 'linear-gradient(135deg, var(--marine-clair), var(--marine-profond))',
-                border: '1px solid var(--laiton)',
+                background: 'linear-gradient(135deg, var(--principal-fonce), var(--sombre-profond))',
+                border: '1px solid var(--accent)',
                 display: 'flex', alignItems: 'center', justifyContent: 'center',
               }}>
-                <span style={{ fontFamily: "'Bebas Neue'", color: IVOIRE, fontSize: '22px' }}>RA</span>
+                <span style={{ fontFamily: "'Bebas Neue'", color: CREME, fontSize: '22px' }}>RA</span>
               </div>
               <div>
-                <div style={{ fontFamily: "'DM Sans'", fontSize: '13px', fontWeight: 700, color: IVOIRE }}>
+                <div style={{ fontFamily: "'DM Sans'", fontSize: '13px', fontWeight: 700, color: CREME }}>
                   Tu échangeras avec Raphaël · Fondateur & Président
                 </div>
-                <div style={{ fontFamily: "'DM Sans'", fontSize: '12px', color: 'var(--ivoire-texte)' }}>
+                <div style={{ fontFamily: "'DM Sans'", fontSize: '12px', color: 'var(--creme)' }}>
                   Répond généralement en 1 à 3 jours ouvrables
                 </div>
               </div>
             </div>
 
             <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '32px' }}>
-              <span style={{ color: 'var(--laiton)', fontSize: '14px', letterSpacing: '1px' }}>★★★★★</span>
-              <span style={{ fontFamily: "'DM Sans'", fontSize: '12px', color: 'var(--ivoire-texte)' }}>
+              <span style={{ color: 'var(--sombre-profond)', fontSize: '14px', letterSpacing: '1px' }}>★★★★★</span>
+              <span style={{ fontFamily: "'DM Sans'", fontSize: '12px', color: 'var(--creme)' }}>
                 4.9 · Avis Google
               </span>
             </div>
@@ -166,7 +166,7 @@ export default function PlanifierAppel() {
             ) : (
               <form onSubmit={handleSubmit}>
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '32px' }}>
-                  <span style={{ fontFamily: "'DM Sans'", fontSize: '12px', fontWeight: 700, letterSpacing: '0.08em', textTransform: 'uppercase', color: 'var(--laiton-texte)' }}>
+                  <span style={{ fontFamily: "'DM Sans'", fontSize: '12px', fontWeight: 700, letterSpacing: '0.08em', textTransform: 'uppercase', color: 'var(--accent-texte)' }}>
                     Étape {step}/{TOTAL_STEPS}
                   </span>
                 </div>
@@ -182,12 +182,12 @@ export default function PlanifierAppel() {
                     <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
                       {OBJECTIFS.map(o => (
                         <div key={o.value} onClick={() => set('objectif', o.value)} style={{
-                          border: `1px solid ${form.objectif === o.value ? MARINE : 'rgba(var(--laiton-rgb),0.3)'}`,
-                          background: form.objectif === o.value ? 'rgba(var(--marine-rgb),0.06)' : 'var(--ivoire-carte)',
+                          border: `1px solid ${form.objectif === o.value ? PRINCIPAL : 'rgba(var(--accent-rgb),0.3)'}`,
+                          background: form.objectif === o.value ? 'rgba(var(--principal-rgb),0.06)' : 'var(--creme-carte)',
                           borderRadius: 'var(--radius-carte)', padding: '18px 20px', cursor: 'pointer', transition: 'all 0.2s ease',
                         }}
-                          onMouseEnter={e => { if (form.objectif !== o.value) e.currentTarget.style.borderColor = MARINE; }}
-                          onMouseLeave={e => { if (form.objectif !== o.value) e.currentTarget.style.borderColor = 'rgba(var(--laiton-rgb),0.3)'; }}
+                          onMouseEnter={e => { if (form.objectif !== o.value) e.currentTarget.style.borderColor = PRINCIPAL; }}
+                          onMouseLeave={e => { if (form.objectif !== o.value) e.currentTarget.style.borderColor = 'rgba(var(--accent-rgb),0.3)'; }}
                         >
                           <div style={{ fontFamily: "'DM Sans'", fontSize: '14px', fontWeight: 700, color: ENCRE, marginBottom: '4px' }}>
                             {o.titre}
@@ -278,7 +278,7 @@ export default function PlanifierAppel() {
                   {step > 1 ? (
                     <button type="button" onClick={prev} style={{
                       fontFamily: "'DM Sans'", fontSize: '14px', fontWeight: 700, letterSpacing: '0.1em', textTransform: 'uppercase',
-                      color: 'var(--laiton-texte)', background: 'transparent', border: '1px solid var(--laiton)', padding: '15px 26px',
+                      color: 'var(--accent-texte)', background: 'transparent', border: '1px solid var(--accent-texte)', padding: '15px 26px',
                       borderRadius: 'var(--radius-bouton)', cursor: 'pointer',
                     }}>
                       ← Précédent
@@ -288,7 +288,7 @@ export default function PlanifierAppel() {
                   {step < TOTAL_STEPS ? (
                     <button type="button" onClick={next} disabled={!canNext()} style={{
                       fontFamily: "'DM Sans'", fontSize: '14px', fontWeight: 700, letterSpacing: '0.1em', textTransform: 'uppercase',
-                      color: IVOIRE, background: MARINE, border: 'none', padding: '15px 26px', borderRadius: 'var(--radius-bouton)',
+                      color: CREME, background: PRINCIPAL, border: 'none', padding: '15px 26px', borderRadius: 'var(--radius-bouton)',
                       cursor: canNext() ? 'pointer' : 'default', opacity: canNext() ? 1 : 0.5, transition: 'opacity 0.2s',
                     }}>
                       Suivant →
@@ -296,7 +296,7 @@ export default function PlanifierAppel() {
                   ) : (
                     <button type="submit" disabled={sending} style={{
                       fontFamily: "'DM Sans'", fontSize: '14px', fontWeight: 700, letterSpacing: '0.1em', textTransform: 'uppercase',
-                      color: IVOIRE, background: MARINE, border: 'none', padding: '15px 26px', borderRadius: 'var(--radius-bouton)',
+                      color: CREME, background: PRINCIPAL, border: 'none', padding: '15px 26px', borderRadius: 'var(--radius-bouton)',
                       cursor: sending ? 'default' : 'pointer', opacity: sending ? 0.6 : 1, transition: 'opacity 0.2s',
                     }}>
                       {sending ? 'Envoi...' : 'Envoyer →'}

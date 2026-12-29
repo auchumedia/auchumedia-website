@@ -20,7 +20,7 @@ export default function FanCard({ item }) {
         backgroundPosition: 'center 35%',
         backgroundRepeat: 'no-repeat',
       } : {
-        background: item.gradient || 'linear-gradient(135deg, var(--marine), var(--marine-profond))',
+        background: item.gradient || 'linear-gradient(135deg, var(--principal), var(--sombre-profond))',
       }}
     >
       {!item.img && <span className="fan-card-placeholder-name">{item.name}</span>}

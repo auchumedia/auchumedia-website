@@ -59,8 +59,8 @@ export default function WhyVideos() {
       <div className="wv-header">
         <div className="eyebrow eyebrow-sombre">Comment ça fonctionne</div>
         <h2 className="wv-title">
-          <span className="wv-title-ivoire">Pourquoi nos vidéos </span>
-          <span className="wv-title-laiton">fonctionnent</span>
+          <span className="wv-title-creme">Pourquoi nos vidéos </span>
+          <span className="wv-title-accent">fonctionnent</span>
         </h2>
         <Ornament />
         <p className="wv-subtitle">
@@ -77,7 +77,7 @@ export default function WhyVideos() {
       <style>{`
         .wv-section {
           position: relative;
-          background: var(--marine);
+          background: var(--principal);
           padding: 96px 60px;
         }
         .wv-header {
@@ -94,13 +94,13 @@ export default function WhyVideos() {
           line-height: 0.98;
           text-transform: uppercase;
         }
-        .wv-title-ivoire { color: var(--ivoire); }
-        .wv-title-laiton { color: var(--laiton-clair); }
+        .wv-title-creme { color: var(--creme); }
+        .wv-title-accent { color: var(--sombre-profond); }
         .wv-subtitle {
           font-family: var(--font-texte);
           font-size: 17px;
           line-height: 1.65;
-          color: var(--ivoire-texte);
+          color: var(--creme);
           margin: 0;
         }
 
@@ -113,8 +113,8 @@ export default function WhyVideos() {
           gap: 24px;
         }
         .wv-card {
-          background: var(--marine-clair);
-          border: 1px solid rgba(var(--laiton-rgb), 0.35);
+          background: var(--sombre-carte);
+          border: 1px solid rgba(var(--accent-rgb), 0.35);
           border-radius: var(--radius-carte);
           display: flex;
           flex-direction: column;
@@ -138,7 +138,7 @@ export default function WhyVideos() {
           font-family: var(--font-titre);
           font-size: 56px;
           line-height: 1;
-          color: var(--laiton-clair);
+          color: var(--accent-clair);
           font-variant-numeric: lining-nums;
           margin-bottom: 4px;
         }
@@ -147,14 +147,14 @@ export default function WhyVideos() {
           letter-spacing: 0.01em;
           font-size: 32px;
           line-height: 1;
-          color: var(--ivoire);
+          color: var(--creme);
           margin: 0 0 12px;
         }
         .wv-card-withus {
           font-family: var(--font-texte);
           font-size: 15px;
           line-height: 1.6;
-          color: var(--ivoire-texte);
+          color: var(--creme-texte);
           margin: 0 0 20px;
         }
         .wv-card-question {
@@ -162,8 +162,8 @@ export default function WhyVideos() {
           font-weight: 500;
           font-size: 16px;
           line-height: 1.5;
-          color: var(--ivoire);
-          border-left: 1px solid var(--laiton);
+          color: var(--creme);
+          border-left: 1px solid var(--accent);
           padding-left: 14px;
           margin: auto 0 0;
         }
