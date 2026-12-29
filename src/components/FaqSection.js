@@ -82,7 +82,7 @@ export default function FaqSection() {
       <style>{`
         .faq-section {
           position: relative;
-          background: var(--ivoire);
+          background: var(--creme);
           padding: 96px 60px;
         }
         .faq-inner {
@@ -101,14 +101,14 @@ export default function FaqSection() {
           margin: 12px 0 0;
         }
         .faq-title-dark { color: var(--encre); }
-        .faq-title-blue { color: var(--marine); }
+        .faq-title-blue { color: var(--principal); }
 
         .faq-accordion {
           text-align: left;
-          border-top: 1px solid rgba(var(--laiton-rgb), 0.35);
+          border-top: 1px solid rgba(var(--accent-texte-rgb), 0.35);
         }
         .faq-item {
-          border-bottom: 1px solid rgba(var(--laiton-rgb), 0.35);
+          border-bottom: 1px solid rgba(var(--accent-texte-rgb), 0.35);
         }
         .faq-question {
           width: 100%;
@@ -132,12 +132,12 @@ export default function FaqSection() {
           flex-shrink: 0;
           width: 36px;
           height: 36px;
-          border: 1px solid var(--laiton);
+          border: 1px solid var(--accent);
           background: transparent;
           font-family: var(--font-texte);
           font-size: 18px;
           font-weight: 400;
-          color: var(--laiton-texte);
+          color: var(--accent-texte);
           display: flex;
           align-items: center;
           justify-content: center;

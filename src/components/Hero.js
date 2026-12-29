@@ -85,7 +85,7 @@ export default function Hero() {
 
         .hero-section {
           position: relative;
-          background: var(--marine);
+          background: var(--principal);
           min-height: min(100svh, 880px);
           padding: 120px 40px 56px;
           display: flex;
@@ -107,19 +107,19 @@ export default function Hero() {
 
         .hero-title {
           font-family: var(--font-titre);
-          color: var(--ivoire);
+          color: var(--creme);
           font-size: clamp(56px, 6.6vw, 96px);
           line-height: 0.95;
           letter-spacing: 0.01em;
           text-transform: uppercase;
           margin: 20px 0 0;
         }
-        .hero-accent { color: var(--laiton-clair); }
+        .hero-accent { color: var(--accent-clair); }
         .hero-subtitle {
           font-family: var(--font-texte);
           font-size: 18px;
           line-height: 1.65;
-          color: var(--ivoire-texte);
+          color: var(--creme);
           max-width: 520px;
           margin: 28px 0 0;
         }

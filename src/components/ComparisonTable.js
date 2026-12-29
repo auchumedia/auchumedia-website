@@ -13,7 +13,7 @@ function Check() {
   return (
     <span className="ct-check">
       <svg width="11" height="9" viewBox="0 0 12 10" fill="none">
-        <path d="M1 5L4.2 8.2L11 1.4" stroke="var(--ivoire)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+        <path d="M1 5L4.2 8.2L11 1.4" stroke="var(--creme)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
       </svg>
     </span>
   );
@@ -34,7 +34,7 @@ export default function ComparisonTable() {
     <div ref={ref} className={`ct-wrap reveal ${isIn ? 'is-in' : ''}`}>
       {/* Desktop / iPad: 3 columns, AuchuMedia in a tall overlay card */}
       <div className="ct2-table">
-        <div className="ct2-card-bg cadre-double" style={{ gridColumn: 3, gridRow: '1 / 7' }} />
+        <div className="ct2-card-bg cadre-double-clair" style={{ gridColumn: 3, gridRow: '1 / 7' }} />
 
         <div style={{ gridColumn: 1, gridRow: 1 }} />
         <div className="ct2-header-classique" style={{ gridColumn: 2, gridRow: 1 }}>Une agence classique</div>
@@ -71,7 +71,7 @@ export default function ComparisonTable() {
       {/* Mobile: stacked cards */}
       <div className="ct-mobile">
         {ROWS.map((r) => (
-          <div className="ct-card cadre-double" key={r.critere}>
+          <div className="ct-card cadre-double-clair" key={r.critere}>
             <div className="ct-card-title">{r.critere}</div>
             <div className="ct-card-line ct-card-classique">
               <Cross />
@@ -93,12 +93,12 @@ export default function ComparisonTable() {
         .ct-cross {
           flex-shrink: 0; width: 20px; height: 20px; border-radius: 50%;
           display: inline-flex; align-items: center; justify-content: center;
-          color: rgba(var(--encre-rgb), 0.4); font-size: 11px; background: rgba(var(--encre-rgb), 0.06);
+          color: rgba(var(--encre-rgb), 0.6); font-size: 11px; background: rgba(var(--encre-rgb), 0.06);
         }
         .ct-check {
           flex-shrink: 0; width: 20px; height: 20px; border-radius: 50%;
           display: inline-flex; align-items: center; justify-content: center;
-          background: var(--marine);
+          background: var(--principal);
         }
 
         /* ---- desktop / iPad 3-column table ---- */
@@ -108,9 +108,9 @@ export default function ComparisonTable() {
           grid-template-columns: 180px 1fr 1fr;
         }
         .ct2-card-bg {
-          background: var(--ivoire-carte);
+          background: var(--creme-carte);
           border-radius: var(--radius-carte);
-          box-shadow: 0 24px 50px rgba(var(--marine-rgb), 0.1);
+          box-shadow: 0 24px 50px rgba(var(--principal-rgb), 0.1);
           margin: -28px 0;
           z-index: 1;
         }
@@ -120,7 +120,7 @@ export default function ComparisonTable() {
           align-self: end;
           padding-bottom: 20px;
           font-family: var(--font-texte); font-size: 13px; font-weight: 600;
-          color: rgba(var(--encre-rgb), 0.45);
+          color: rgba(var(--encre-rgb), 0.65);
         }
         .ct2-header-auchu {
           position: relative; z-index: 2;
@@ -139,7 +139,7 @@ export default function ComparisonTable() {
           padding: 22px 20px 22px 4px;
           font-family: var(--font-texte); font-weight: 600;
           font-size: 12px; text-transform: uppercase; letter-spacing: 0.1em;
-          color: var(--laiton-texte);
+          color: var(--accent-texte);
         }
         .ct2-classique {
           position: relative; z-index: 2;
@@ -147,7 +147,7 @@ export default function ComparisonTable() {
           padding: 22px 24px;
         }
         .ct2-classique span {
-          font-family: var(--font-texte); font-size: 14px; color: rgba(var(--encre-rgb), 0.5); line-height: 1.5;
+          font-family: var(--font-texte); font-size: 14px; color: rgba(var(--encre-rgb), 0.65); line-height: 1.5;
         }
         .ct2-auchu {
           position: relative; z-index: 2;
@@ -158,7 +158,7 @@ export default function ComparisonTable() {
           font-family: var(--font-texte); font-size: 16px; font-weight: 600; color: var(--encre); line-height: 1.5;
         }
         .ct2-auchu-last { padding-bottom: 40px; }
-        .ct2-sep { border-bottom: 1px solid rgba(var(--laiton-rgb), 0.35); }
+        .ct2-sep { border-bottom: 1px solid rgba(var(--accent-texte-rgb), 0.35); }
 
         /* ---- mobile stacked cards ---- */
         .ct-mobile { display: none; }
@@ -167,18 +167,18 @@ export default function ComparisonTable() {
           .ct2-table { display: none; }
           .ct-mobile { display: flex; flex-direction: column; gap: 12px; }
           .ct-card {
-            background: var(--ivoire-carte);
+            background: var(--creme-carte);
             border-radius: var(--radius-carte);
             padding: 20px;
           }
           .ct-card-title {
             font-family: var(--font-texte); font-weight: 600; text-transform: uppercase; letter-spacing: 0.1em;
-            font-size: 12px; color: var(--laiton-texte); margin-bottom: 14px;
+            font-size: 12px; color: var(--accent-texte); margin-bottom: 14px;
           }
           .ct-card-line { display: flex; align-items: flex-start; gap: 12px; }
-          .ct-card-sep { height: 1px; background: rgba(var(--laiton-rgb), 0.35); margin: 14px 0; }
+          .ct-card-sep { height: 1px; background: rgba(var(--accent-texte-rgb), 0.35); margin: 14px 0; }
           .ct-card-classique span {
-            font-family: var(--font-texte); font-size: 15px; color: rgba(var(--encre-rgb), 0.5); line-height: 1.4;
+            font-family: var(--font-texte); font-size: 15px; color: rgba(var(--encre-rgb), 0.65); line-height: 1.4;
             padding-top: 2px;
           }
           .ct-card-auchu span {

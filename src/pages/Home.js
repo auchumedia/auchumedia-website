@@ -49,13 +49,13 @@ function NotreApproche() {
     <section
       id="approche"
       className="section-pad notre-approche"
-      style={{ position: 'relative', paddingTop: '210px', paddingBottom: '48px', paddingLeft: '60px', paddingRight: '60px', background: 'var(--brume)' }}
+      style={{ position: 'relative', paddingTop: '210px', paddingBottom: '48px', paddingLeft: '60px', paddingRight: '60px', background: 'var(--sable)' }}
     >
       <div>
         <FadeIn>
           <h2 style={{ fontFamily: 'var(--font-titre)', letterSpacing: '0.01em', textAlign: 'center', fontSize: 'clamp(36px, 5.5vw, 64px)', lineHeight: 0.98, margin: '0 auto 20px', textTransform: 'uppercase', maxWidth: '760px', color: 'var(--encre)' }}>
             Pas du contenu de masse.<br />
-            <span style={{ color: 'var(--marine)' }}>Du contenu qui marque.</span>
+            <span style={{ color: 'var(--principal)' }}>Du contenu qui marque.</span>
           </h2>
         </FadeIn>
         <FadeIn delay={0.04}>
@@ -123,7 +123,7 @@ function useScrollToHashOnMount() {
 export default function Home() {
   useScrollToHashOnMount();
   return (
-    <div style={{ background: 'var(--ivoire)', overflowX: 'clip', overflowY: 'visible' }}>
+    <div style={{ background: 'var(--creme)', overflowX: 'clip', overflowY: 'visible' }}>
       <Nav />
       <Hero />
       <FanShowcase />

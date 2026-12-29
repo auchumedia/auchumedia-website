@@ -92,7 +92,7 @@ export default function HeroVideoFrame() {
           width: 100%;
           border-radius: var(--radius-cadre);
           overflow: hidden;
-          background: var(--marine-clair);
+          background: var(--principal-fonce);
         }
         .hvf-placeholder, .hvf-poster-btn {
           position: absolute;
@@ -109,7 +109,7 @@ export default function HeroVideoFrame() {
           border: none;
           padding: 0;
           cursor: pointer;
-          background-color: var(--marine-profond);
+          background-color: var(--sombre-profond);
           background-size: cover;
           background-position: center;
         }
@@ -119,7 +119,7 @@ export default function HeroVideoFrame() {
           font-size: 12px;
           text-transform: uppercase;
           letter-spacing: 0.24em;
-          color: var(--laiton-clair);
+          color: var(--accent-clair);
         }
         .hvf-play-btn {
           background: none;
@@ -131,8 +131,8 @@ export default function HeroVideoFrame() {
           width: 72px;
           height: 72px;
           border-radius: 50%;
-          background: var(--ivoire);
-          border: 1px solid var(--laiton);
+          background: var(--creme);
+          border: 1px solid var(--accent);
           display: inline-flex;
           align-items: center;
           justify-content: center;
@@ -144,7 +144,7 @@ export default function HeroVideoFrame() {
           margin-left: 4px;
           border-top: 12px solid transparent;
           border-bottom: 12px solid transparent;
-          border-left: 19px solid var(--marine);
+          border-left: 19px solid var(--principal);
         }
 
         .hvf-dialog {
@@ -157,7 +157,7 @@ export default function HeroVideoFrame() {
           margin: 0;
           padding: 0;
           border: none;
-          background: rgba(var(--marine-profond-rgb), 0.92);
+          background: rgba(var(--sombre-profond-rgb), 0.92);
         }
         .hvf-dialog::backdrop { background: transparent; }
         .hvf-dialog-inner {
@@ -171,7 +171,7 @@ export default function HeroVideoFrame() {
         .hvf-dialog-video {
           width: 100%;
           height: 100%;
-          background: var(--marine-profond);
+          background: var(--sombre-profond);
         }
         .hvf-dialog-close {
           position: absolute;
@@ -180,8 +180,8 @@ export default function HeroVideoFrame() {
           width: 36px;
           height: 36px;
           border-radius: 50%;
-          background: rgba(var(--ivoire-rgb), 0.12);
-          color: var(--ivoire);
+          background: rgba(var(--creme-rgb), 0.12);
+          color: var(--creme);
           border: none;
           cursor: pointer;
           font-size: 16px;

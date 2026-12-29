@@ -9,7 +9,7 @@ html {
 }
 
 body {
-  background: var(--ivoire);
+  background: var(--creme);
   color: var(--encre);
   font-family: 'DM Sans', sans-serif;
   -webkit-font-smoothing: antialiased;
@@ -27,12 +27,12 @@ section {
 }
 
 ::-webkit-scrollbar { width: 4px; }
-::-webkit-scrollbar-track { background: var(--ivoire); }
-::-webkit-scrollbar-thumb { background: var(--laiton); border-radius: 2px; }
+::-webkit-scrollbar-track { background: var(--creme); }
+::-webkit-scrollbar-thumb { background: var(--accent); border-radius: 2px; }
 
 a { text-decoration: none; color: inherit; }
 
 button { font-family: inherit; }
 
 input, textarea { font-family: inherit; }
-input:focus, textarea:focus { border-color: var(--laiton) !important; }
+input:focus, textarea:focus { border-color: var(--accent) !important; }

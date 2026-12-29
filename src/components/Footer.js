@@ -62,8 +62,8 @@ export default function Footer() {
       <style>{`
         .site-footer {
           position: relative;
-          background: var(--marine-profond);
-          border-top: 1px solid rgba(var(--laiton-rgb), 0.35);
+          background: var(--sombre-profond);
+          border-top: 1px solid rgba(var(--accent-rgb), 0.35);
           padding: 48px 60px 32px;
         }
         .footer-inner {
@@ -107,15 +107,15 @@ export default function Footer() {
           font-weight: 700;
           letter-spacing: 0.08em;
           text-transform: uppercase;
-          color: var(--ivoire-texte);
+          color: var(--creme-texte);
           text-decoration: none;
           white-space: nowrap;
           transition: color 0.2s;
         }
-        .footer-link:hover { color: var(--ivoire); }
+        .footer-link:hover { color: var(--creme); }
 
         .footer-bottom {
-          border-top: 1px solid rgba(var(--laiton-rgb), 0.2);
+          border-top: 1px solid rgba(var(--accent-rgb), 0.2);
           padding-top: 24px;
           display: flex;
           justify-content: space-between;
@@ -124,7 +124,7 @@ export default function Footer() {
           gap: 12px;
           font-family: var(--font-texte);
           font-size: 12px;
-          color: rgba(var(--ivoire-rgb), 0.6);
+          color: rgba(var(--creme-rgb), 0.6);
         }
 
         @media (max-width: 900px) {

@@ -54,7 +54,7 @@ export default function AboutSection() {
       <style>{`
         .about-section {
           position: relative;
-          background: var(--marine-clair);
+          background: var(--principal);
           padding: 96px 60px;
         }
         .about-inner {
@@ -78,13 +78,13 @@ export default function AboutSection() {
           text-transform: uppercase;
           margin: 12px 0 20px;
         }
-        .about-title-dark { color: var(--ivoire); }
-        .about-title-blue { color: var(--laiton-clair); }
+        .about-title-dark { color: var(--creme); }
+        .about-title-blue { color: var(--accent-clair); }
         .about-paragraph {
           font-family: var(--font-texte);
           font-size: 18px;
           line-height: 1.65;
-          color: var(--ivoire-texte);
+          color: var(--creme);
           margin: 0 0 18px;
         }
         .about-paragraph:last-child { margin-bottom: 0; }

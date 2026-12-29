@@ -1,6 +1,6 @@
 import React from 'react';
 
-// Simple trait laiton de 40px, affiché sous les titres centrés (voir
+// Simple trait accent de 40px, affiché sous les titres centrés (voir
 // tokens.css: .ornement).
 export default function Ornament() {
   return (
