@@ -352,14 +352,14 @@ export default function FanCoverflow({ fan, sectionRef }) {
           width: 7px;
           height: 7px;
           border-radius: 4px;
-          background: rgba(0,61,165,0.25);
+          background: rgba(11,31,75,0.25);
           border: none;
           padding: 0;
           cursor: pointer;
           transition: width 0.25s ease, background 0.25s ease;
         }
         .fan-dot-active {
-          background: #003DA5;
+          background: var(--marine);
           width: 20px;
         }
         @media (max-width: 768px) {
