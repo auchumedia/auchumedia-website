@@ -7,7 +7,7 @@ function AboutPhoto({ src, caption }) {
   const [failed, setFailed] = useState(false);
   const showImg = Boolean(src) && !failed;
   return (
-    <div className="about-photo-frame">
+    <div className="about-photo-frame cadre-double">
       {showImg ? (
         <img
           className="about-photo-img"
@@ -29,7 +29,7 @@ export default function AboutSection() {
   return (
     <section id="a-propos" className="section-pad about-section">
       <div ref={ref} className={`about-inner reveal ${isIn ? 'is-in' : ''}`}>
-        <div className="eyebrow">{aboutIntro.label}</div>
+        <div className="eyebrow eyebrow-sombre">{aboutIntro.label}</div>
 
         <div className="about-grid">
           <div className="about-text">
@@ -54,7 +54,7 @@ export default function AboutSection() {
       <style>{`
         .about-section {
           position: relative;
-          background: var(--blanc);
+          background: var(--marine-clair);
           padding: 96px 60px;
         }
         .about-inner {
@@ -71,19 +71,21 @@ export default function AboutSection() {
           max-width: 620px;
         }
         .about-title {
-          font-family: var(--font-titre);
+          font-family: var(--font-serif);
+          font-weight: 600;
+          letter-spacing: 0.05em;
           font-size: clamp(32px, 5vw, 56px);
-          line-height: 0.98;
+          line-height: 1.05;
           text-transform: uppercase;
           margin: 12px 0 20px;
         }
-        .about-title-dark { color: var(--encre); }
-        .about-title-blue { color: var(--bleu); }
+        .about-title-dark { color: var(--ivoire); }
+        .about-title-blue { color: var(--laiton-clair); font-style: italic; }
         .about-paragraph {
           font-family: var(--font-texte);
           font-size: 18px;
-          line-height: 1.6;
-          color: rgba(10,10,10,0.65);
+          line-height: 1.65;
+          color: var(--ivoire-texte);
           margin: 0 0 18px;
         }
         .about-paragraph:last-child { margin-bottom: 0; }
@@ -94,10 +96,9 @@ export default function AboutSection() {
           margin-top: 28px;
         }
         .about-photo-frame {
-          position: relative;
           flex: 1 1 50%;
           aspect-ratio: 4 / 5;
-          border-radius: 16px;
+          border-radius: var(--rayon-cadre);
           overflow: hidden;
         }
         .about-photo-img {

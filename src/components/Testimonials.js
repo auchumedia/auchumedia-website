@@ -78,7 +78,8 @@ function TestimonialCard({ t, index, reveal, reduced, isPlaying, onPlay }) {
           <span className="testi-google-stars" aria-hidden="true">★★★★★</span>
         </div>
       )}
-      <p className="testi-texte">"{t.texte}"</p>
+      <span className="testi-quote-mark" aria-hidden="true">“</span>
+      <p className="testi-texte">{t.texte}</p>
       <div className="testi-footer">
         <span className="testi-avatar" aria-hidden="true">{initials(t.nom)}</span>
         <div>
@@ -243,8 +244,8 @@ export default function Testimonials() {
             )}
           </div>
           <div className="testi-arrows">
-            <button type="button" className="bouton-rond-fleche" onClick={() => scrollToIndex(activeIndex - 1)} disabled={atStart} aria-label="Témoignage précédent">←</button>
-            <button type="button" className="bouton-rond-fleche" onClick={() => scrollToIndex(activeIndex + 1)} disabled={atEnd} aria-label="Témoignage suivant">→</button>
+            <button type="button" className="testi-arrow" onClick={() => scrollToIndex(activeIndex - 1)} disabled={atStart} aria-label="Témoignage précédent">←</button>
+            <button type="button" className="testi-arrow" onClick={() => scrollToIndex(activeIndex + 1)} disabled={atEnd} aria-label="Témoignage suivant">→</button>
           </div>
         </div>
 
@@ -276,7 +277,7 @@ export default function Testimonials() {
       <style>{`
         .testi-section {
           position: relative;
-          background: var(--gris-pale);
+          background: var(--ivoire);
           padding: 96px 60px;
         }
         .testi-inner {
@@ -293,19 +294,21 @@ export default function Testimonials() {
         }
         .testi-title {
           margin: 12px 0 0;
-          font-family: var(--font-titre);
+          font-family: var(--font-serif);
+          font-weight: 600;
+          letter-spacing: 0.05em;
           font-size: clamp(36px, 4.4vw, 56px);
-          line-height: 0.98;
+          line-height: 1.05;
           text-transform: uppercase;
         }
         .testi-title-dark { color: var(--encre); }
-        .testi-title-blue { color: var(--bleu); }
+        .testi-title-blue { color: var(--marine); }
         .testi-google-summary {
           margin-top: 14px;
           font-family: var(--font-texte);
           font-size: 14px;
           font-weight: 700;
-          color: rgba(10,10,10,0.6);
+          color: var(--encre-texte);
         }
         .testi-arrows {
           display: flex;
@@ -313,6 +316,22 @@ export default function Testimonials() {
           flex-shrink: 0;
           padding-bottom: 6px;
         }
+        .testi-arrow {
+          width: 44px;
+          height: 44px;
+          flex-shrink: 0;
+          background: transparent;
+          border: 1px solid var(--laiton);
+          color: var(--laiton-texte);
+          cursor: pointer;
+          font-size: 16px;
+          display: inline-flex;
+          align-items: center;
+          justify-content: center;
+          transition: background-color 0.2s ease, color 0.2s ease;
+        }
+        .testi-arrow:hover:not(:disabled) { background: var(--marine); color: var(--ivoire); border-color: var(--marine); }
+        .testi-arrow:disabled { opacity: 0.35; cursor: default; }
 
         .testi-track {
           --card-w: 340px;
@@ -339,9 +358,9 @@ export default function Testimonials() {
           flex: 0 0 var(--card-w);
           width: var(--card-w);
           scroll-snap-align: start;
-          background: var(--blanc);
-          border: 1px solid var(--bordure);
-          border-radius: 20px;
+          background: var(--ivoire-carte);
+          border: 1px solid rgba(var(--laiton-rgb), 0.35);
+          border-radius: var(--rayon-carte);
           display: flex;
           flex-direction: column;
           text-align: left;
@@ -351,10 +370,10 @@ export default function Testimonials() {
           position: relative;
           width: 100%;
           aspect-ratio: 9 / 16;
-          border-radius: 14px;
+          border-radius: var(--rayon-cadre);
           overflow: hidden;
           margin-bottom: 16px;
-          background: #000;
+          background: var(--marine-profond);
         }
         .testi-video {
           position: absolute;
@@ -371,7 +390,7 @@ export default function Testimonials() {
           border: none;
           padding: 0;
           cursor: pointer;
-          background-color: #11182c;
+          background-color: var(--marine-profond);
           background-size: cover;
           background-position: center;
           display: flex;
@@ -382,8 +401,8 @@ export default function Testimonials() {
           width: 48px;
           height: 48px;
           border-radius: 50%;
-          background: var(--bleu);
-          color: #fff;
+          background: var(--marine);
+          color: var(--ivoire);
           font-size: 16px;
           display: flex;
           align-items: center;
@@ -401,11 +420,20 @@ export default function Testimonials() {
           font-size: 13px;
           letter-spacing: 2px;
         }
+        .testi-quote-mark {
+          display: block;
+          font-family: var(--font-serif);
+          font-size: 48px;
+          line-height: 1;
+          color: var(--laiton);
+          margin-bottom: -6px;
+        }
         .testi-texte {
-          font-family: var(--font-texte);
-          font-size: 16px;
+          font-family: var(--font-serif);
+          font-style: italic;
+          font-size: 22px;
           color: var(--encre);
-          line-height: 1.55;
+          line-height: 1.45;
           margin: 0 0 22px;
           flex: 1;
         }
@@ -420,8 +448,8 @@ export default function Testimonials() {
           width: 40px;
           height: 40px;
           border-radius: 50%;
-          background: var(--bleu);
-          color: #fff;
+          background: var(--marine);
+          color: var(--ivoire);
           font-family: var(--font-texte);
           font-weight: 700;
           font-size: 13px;
@@ -429,8 +457,8 @@ export default function Testimonials() {
           align-items: center;
           justify-content: center;
         }
-        .testi-nom { font-family: var(--font-texte); font-weight: 700; color: var(--encre); font-size: 13px; }
-        .testi-role { font-family: var(--font-texte); color: rgba(10,10,10,0.55); font-size: 12px; margin-top: 2px; }
+        .testi-nom { font-family: var(--font-texte); font-weight: 600; color: var(--encre); font-size: 13px; }
+        .testi-role { font-family: var(--font-texte); color: var(--laiton-texte); font-size: 12px; margin-top: 2px; }
 
         @media (min-width: 1100px) {
           .testi-track { --card-w: calc((100% - 40px) / 3); }

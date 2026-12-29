@@ -77,7 +77,7 @@ export default function HeroVideoFrame() {
         <TiltedCard client={maher} className="hvf-tilted-card-br" delayMs={240} />
       </div>
 
-      <div className="hvf-frame" style={{ aspectRatio: ratio }}>
+      <div className="hvf-frame cadre-double" style={{ aspectRatio: ratio }}>
         {hasSrc ? (
           <button
             type="button"
@@ -123,12 +123,10 @@ export default function HeroVideoFrame() {
           width: 100%;
         }
         .hvf-frame {
-          position: relative;
           width: 100%;
-          border-radius: 24px;
+          border-radius: var(--rayon-cadre);
           overflow: hidden;
-          background: var(--bleu-fonce);
-          border: 1px solid rgba(255,255,255,0.15);
+          background: var(--marine-clair);
         }
         .hvf-placeholder, .hvf-poster-btn {
           position: absolute;
@@ -145,16 +143,17 @@ export default function HeroVideoFrame() {
           border: none;
           padding: 0;
           cursor: pointer;
-          background-color: #050b1f;
+          background-color: var(--marine-profond);
           background-size: cover;
           background-position: center;
         }
         .hvf-placeholder-caption {
-          font-family: var(--font-mono);
+          font-family: var(--font-texte);
+          font-weight: 600;
           font-size: 12px;
           text-transform: uppercase;
-          letter-spacing: 0.08em;
-          color: var(--accent);
+          letter-spacing: 0.24em;
+          color: var(--laiton-clair);
         }
         .hvf-play-btn {
           background: none;
@@ -166,7 +165,8 @@ export default function HeroVideoFrame() {
           width: 72px;
           height: 72px;
           border-radius: 50%;
-          background: #fff;
+          background: var(--ivoire);
+          border: 1px solid var(--laiton);
           display: inline-flex;
           align-items: center;
           justify-content: center;
@@ -178,7 +178,7 @@ export default function HeroVideoFrame() {
           margin-left: 4px;
           border-top: 12px solid transparent;
           border-bottom: 12px solid transparent;
-          border-left: 19px solid var(--bleu);
+          border-left: 19px solid var(--marine);
         }
 
         .hvf-tilted-cards { display: none; }
@@ -187,10 +187,10 @@ export default function HeroVideoFrame() {
           opacity: 0;
           transform: translateY(12px) rotate(var(--rot, 0deg));
           transition: opacity 500ms ease, transform 500ms ease;
-          border-radius: 16px;
+          border-radius: var(--rayon-cadre);
           overflow: hidden;
-          border: 3px solid #fff;
-          box-shadow: 0 24px 48px rgba(0,10,40,0.45);
+          border: 3px solid var(--ivoire);
+          box-shadow: 0 24px 48px rgba(var(--marine-profond-rgb), 0.45);
           z-index: 2;
         }
         .hvf-tilted-card.is-in {
@@ -207,13 +207,15 @@ export default function HeroVideoFrame() {
           position: absolute;
           left: 10px;
           bottom: 10px;
-          font-family: var(--font-titre);
-          font-size: 15px;
+          font-family: var(--font-serif);
+          font-weight: 700;
+          font-size: 16px;
           letter-spacing: 0.02em;
-          color: #fff;
-          background: rgba(0,10,40,0.7);
+          color: var(--ivoire);
+          background: rgba(var(--marine-profond-rgb), 0.75);
           padding: 4px 12px;
           border-radius: 999px;
+          font-variant-numeric: lining-nums;
         }
         @media (prefers-reduced-motion: reduce) {
           .hvf-tilted-card { transition: none; }
@@ -254,7 +256,7 @@ export default function HeroVideoFrame() {
           margin: 0;
           padding: 0;
           border: none;
-          background: rgba(5,8,20,0.92);
+          background: rgba(var(--marine-profond-rgb), 0.92);
         }
         .hvf-dialog::backdrop { background: transparent; }
         .hvf-dialog-inner {
@@ -268,7 +270,7 @@ export default function HeroVideoFrame() {
         .hvf-dialog-video {
           width: 100%;
           height: 100%;
-          background: #000;
+          background: var(--marine-profond);
         }
         .hvf-dialog-close {
           position: absolute;
@@ -277,8 +279,8 @@ export default function HeroVideoFrame() {
           width: 36px;
           height: 36px;
           border-radius: 50%;
-          background: rgba(255,255,255,0.12);
-          color: #fff;
+          background: rgba(var(--ivoire-rgb), 0.12);
+          color: var(--ivoire);
           border: none;
           cursor: pointer;
           font-size: 16px;

@@ -1,20 +1,14 @@
 import React, { useRef } from 'react';
 import { fan } from '../data/showcase';
 import FanCoverflow from './FanCoverflow';
+import Ornament from './Ornament';
 
 export default function FanShowcase() {
   const sectionRef = useRef(null);
   return (
     <section ref={sectionRef} id="clients" className="fan-section" aria-label="Nos clients actuels">
       <h2 className="fan-title">Nos clients actuels</h2>
-      {/* Ornement de 56px au total (deux traits de 25px + un losange de
-          6px) : "trait fin de 56px... avec un petit losange de 6px au
-          milieu". */}
-      <div className="fan-ornament" aria-hidden="true">
-        <span className="fan-ornament-line" />
-        <span className="fan-ornament-diamond" />
-        <span className="fan-ornament-line" />
-      </div>
+      <Ornament />
 
       <FanCoverflow fan={fan} sectionRef={sectionRef} />
 
@@ -37,34 +31,14 @@ export default function FanShowcase() {
           margin: 0 0 20px;
           padding: 0 40px;
         }
-        .fan-ornament {
-          display: flex;
-          align-items: center;
-          justify-content: center;
-          margin: 0 0 40px;
-        }
-        .fan-ornament-line {
-          width: 25px;
-          height: 1px;
-          background: var(--laiton);
-          flex-shrink: 0;
-        }
-        .fan-ornament-diamond {
-          width: 6px;
-          height: 6px;
-          background: var(--laiton);
-          transform: rotate(45deg);
-          flex-shrink: 0;
-        }
-
         .fan-card {
           position: relative;
           width: 100%;
           aspect-ratio: 9 / 14;
           border-radius: 22px;
           overflow: hidden;
-          border: 1px solid rgba(168,130,63,0.55);
-          box-shadow: 0 20px 44px rgba(0,0,0,0.18);
+          border: 1px solid rgba(var(--laiton-rgb), 0.55);
+          box-shadow: 0 20px 44px rgba(var(--marine-profond-rgb), 0.18);
           display: flex;
           align-items: center;
           justify-content: center;
@@ -73,7 +47,7 @@ export default function FanShowcase() {
           content: '';
           position: absolute;
           inset: 8px;
-          border: 1px solid rgba(245,239,227,0.35);
+          border: 1px solid rgba(var(--ivoire-rgb), 0.35);
           border-radius: 18px;
           pointer-events: none;
           z-index: 3;
@@ -81,18 +55,18 @@ export default function FanShowcase() {
         .fan-card-placeholder-name {
           position: relative;
           z-index: 1;
-          font-family: 'Bebas Neue';
-          font-size: 22px;
-          letter-spacing: 0.03em;
-          color: rgba(255,255,255,0.45);
-          text-transform: uppercase;
+          font-family: var(--font-serif);
+          font-weight: 600;
+          font-style: italic;
+          font-size: 24px;
+          color: rgba(var(--ivoire-rgb), 0.45);
           text-align: center;
           padding: 0 14px;
         }
         .fan-card-overlay {
           position: absolute;
           inset: 0;
-          background: linear-gradient(to bottom, rgba(0,0,0,0.7) 0%, rgba(0,0,0,0) 44%);
+          background: linear-gradient(to bottom, rgba(var(--marine-profond-rgb), 0.7) 0%, rgba(var(--marine-profond-rgb), 0) 44%);
         }
         .fan-card-text {
           position: absolute;
@@ -107,14 +81,14 @@ export default function FanShowcase() {
           font-weight: 600;
           font-size: 22px;
           color: var(--ivoire);
-          text-shadow: 0 2px 8px rgba(0,0,0,0.5);
+          text-shadow: 0 2px 8px rgba(var(--marine-profond-rgb), 0.5);
           margin-bottom: 6px;
         }
         .fan-card-views {
           display: flex;
           align-items: baseline;
           gap: 6px;
-          text-shadow: 0 2px 8px rgba(0,0,0,0.4);
+          text-shadow: 0 2px 8px rgba(var(--marine-profond-rgb), 0.4);
         }
         .fan-card-views-number {
           font-family: var(--font-serif);
