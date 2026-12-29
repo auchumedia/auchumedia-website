@@ -140,7 +140,7 @@ export default function PlanifierAppel() {
             </div>
 
             <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '32px' }}>
-              <span style={{ color: 'var(--accent-clair)', fontSize: '14px', letterSpacing: '1px' }}>★★★★★</span>
+              <span style={{ color: 'var(--sombre-profond)', fontSize: '14px', letterSpacing: '1px' }}>★★★★★</span>
               <span style={{ fontFamily: "'DM Sans'", fontSize: '12px', color: 'var(--creme)' }}>
                 4.9 · Avis Google
               </span>

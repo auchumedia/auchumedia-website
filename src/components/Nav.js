@@ -204,7 +204,7 @@ export function Nav() {
           right: 100%;
           bottom: 0;
           height: 1px;
-          background: var(--accent-clair);
+          background: var(--creme);
           transition: right 0.25s ease;
         }
         .nav-link.is-active::after { right: 0; }
@@ -225,11 +225,11 @@ export function Nav() {
           height: 40px;
           padding: 0 20px;
           font-size: 12px;
-          background: transparent;
+          background: var(--sombre-profond);
           color: var(--creme);
-          border: 1px solid var(--accent);
+          border: none;
         }
-        .nav-cta:hover { background: var(--creme); color: var(--principal); }
+        .nav-cta:hover { background: var(--sombre); }
         .nav-cta-mobile { height: 52px; padding: 0 28px; font-size: 13px; }
 
         .nav-hamburger {

@@ -64,6 +64,14 @@
 .eyebrow-sombre {
   color: var(--creme);
 }
+/* Variante brune sur fond orange (hero, À propos) : plus de contraste que
+   le brun pur à cette petite taille, donc DM Sans 700/14px au lieu de
+   600/12px. */
+.eyebrow-brun {
+  color: var(--sombre-profond);
+  font-weight: 700;
+  font-size: 14px;
+}
 
 h1.titre, .h1-style {
   font-family: var(--font-titre);
@@ -110,9 +118,9 @@ h2.titre, .h2-style {
   white-space: nowrap;
   transition: background-color 0.2s ease, color 0.2s ease;
 }
-/* Primaire sur fond sombre ou orange : fond crème, texte sombre. */
-.btn-primaire-sombre { background: var(--creme); color: var(--sombre); }
-.btn-primaire-sombre:hover { background: var(--accent-clair); }
+/* Primaire sur fond sombre ou orange : fond brun le plus foncé, texte crème. */
+.btn-primaire-sombre { background: var(--sombre-profond); color: var(--creme); }
+.btn-primaire-sombre:hover { background: var(--sombre); }
 /* Primaire sur fond clair (crème/sable) : fond principal, texte crème. */
 .btn-primaire-clair { background: var(--principal); color: var(--creme); }
 .btn-primaire-clair:hover { background: var(--principal-fonce); }
@@ -148,7 +156,8 @@ h2.titre, .h2-style {
   color: var(--accent-texte);
   transition: gap 0.2s ease, opacity 0.2s ease;
 }
-.lien-secondaire-sombre { color: var(--creme); }
+.lien-secondaire-sombre { color: var(--sombre-profond); }
+.lien-secondaire-sombre:hover { color: var(--creme); }
 .lien-secondaire:hover { gap: 12px; opacity: 0.8; }
 
 .carte {

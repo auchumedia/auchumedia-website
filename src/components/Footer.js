@@ -107,12 +107,12 @@ export default function Footer() {
           font-weight: 700;
           letter-spacing: 0.08em;
           text-transform: uppercase;
-          color: var(--creme-texte);
+          color: var(--creme);
           text-decoration: none;
           white-space: nowrap;
           transition: color 0.2s;
         }
-        .footer-link:hover { color: var(--creme); }
+        .footer-link:hover { color: var(--accent-clair); }
 
         .footer-bottom {
           border-top: 1px solid rgba(var(--accent-rgb), 0.2);
@@ -124,7 +124,7 @@ export default function Footer() {
           gap: 12px;
           font-family: var(--font-texte);
           font-size: 12px;
-          color: rgba(var(--creme-rgb), 0.6);
+          color: rgba(var(--creme-rgb), 0.7);
         }
 
         @media (max-width: 900px) {

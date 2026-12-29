@@ -77,7 +77,7 @@ export default function WhyVideos() {
       <style>{`
         .wv-section {
           position: relative;
-          background: var(--sombre);
+          background: var(--principal);
           padding: 96px 60px;
         }
         .wv-header {
@@ -95,12 +95,12 @@ export default function WhyVideos() {
           text-transform: uppercase;
         }
         .wv-title-creme { color: var(--creme); }
-        .wv-title-accent { color: var(--accent-clair); }
+        .wv-title-accent { color: var(--sombre-profond); }
         .wv-subtitle {
           font-family: var(--font-texte);
           font-size: 17px;
           line-height: 1.65;
-          color: var(--creme-texte);
+          color: var(--creme);
           margin: 0;
         }
 

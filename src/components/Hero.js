@@ -30,7 +30,7 @@ export default function Hero() {
       <div className="hero-inner">
         <div className="hero-text">
           <Reveal>
-            <span className="eyebrow eyebrow-sombre">AGENCE DE CONTENU VIDÉO · MONTRÉAL</span>
+            <span className="eyebrow eyebrow-brun">AGENCE DE CONTENU VIDÉO · MONTRÉAL</span>
           </Reveal>
 
           <Reveal delay={0.08}>
@@ -114,7 +114,7 @@ export default function Hero() {
           text-transform: uppercase;
           margin: 20px 0 0;
         }
-        .hero-accent { color: var(--accent-clair); }
+        .hero-accent { color: var(--sombre-profond); }
         .hero-subtitle {
           font-family: var(--font-texte);
           font-size: 18px;
