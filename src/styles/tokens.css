@@ -7,9 +7,17 @@
   --bordure: #E3E7EE;
   --blanc: #fff;
 
+  /* Tokens "old money" — pour l'instant limités à Nos clients + bloc de
+     stats (voir FanShowcase.js / FanCard.js). Non branchés ailleurs. */
+  --ivoire: #F5EFE3;
+  --marine: #0B1F4B;
+  --laiton: #A8823F;
+  --laiton-clair: #D9C08A;
+
   --font-titre: 'Bebas Neue', sans-serif;
   --font-texte: 'DM Sans', sans-serif;
   --font-mono: 'IBM Plex Mono', monospace;
+  --font-serif: 'Cormorant Garamond', serif;
 
   --rayon-carte: 24px;
   --rayon-carte-mobile: 24px;
