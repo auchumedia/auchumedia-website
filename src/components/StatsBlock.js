@@ -99,7 +99,7 @@ export default function StatsBlock() {
 
   return (
     <div className="stats-wrap">
-      <div ref={ref} className="stats-block">
+      <div ref={ref} className="stats-block cadre-double">
         {stats.map((s) => (
           <div className="stats-col" key={s.client || s.label}>
             <StatValue stat={s} active={active} reduced={reduced} />
@@ -116,32 +116,21 @@ export default function StatsBlock() {
           padding: 0 20px;
         }
         .stats-block {
-          position: relative;
           z-index: 5;
           max-width: 820px;
           margin: 0 auto;
           margin-bottom: -93px;
           background: var(--marine);
-          border: 1px solid rgba(168,130,63,0.3);
-          box-shadow: 0 10px 40px rgba(11,31,75,0.4);
-          border-radius: 20px;
+          box-shadow: 0 10px 40px rgba(var(--marine-rgb), 0.4);
+          border-radius: var(--rayon-cadre);
           display: flex;
           padding: 40px 32px;
-        }
-        /* Cadre intérieur : filet laiton à 10px du bord. */
-        .stats-block::after {
-          content: '';
-          position: absolute;
-          inset: 10px;
-          border: 1px solid var(--laiton);
-          border-radius: 12px;
-          pointer-events: none;
         }
         .stats-col {
           position: relative;
           flex: 1;
           padding: 0 24px;
-          border-left: 1px solid rgba(168,130,63,0.4);
+          border-left: 1px solid rgba(var(--laiton-rgb), 0.35);
           text-align: center;
         }
         .stats-col:first-child { border-left: none; }
@@ -181,7 +170,6 @@ export default function StatsBlock() {
         @media (max-width: 768px) {
           .stats-wrap { padding: 0 12px; }
           .stats-block { padding: 28px 10px; margin-bottom: -58px; }
-          .stats-block::after { inset: 7px; border-radius: 10px; }
           .stats-col { padding: 0 8px; }
           .stats-value { font-size: clamp(32px, 9vw, 48px); }
           .stats-label { font-size: 10px; margin-top: 8px; letter-spacing: 0.16em; }

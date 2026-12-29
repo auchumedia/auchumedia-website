@@ -9,8 +9,8 @@ html {
 }
 
 body {
-  background: #ffffff;
-  color: #0a0a0a;
+  background: var(--ivoire);
+  color: var(--encre);
   font-family: 'DM Sans', sans-serif;
   -webkit-font-smoothing: antialiased;
   /* overflow-y must be explicit: per spec, setting only overflow-x to a
@@ -27,12 +27,12 @@ section {
 }
 
 ::-webkit-scrollbar { width: 4px; }
-::-webkit-scrollbar-track { background: #ffffff; }
-::-webkit-scrollbar-thumb { background: #003DA5; border-radius: 2px; }
+::-webkit-scrollbar-track { background: var(--ivoire); }
+::-webkit-scrollbar-thumb { background: var(--laiton); border-radius: 2px; }
 
 a { text-decoration: none; color: inherit; }
 
 button { font-family: inherit; }
 
 input, textarea { font-family: inherit; }
-input:focus, textarea:focus { border-color: #003DA5 !important; }
+input:focus, textarea:focus { border-color: var(--laiton) !important; }

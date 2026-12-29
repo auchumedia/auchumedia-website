@@ -1,67 +1,93 @@
+/* AuchuMedia — design tokens "old money". Toute couleur, police ou rayon
+   utilisé dans un composant doit passer par une variable définie ici : pour
+   changer la palette ou les typos du site, il ne doit y avoir qu'un seul
+   fichier à modifier. */
 :root {
-  --bleu: #003DA5;
-  --bleu-fonce: #00296F;
-  --accent: #BFD2FF;
-  --gris-pale: #F2F4F8;
-  --encre: #0a0a0a;
-  --bordure: #E3E7EE;
-  --blanc: #fff;
+  /* ---- Couleurs (triplets RGB pour composer des rgba() en alpha) ---- */
+  --marine-profond-rgb: 9, 26, 64;
+  --marine-rgb: 11, 31, 75;
+  --marine-clair-rgb: 27, 53, 115;
+  --brume-rgb: 228, 234, 244;
+  --ivoire-rgb: 245, 239, 227;
+  --ivoire-carte-rgb: 251, 247, 238;
+  --laiton-rgb: 168, 130, 63;
+  --laiton-clair-rgb: 217, 192, 138;
+  --laiton-texte-rgb: 122, 92, 39;
+  --encre-rgb: 17, 24, 43;
+  --erreur-rgb: 150, 58, 46;
 
-  /* Tokens "old money" — pour l'instant limités à Nos clients + bloc de
-     stats (voir FanShowcase.js / FanCard.js). Non branchés ailleurs. */
-  --ivoire: #F5EFE3;
+  --marine-profond: #091A40;
   --marine: #0B1F4B;
+  --marine-clair: #1B3573;
+  --brume: #E4EAF4;
+  --ivoire: #F5EFE3;
+  --ivoire-carte: #FBF7EE;
   --laiton: #A8823F;
   --laiton-clair: #D9C08A;
+  --laiton-texte: #7A5C27;
+  --encre: #11182B;
+  --erreur: #963A2E;
 
-  --font-titre: 'Bebas Neue', sans-serif;
-  --font-texte: 'DM Sans', sans-serif;
-  --font-mono: 'IBM Plex Mono', monospace;
+  /* Texte sur fond sombre / clair — opacités choisies pour le contraste AA */
+  --ivoire-texte: rgba(var(--ivoire-rgb), 0.86);
+  --encre-texte: rgba(var(--encre-rgb), 0.72);
+
+  /* ---- Typographie ---- */
   --font-serif: 'Cormorant Garamond', serif;
+  --font-texte: 'DM Sans', sans-serif;
 
-  --rayon-carte: 24px;
-  --rayon-carte-mobile: 24px;
-  --rayon-bouton: 12px;
+  /* ---- Rayons ---- */
+  --rayon-carte: 6px;
+  --rayon-cadre: 4px;
+  --rayon-bouton: 2px;
 }
 
+/* Étiquette (ancienne "eyebrow" mono) : DM Sans 600 majuscules. Couleur par
+   défaut pensée pour un fond clair (ivoire/brume) ; .eyebrow-sombre pour un
+   fond marine. */
 .eyebrow {
   display: inline-block;
-  font-family: var(--font-mono);
-  font-weight: 400;
-  font-size: 13px;
+  font-family: var(--font-texte);
+  font-weight: 600;
+  font-size: 12px;
   text-transform: uppercase;
-  letter-spacing: 0.08em;
-  color: var(--bleu);
+  letter-spacing: 0.24em;
+  color: var(--laiton-texte);
 }
-.eyebrow-on-bleu,
-.eyebrow-on-sombre {
-  color: var(--accent);
+.eyebrow-sombre {
+  color: var(--laiton-clair);
 }
 
 h1.titre, .h1-style {
-  font-family: var(--font-titre);
+  font-family: var(--font-serif);
+  font-weight: 600;
   text-transform: uppercase;
-  font-size: clamp(52px, 6.4vw, 92px);
-  line-height: 0.98;
+  font-size: clamp(52px, 6.2vw, 92px);
+  line-height: 1.02;
   margin: 0;
+  font-variant-numeric: lining-nums;
 }
 h2.titre, .h2-style {
-  font-family: var(--font-titre);
+  font-family: var(--font-serif);
+  font-weight: 600;
   text-transform: uppercase;
-  font-size: clamp(40px, 4.4vw, 64px);
-  line-height: 0.98;
+  letter-spacing: 0.05em;
+  font-size: clamp(38px, 4.6vw, 64px);
+  line-height: 1.05;
   margin: 0;
+  font-variant-numeric: lining-nums;
 }
 
 .texte {
   font-family: var(--font-texte);
   font-size: 17px;
-  line-height: 1.6;
+  line-height: 1.65;
 }
 @media (min-width: 900px) {
   .texte { font-size: 18px; }
 }
 
+/* ---- Boutons : rectangulaires (rayon 2px), DM Sans 600 majuscules ---- */
 .btn {
   display: inline-flex;
   align-items: center;
@@ -72,55 +98,90 @@ h2.titre, .h2-style {
   border-radius: var(--rayon-bouton);
   border: none;
   cursor: pointer;
-  font-family: var(--font-titre);
-  font-size: 20px;
-  letter-spacing: 0.04em;
+  font-family: var(--font-texte);
+  font-weight: 600;
+  font-size: 13px;
+  letter-spacing: 0.16em;
   text-transform: uppercase;
   white-space: nowrap;
-  transition: opacity 0.2s ease, transform 0.2s ease;
+  transition: background-color 0.2s ease, color 0.2s ease;
 }
-.btn:hover { opacity: 0.88; }
-.btn-primaire-sur-bleu { background: var(--blanc); color: var(--bleu); }
-.btn-primaire-sur-clair { background: var(--bleu); color: var(--blanc); }
+/* Primaire sur fond sombre (marine) : fond ivoire, texte marine. */
+.btn-primaire-sombre { background: var(--ivoire); color: var(--marine); }
+.btn-primaire-sombre:hover { background: var(--laiton-clair); }
+/* Primaire sur fond clair (ivoire/brume) : fond marine, texte ivoire. */
+.btn-primaire-clair { background: var(--marine); color: var(--ivoire); }
+.btn-primaire-clair:hover { background: var(--marine-clair); }
+/* Secondaire : contour laiton, texte laiton, remplissage ivoire au survol. */
+.btn-secondaire {
+  background: transparent;
+  color: var(--laiton-clair);
+  border: 1px solid var(--laiton);
+}
+.btn-secondaire:hover { background: var(--ivoire); color: var(--marine); }
 
+/* Lien secondaire simple (remplace les anciens boutons ronds à flèche) :
+   texte + flèche, l'écart entre les deux s'agrandit légèrement au survol. */
 .lien-secondaire {
   display: inline-flex;
   align-items: center;
   gap: 8px;
   font-family: var(--font-texte);
-  font-weight: 700;
+  font-weight: 600;
   font-size: 15px;
   background: none;
   border: none;
   cursor: pointer;
+  color: var(--laiton-texte);
   transition: gap 0.2s ease, opacity 0.2s ease;
 }
+.lien-secondaire-sombre { color: var(--laiton-clair); }
 .lien-secondaire:hover { gap: 12px; opacity: 0.8; }
-
-.bouton-rond-fleche {
-  width: 44px;
-  height: 44px;
-  flex-shrink: 0;
-  border-radius: 50%;
-  background: var(--bleu);
-  color: var(--blanc);
-  border: none;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  cursor: pointer;
-  font-size: 16px;
-  transition: opacity 0.2s ease;
-}
-.bouton-rond-fleche:hover { opacity: 0.85; }
-.bouton-rond-fleche:disabled { opacity: 0.4; cursor: default; }
 
 .carte {
   border-radius: var(--rayon-carte);
   padding: 32px;
 }
 @media (max-width: 768px) {
-  .carte { padding: 24px; border-radius: var(--rayon-carte-mobile); }
+  .carte { padding: 24px; }
+}
+
+/* ---- Ornement récurrent sous un titre centré : filet laiton (56px au
+   total) avec un losange de 6px au milieu. ---- */
+.ornement {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 0 40px;
+}
+.ornement-line {
+  width: 25px;
+  height: 1px;
+  background: var(--laiton);
+  flex-shrink: 0;
+}
+.ornement-diamond {
+  width: 6px;
+  height: 6px;
+  background: var(--laiton);
+  transform: rotate(45deg);
+  flex-shrink: 0;
+}
+
+/* ---- Double cadre laiton, pour les cadres importants (vidéo du hero,
+   bloc de stats, photos de À propos) : filet extérieur plein, filet
+   intérieur à 8px à 45% d'opacité. ---- */
+.cadre-double {
+  position: relative;
+  border: 1px solid var(--laiton);
+}
+.cadre-double::after {
+  content: '';
+  position: absolute;
+  inset: 8px;
+  border: 1px solid rgba(var(--laiton-rgb), 0.45);
+  border-radius: inherit;
+  pointer-events: none;
 }
 
 /* Apparition douce unique au premier passage dans la zone visible. */

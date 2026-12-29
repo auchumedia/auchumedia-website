@@ -1,37 +1,19 @@
 import React from 'react';
 
-// Same cut-corner frame used by the hero's "Vidéo bientôt disponible" placeholder.
-// `bordered=false` skips the border/clip layer so it can sit inside a parent
-// that already provides the same cut-corner shape (e.g. WhyVideos' frame).
-const CLIP = 'polygon(0 0, calc(100% - 28px) 0, 100% 28px, 100% 100%, 28px 100%, 0 calc(100% - 28px))';
-
-export default function MediaPlaceholder({ label, caption, bordered = true }) {
+// Remplissage "photo à venir" : un simple aplat marine avec l'étiquette
+// centrée. Le cadre (bordure, double filet laiton) est fourni par le parent
+// via .cadre-double — ce composant ne dessine plus sa propre bordure.
+export default function MediaPlaceholder({ label, caption }) {
   return (
-    <div className={`media-placeholder ${bordered ? '' : 'media-placeholder-bare'}`}>
-      <div className="media-placeholder-inner">
-        <span className="media-placeholder-label">{label}</span>
-        {caption && <span className="media-placeholder-caption">{caption}</span>}
-      </div>
+    <div className="media-placeholder">
+      <span className="media-placeholder-label">{label}</span>
+      {caption && <span className="media-placeholder-caption">{caption}</span>}
       <style>{`
         .media-placeholder {
           position: relative;
           width: 100%;
           height: 100%;
-          padding: 2px;
-          background: #1a3a9f;
-          clip-path: ${CLIP};
-        }
-        .media-placeholder-bare {
-          padding: 0;
-          background: transparent;
-          clip-path: none;
-        }
-        .media-placeholder-inner {
-          position: relative;
-          width: 100%;
-          height: 100%;
-          background: linear-gradient(135deg, #0a0a0f, #0d1a3d);
-          clip-path: ${CLIP};
+          background: var(--marine-clair);
           overflow: hidden;
           display: flex;
           flex-direction: column;
@@ -41,24 +23,21 @@ export default function MediaPlaceholder({ label, caption, bordered = true }) {
           text-align: center;
           padding: 16px;
         }
-        .media-placeholder-bare .media-placeholder-inner {
-          clip-path: none;
-        }
         .media-placeholder-label {
-          font-family: 'DM Sans';
-          font-size: 13px;
-          font-weight: 700;
-          letter-spacing: 0.1em;
+          font-family: var(--font-texte);
+          font-size: 12px;
+          font-weight: 600;
+          letter-spacing: 0.24em;
           text-transform: uppercase;
-          color: rgba(255,255,255,0.55);
+          color: var(--laiton-clair);
         }
         .media-placeholder-caption {
-          font-family: 'DM Sans';
+          font-family: var(--font-texte);
           font-size: 11px;
           font-weight: 600;
-          letter-spacing: 0.08em;
+          letter-spacing: 0.1em;
           text-transform: uppercase;
-          color: rgba(255,255,255,0.35);
+          color: rgba(var(--laiton-clair-rgb), 0.6);
         }
       `}</style>
     </div>

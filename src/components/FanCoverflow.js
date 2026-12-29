@@ -328,9 +328,9 @@ export default function FanCoverflow({ fan, sectionRef }) {
           justify-content: center;
           gap: 8px;
           margin-top: 18px;
-          font-family: 'DM Sans';
+          font-family: var(--font-texte);
           font-size: 12px;
-          color: rgba(10,10,10,0.4);
+          color: rgba(var(--encre-rgb), 0.4);
           transition: opacity 0.4s ease;
           opacity: 1;
         }

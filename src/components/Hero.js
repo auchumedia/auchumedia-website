@@ -30,7 +30,7 @@ export default function Hero() {
       <div className="hero-inner">
         <div className="hero-text">
           <Reveal>
-            <span className="eyebrow eyebrow-on-bleu">AGENCE DE CONTENU VIDÉO · MONTRÉAL</span>
+            <span className="eyebrow eyebrow-sombre">AGENCE DE CONTENU VIDÉO · MONTRÉAL</span>
           </Reveal>
 
           <Reveal delay={0.08}>
@@ -58,10 +58,10 @@ export default function Hero() {
 
           <Reveal delay={0.24}>
             <div className="hero-actions">
-              <button type="button" className="btn btn-primaire-sur-bleu" onClick={() => navigate('/planifier-un-appel')}>
+              <button type="button" className="btn btn-primaire-sombre" onClick={() => navigate('/planifier-un-appel')}>
                 Planifier un appel
               </button>
-              <button type="button" className="lien-secondaire hero-voir-comment" onClick={scrollToApproche}>
+              <button type="button" className="lien-secondaire lien-secondaire-sombre" onClick={scrollToApproche}>
                 Voir comment →
               </button>
             </div>
@@ -85,7 +85,7 @@ export default function Hero() {
 
         .hero-section {
           position: relative;
-          background: var(--bleu);
+          background: var(--marine);
           min-height: min(100svh, 880px);
           padding: 120px 40px 56px;
           display: flex;
@@ -106,19 +106,20 @@ export default function Hero() {
         }
 
         .hero-title {
-          font-family: var(--font-titre);
-          color: #fff;
-          font-size: clamp(52px, 6.4vw, 92px);
-          line-height: 0.98;
+          font-family: var(--font-serif);
+          font-weight: 600;
+          color: var(--ivoire);
+          font-size: clamp(52px, 6.2vw, 92px);
+          line-height: 1.02;
           text-transform: uppercase;
           margin: 20px 0 0;
         }
-        .hero-accent { color: var(--accent); }
+        .hero-accent { color: var(--laiton-clair); font-style: italic; }
         .hero-subtitle {
           font-family: var(--font-texte);
           font-size: 18px;
-          line-height: 1.6;
-          color: rgba(255,255,255,0.78);
+          line-height: 1.65;
+          color: var(--ivoire-texte);
           max-width: 520px;
           margin: 28px 0 0;
         }
@@ -129,7 +130,6 @@ export default function Hero() {
           gap: 28px;
           margin-top: 36px;
         }
-        .hero-voir-comment { color: #fff; }
 
         .hero-video-col { width: 100%; }
 

@@ -121,7 +121,7 @@ export function Nav() {
         </div>
 
         <div className="nav-right">
-          <button onClick={() => navigate('/planifier-un-appel')} className="btn btn-primaire-sur-bleu nav-cta">
+          <button onClick={() => navigate('/planifier-un-appel')} className="btn nav-cta">
             Planifier un appel
           </button>
 
@@ -144,7 +144,7 @@ export function Nav() {
         <nav className="nav-overlay-links" aria-label="Menu mobile">
           {NAV_LINKS.map((l, i) => renderLink(l, i, 'mobile'))}
         </nav>
-        <button onClick={() => { setMobileOpen(false); navigate('/planifier-un-appel'); }} className="btn btn-primaire-sur-bleu">
+        <button onClick={() => { setMobileOpen(false); navigate('/planifier-un-appel'); }} className="btn nav-cta nav-cta-mobile">
           Planifier un appel
         </button>
       </div>
@@ -166,8 +166,8 @@ export function Nav() {
           transition: background-color 0.25s ease, border-color 0.25s ease;
         }
         .site-nav.is-solid {
-          background: var(--bleu);
-          border-bottom-color: rgba(255,255,255,0.14);
+          background: var(--marine);
+          border-bottom-color: rgba(var(--laiton-rgb), 0.35);
         }
 
         .nav-logo {
@@ -189,8 +189,10 @@ export function Nav() {
         .nav-link {
           font-family: var(--font-texte);
           font-weight: 600;
-          font-size: 16px;
-          color: #fff;
+          font-size: 14px;
+          letter-spacing: 0.12em;
+          text-transform: uppercase;
+          color: var(--ivoire-texte);
           position: relative;
           padding-bottom: 4px;
           white-space: nowrap;
@@ -202,15 +204,15 @@ export function Nav() {
           right: 100%;
           bottom: 0;
           height: 1px;
-          background: #fff;
+          background: var(--laiton-clair);
           transition: right 0.25s ease;
         }
         .nav-link.is-active::after { right: 0; }
         .nav-link-mobile {
-          font-family: var(--font-titre);
+          font-family: var(--font-serif);
+          font-weight: 600;
           font-size: 34px;
-          letter-spacing: 0.02em;
-          text-transform: uppercase;
+          letter-spacing: 0.04em;
         }
         .nav-link-mobile::after { display: none; }
 
@@ -220,7 +222,16 @@ export function Nav() {
           gap: 12px;
           flex-shrink: 0;
         }
-        .nav-cta { height: 40px; padding: 0 20px; font-size: 15px; }
+        .nav-cta {
+          height: 40px;
+          padding: 0 20px;
+          font-size: 12px;
+          background: transparent;
+          color: var(--ivoire);
+          border: 1px solid var(--laiton);
+        }
+        .nav-cta:hover { background: var(--ivoire); color: var(--marine); }
+        .nav-cta-mobile { height: 52px; padding: 0 28px; font-size: 13px; }
 
         .nav-hamburger {
           display: none;
@@ -234,7 +245,7 @@ export function Nav() {
         .nav-hamburger span {
           width: 22px;
           height: 2px;
-          background: #fff;
+          background: var(--ivoire);
           display: block;
         }
 
@@ -242,7 +253,7 @@ export function Nav() {
           position: fixed;
           inset: 0;
           z-index: 600;
-          background: var(--bleu);
+          background: var(--marine);
           display: flex;
           flex-direction: column;
           align-items: center;

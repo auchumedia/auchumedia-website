@@ -1,6 +1,7 @@
 import React, { useState, useRef, useEffect } from 'react';
 import { Nav } from '../components/Nav';
 import Hero from '../components/Hero';
+import Ornament from '../components/Ornament';
 import FanShowcase from '../components/FanShowcase';
 import StatsBlock from '../components/StatsBlock';
 import ComparisonTable from '../components/ComparisonTable';
@@ -48,17 +49,20 @@ function NotreApproche() {
     <section
       id="approche"
       className="section-pad notre-approche"
-      style={{ position: 'relative', paddingTop: '210px', paddingBottom: '48px', paddingLeft: '60px', paddingRight: '60px', background: 'var(--gris-pale)' }}
+      style={{ position: 'relative', paddingTop: '210px', paddingBottom: '48px', paddingLeft: '60px', paddingRight: '60px', background: 'var(--brume)' }}
     >
       <div>
         <FadeIn>
-          <h2 style={{ fontFamily: 'var(--font-titre)', textAlign: 'center', fontSize: 'clamp(36px, 5.5vw, 64px)', lineHeight: 1.05, margin: '0 auto 24px', textTransform: 'uppercase', maxWidth: '760px', color: 'var(--encre)' }}>
+          <h2 style={{ fontFamily: 'var(--font-serif)', fontWeight: 600, letterSpacing: '0.05em', textAlign: 'center', fontSize: 'clamp(36px, 5.5vw, 64px)', lineHeight: 1.05, margin: '0 auto 20px', textTransform: 'uppercase', maxWidth: '760px', color: 'var(--encre)' }}>
             Pas du contenu de masse.<br />
-            <span style={{ color: 'var(--bleu)' }}>Du contenu qui marque.</span>
+            <span style={{ color: 'var(--marine)' }}>Du contenu qui marque.</span>
           </h2>
         </FadeIn>
+        <FadeIn delay={0.04}>
+          <Ornament />
+        </FadeIn>
         <FadeIn delay={0.08}>
-          <p className="approche-intro" style={{ fontFamily: 'var(--font-texte)', textAlign: 'center', fontSize: '16px', color: 'rgba(10,10,10,0.6)', margin: 0, lineHeight: 1.8 }}>
+          <p className="approche-intro" style={{ fontFamily: 'var(--font-texte)', textAlign: 'center', fontSize: '16px', color: 'var(--encre-texte)', margin: 0, lineHeight: 1.8 }}>
             <span className="approche-desktop-lines">
               <span className="approche-line">Beaucoup d'agences misent sur le volume : 10 à 20 vidéos par mois,</span>
               <span className="approche-line">mais peu d'impact. Nous, on choisit moins de vidéos,</span>
@@ -91,8 +95,9 @@ function NotreApproche() {
 // scroll "smooth", qui vise une position fixe calculée au départ — ce qui
 // fait atterrir le scroll au mauvais endroit une fois l'animation terminée.
 // Un saut instantané, refait après document.fonts.ready puis après l'événement
-// "load", corrige toute dérive (le swap Bebas Neue/DM Sans change assez la
-// hauteur des titres pour décaler les ancres plus basses sur la page) sans
+// "load", corrige toute dérive (le swap de Cormorant Garamond/DM Sans change
+// assez la hauteur des titres pour décaler les ancres plus basses sur la
+// page) sans
 // jamais avoir à "rattraper" une cible qui bouge pendant une animation.
 function useScrollToHashOnMount() {
   useEffect(() => {
@@ -119,7 +124,7 @@ function useScrollToHashOnMount() {
 export default function Home() {
   useScrollToHashOnMount();
   return (
-    <div style={{ background: '#ffffff', overflowX: 'clip', overflowY: 'visible' }}>
+    <div style={{ background: 'var(--ivoire)', overflowX: 'clip', overflowY: 'visible' }}>
       <Nav />
       <Hero />
       <FanShowcase />
