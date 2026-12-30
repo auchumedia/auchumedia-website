@@ -4,6 +4,7 @@ import { useLocation, Link } from 'react-router-dom';
 const FOOTER_NAV = [
   { id: 'clients', label: 'Nos clients' },
   { id: 'approche', label: 'Notre approche' },
+  { route: '/etudes-de-cas', label: 'Études de cas' },
   { id: 'avis', label: 'Avis' },
   { id: 'a-propos', label: 'À propos' },
   { id: 'faq', label: 'FAQ' },
@@ -43,8 +44,16 @@ export default function Footer() {
           </Link>
 
           <nav className="footer-nav" aria-label="Pied de page">
-            {FOOTER_NAV.map((l) => (
-              isHome ? (
+            {FOOTER_NAV.map((l) => {
+              if (l.route) {
+                const isActive = location.pathname === l.route || location.pathname.startsWith(`${l.route}/`);
+                return (
+                  <Link key={l.route} to={l.route} className={`footer-link ${isActive ? 'is-active' : ''}`}>
+                    {l.label}
+                  </Link>
+                );
+              }
+              return isHome ? (
                 <a key={l.id} href={`#${l.id}`} className="footer-link" onClick={(e) => { e.preventDefault(); goToSection(l.id); }}>
                   {l.label}
                 </a>
@@ -52,8 +61,8 @@ export default function Footer() {
                 <Link key={l.id} to={`/#${l.id}`} className="footer-link">
                   {l.label}
                 </Link>
-              )
-            ))}
+              );
+            })}
           </nav>
 
           <div className="footer-contact">
@@ -129,6 +138,7 @@ export default function Footer() {
           transition: color 0.2s;
         }
         .footer-link:hover { color: var(--orange); }
+        .footer-link.is-active { color: var(--orange); }
         .footer-instagram {
           display: inline-flex;
           align-items: center;

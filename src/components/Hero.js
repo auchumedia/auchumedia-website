@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, Link } from 'react-router-dom';
 import HeroVideoFrame from './HeroVideoFrame';
 
 function Reveal({ children, delay = 0, className }) {
@@ -18,12 +18,6 @@ function Reveal({ children, delay = 0, className }) {
       {children}
     </div>
   );
-}
-
-function scrollToApproche() {
-  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const el = document.getElementById('approche');
-  if (el) el.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'start' });
 }
 
 export default function Hero() {
@@ -66,9 +60,9 @@ export default function Hero() {
           <button type="button" className="btn btn-primaire-sombre" onClick={() => navigate('/planifier-un-appel')}>
             Planifier un appel
           </button>
-          <button type="button" className="lien-secondaire lien-secondaire-sombre" onClick={scrollToApproche}>
-            Voir comment →
-          </button>
+          <Link to="/etudes-de-cas" className="lien-secondaire lien-secondaire-sombre">
+            Études de cas →
+          </Link>
         </Reveal>
       </div>
 
