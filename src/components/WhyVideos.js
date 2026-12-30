@@ -129,7 +129,6 @@ export default function WhyVideos() {
           position: relative;
           margin-bottom: 16px;
         }
-        .wv-stack-item:last-child { margin-bottom: 0; }
 
         .wv-card {
           display: flex;
@@ -227,11 +226,20 @@ export default function WhyVideos() {
         }
 
         @media (min-width: 764px) {
+          /* --wv-card-h posée sur .wv-stack-item (l'ancêtre) : hérite dans
+             .wv-card ET sert au calcul de hauteur du <li> lui-même plus bas.
+             Une hauteur EXPLICITE (pas juste max-height) donne aux 4 cartes
+             la même hauteur, plafonnée sous l'écran — et un parent dont la
+             hauteur reste "auto" (étendue seulement via padding/margin)
+             n'offre pas de vraie zone de butée à une carte sticky qu'il
+             contient : testé, le sticky ne s'accroche jamais sans hauteur
+             explicite résolue sur ce parent. */
+          .wv-stack-item { --wv-card-h: clamp(420px, 70vh, 620px); }
           .wv-card {
             flex-direction: row;
             align-items: stretch;
             gap: 32px;
-            max-height: 80vh;
+            height: var(--wv-card-h);
             overflow: hidden;
             padding: 28px;
           }
@@ -245,16 +253,30 @@ export default function WhyVideos() {
            simplement les unes sous les autres, comme sur mobile).
            Seuil à 764px (pas 768px) : avec scrollbar-gutter: stable, Safari
            réduit la largeur CSS utilisable de ~4px sous window.innerWidth,
-           donc un viewport de 768px n'y déclenchait jamais "min-width: 768px". */
+           donc un viewport de 768px n'y déclenchait jamais "min-width: 768px".
+
+           Le sticky est posé sur .wv-card (la carte elle-même), pas sur
+           .wv-stack-item (le <li>) : un élément sticky qui porte sa PROPRE
+           marge/padding pour créer l'espace de défilement se décolle de
+           façon incohérente (constaté : les cartes se décollaient toutes en
+           même temps, bien avant que la suivante ait eu le temps de
+           recouvrir la précédente). Testé aussi : donner au <li> une hauteur
+           "auto" étendue seulement par padding/margin ne marche pas non
+           plus — il lui faut une hauteur EXPLICITE résolue (d'où le calc()
+           ci-dessous, à partir de --wv-card-h) pour que la carte sticky
+           qu'il contient trouve une vraie zone de butée. Cette hauteur
+           s'applique aussi à la dernière carte : elle reste ainsi collée
+           jusqu'à la fin de son propre <li>, et l'espace de défilement
+           supplémentaire se trouve à l'intérieur du conteneur plutôt
+           qu'après (pas de vide visible avant la section suivante). */
         @media (min-width: 764px) and (prefers-reduced-motion: no-preference) {
           .wv-stack-item {
+            height: calc(var(--wv-card-h) + 50vh);
+          }
+          .wv-card {
             position: sticky;
             top: calc(var(--hauteur-header) + 24px + (var(--i) * 16px));
             z-index: calc(var(--i) + 1);
-            margin-bottom: 50vh;
-          }
-          .wv-stack-item:last-child { margin-bottom: 0; }
-          .wv-card {
             box-shadow: 0 -18px 36px rgba(var(--brun-profond-rgb), 0.35);
           }
         }
