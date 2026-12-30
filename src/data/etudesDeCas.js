@@ -1,4 +1,6 @@
-// Données des pages "Études de cas" (/etudes-de-cas et /etudes-de-cas/:slug).
+// Données de la page "Études de cas" (/etudes-de-cas — cartes seulement,
+// pas de page détail pour l'instant : /etudes-de-cas/:slug redirige vers
+// la liste, voir App.js).
 // Les chiffres (resultatPrincipal, libelleResultat, nombreVideos, image) sont
 // repris tels quels de src/data/showcase.js — pas de nombre inventé.
 //
@@ -6,7 +8,8 @@
 // confirmer avec chaque client avant publication.
 // accroche : phrase d'accroche provisoire — TODO: à remplacer par un texte
 // validé avec chaque client (pas un témoignage, juste une accroche courte).
-// bientot : réservé aux futurs clients sans étude complète (non cliquable).
+// bientot : réservé aux futurs clients sans étude complète (carte non cliquable).
+// slug : conservé pour une future page détail ; pas utilisé pour l'instant.
 
 import { fan } from './showcase';
 
@@ -72,7 +75,3 @@ export const etudesDeCas = CASES.map(({ slug, name, secteur, accroche, bientot }
     bientot: Boolean(bientot),
   };
 });
-
-export function getEtudeDeCas(slug) {
-  return etudesDeCas.find((e) => e.slug === slug && !e.bientot) || null;
-}

@@ -29,7 +29,7 @@ function CaseImage({ client, image, gradient }) {
 
 function CaseCard({ etude }) {
   return (
-    <Link to={`/etudes-de-cas/${etude.slug}`} className="edc-card" aria-label={`Voir l'étude de cas ${etude.client}`}>
+    <article className="edc-card">
       <CaseImage client={etude.client} image={etude.image} gradient={etude.gradient} />
       <div className="edc-card-body">
         <div className="edc-card-result">
@@ -39,9 +39,8 @@ function CaseCard({ etude }) {
         <h3 className="edc-card-client">{etude.client}</h3>
         <div className="edc-card-secteur">{etude.secteur}</div>
         <p className="edc-card-accroche">{etude.accroche}</p>
-        <span className="edc-card-link">Voir l'étude →</span>
       </div>
-    </Link>
+    </article>
   );
 }
 
@@ -153,20 +152,6 @@ export default function EtudesDeCas() {
           border: 1px solid rgba(var(--encre-rgb), 0.1);
           border-radius: var(--radius-carte);
           overflow: hidden;
-          text-decoration: none;
-          transition: transform 0.2s ease, box-shadow 0.2s ease;
-        }
-        .edc-card:hover {
-          transform: translateY(-4px);
-          box-shadow: 0 16px 32px rgba(var(--encre-rgb), 0.12);
-        }
-        .edc-card:focus-visible {
-          outline: 2px solid var(--orange-fonce);
-          outline-offset: 3px;
-        }
-        @media (prefers-reduced-motion: reduce) {
-          .edc-card { transition: none; }
-          .edc-card:hover { transform: none; }
         }
 
         .edc-card-image {
@@ -262,8 +247,17 @@ export default function EtudesDeCas() {
           align-items: center;
           justify-content: center;
           min-height: 220px;
+          text-decoration: none;
+          transition: border-color 0.2s ease;
         }
-        .edc-card-soon:hover { box-shadow: none; }
+        .edc-card-soon:hover { border-color: rgba(var(--encre-rgb), 0.5); }
+        .edc-card-soon:focus-visible {
+          outline: 2px solid var(--orange-fonce);
+          outline-offset: 3px;
+        }
+        @media (prefers-reduced-motion: reduce) {
+          .edc-card-soon { transition: none; }
+        }
         .edc-card-soon-inner {
           padding: 32px 24px;
           text-align: center;
