@@ -2,7 +2,6 @@ import React, { useState } from 'react';
 import { whyVideos } from '../data/whyVideos';
 import MediaPlaceholder from './MediaPlaceholder';
 import Ornament from './Ornament';
-import useReveal from '../hooks/useReveal';
 
 function PhotoFrame({ media, caption }) {
   const [failed, setFailed] = useState(false);
@@ -41,15 +40,30 @@ function PhotoFrame({ media, caption }) {
 }
 
 function WhyCard({ step, index }) {
-  const [ref, isIn] = useReveal(0.15);
+  const stepNumber = index + 1;
+  const roleKeyword = step.label && step.label.includes('·')
+    ? step.label.split('·')[1].trim()
+    : null;
+
   return (
-    <div ref={ref} className={`wv-card carte reveal ${isIn ? 'is-in' : ''}`} style={{ transitionDelay: `${index * 0.08}s` }}>
-      <PhotoFrame media={step.media} caption={step.caption} />
-      <div className="wv-num">{step.num}</div>
-      <h3 className="wv-card-title">{step.title}</h3>
-      <p className="wv-card-withus">{step.withUs}</p>
-      <p className="wv-card-question">« {step.question} »</p>
-    </div>
+    <li className="wv-stack-item" style={{ '--i': index }}>
+      <article className="wv-card">
+        <div className="wv-card-media">
+          <PhotoFrame media={step.media} caption={step.caption} />
+        </div>
+        <div className="wv-card-body">
+          <div className="wv-card-meta">
+            <span className="wv-card-circle">{stepNumber}</span>
+            <span className="wv-card-step">Étape {stepNumber}</span>
+            {roleKeyword && <span className="wv-card-role">{roleKeyword}</span>}
+          </div>
+          <div className="wv-card-sep" />
+          <h3 className="wv-card-title">{step.title}</h3>
+          <p className="wv-card-withus">{step.withUs}</p>
+          <p className="wv-card-question">« {step.question} »</p>
+        </div>
+      </article>
+    </li>
   );
 }
 
@@ -68,11 +82,11 @@ export default function WhyVideos() {
         </p>
       </div>
 
-      <div className="wv-grid">
+      <ol className="wv-stack">
         {whyVideos.map((step, i) => (
           <WhyCard key={step.num} step={step} index={i} />
         ))}
-      </div>
+      </ol>
 
       <style>{`
         .wv-section {
@@ -104,28 +118,37 @@ export default function WhyVideos() {
           margin: 0;
         }
 
-        .wv-grid {
-          max-width: 1100px;
+        /* ---- Pile de cartes ---- */
+        .wv-stack {
+          list-style: none;
           margin: 0 auto;
-          display: grid;
-          grid-template-columns: 1fr 1fr;
-          grid-auto-rows: 1fr;
-          gap: 24px;
+          padding: 40px 0 0;
+          max-width: 1100px;
         }
+        .wv-stack-item {
+          position: relative;
+          margin-bottom: 16px;
+        }
+        .wv-stack-item:last-child { margin-bottom: 0; }
+
         .wv-card {
-          background: var(--brun-carte);
-          border: 1px solid rgba(var(--orange-rgb), 0.35);
-          border-radius: var(--radius-carte);
           display: flex;
           flex-direction: column;
+          gap: 20px;
+          background: var(--brun-carte);
+          border: 1px solid rgba(var(--creme-rgb), 0.08);
+          border-radius: 20px;
+          padding: 24px;
         }
+
+        .wv-card-media { width: 100%; }
         .wv-photo-frame {
           position: relative;
           width: 100%;
-          aspect-ratio: 16 / 10;
-          border-radius: var(--radius-cadre);
+          aspect-ratio: 4 / 5;
+          max-height: 60vh;
+          border-radius: 14px;
           overflow: hidden;
-          margin-bottom: 20px;
         }
         .wv-photo {
           position: absolute;
@@ -134,44 +157,111 @@ export default function WhyVideos() {
           height: 100%;
           object-fit: cover;
         }
-        .wv-num {
+
+        .wv-card-body { display: flex; flex-direction: column; }
+        .wv-card-meta {
+          display: flex;
+          align-items: center;
+          gap: 12px;
+          flex-wrap: wrap;
+          margin-bottom: 16px;
+        }
+        .wv-card-circle {
+          flex-shrink: 0;
+          width: 44px;
+          height: 44px;
+          border-radius: 50%;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          background: var(--creme);
+          color: var(--brun-principal);
           font-family: var(--font-titre);
-          font-size: 56px;
+          font-size: 20px;
           line-height: 1;
+        }
+        .wv-card-step {
+          font-family: var(--font-texte);
+          font-weight: 700;
+          font-size: 12px;
+          letter-spacing: 0.18em;
+          text-transform: uppercase;
           color: var(--orange);
-          font-variant-numeric: lining-nums;
-          margin-bottom: 4px;
+        }
+        .wv-card-role {
+          font-family: var(--font-texte);
+          font-size: 12px;
+          letter-spacing: 0.08em;
+          text-transform: uppercase;
+          color: rgba(var(--creme-rgb), 0.45);
+        }
+        .wv-card-sep {
+          height: 1px;
+          background: rgba(var(--creme-rgb), 0.15);
+          margin-bottom: 20px;
         }
         .wv-card-title {
           font-family: var(--font-titre);
           letter-spacing: 0.01em;
-          font-size: 32px;
-          line-height: 1;
+          font-size: clamp(28px, 3.4vw, 48px);
+          line-height: 1.02;
           color: var(--creme);
-          margin: 0 0 12px;
+          margin: 0 0 16px;
         }
         .wv-card-withus {
           font-family: var(--font-texte);
-          font-size: 15px;
-          line-height: 1.6;
-          color: var(--creme);
-          margin: 0 0 20px;
+          font-size: 17px;
+          line-height: 1.65;
+          color: rgba(var(--creme-rgb), 0.75);
+          margin: 0 0 16px;
         }
         .wv-card-question {
           font-family: var(--font-texte);
           font-weight: 500;
-          font-size: 16px;
+          font-size: 15px;
           line-height: 1.5;
           color: var(--creme);
           border-left: 1px solid var(--orange);
           padding-left: 14px;
-          margin: auto 0 0;
+          margin: 0;
+        }
+
+        @media (min-width: 764px) {
+          .wv-card {
+            flex-direction: row;
+            align-items: stretch;
+            gap: 32px;
+            max-height: 80vh;
+            overflow: hidden;
+            padding: 28px;
+          }
+          .wv-card-media { flex: 0 0 36%; max-width: 36%; }
+          .wv-photo-frame { max-height: none; height: 100%; }
+          .wv-card-body { flex: 1 1 auto; justify-content: center; min-width: 0; }
+        }
+
+        /* Empilement au scroll : uniquement position:sticky (pas de JS lié
+           au scroll), désactivé si prefers-reduced-motion (cartes alors
+           simplement les unes sous les autres, comme sur mobile).
+           Seuil à 764px (pas 768px) : avec scrollbar-gutter: stable, Safari
+           réduit la largeur CSS utilisable de ~4px sous window.innerWidth,
+           donc un viewport de 768px n'y déclenchait jamais "min-width: 768px". */
+        @media (min-width: 764px) and (prefers-reduced-motion: no-preference) {
+          .wv-stack-item {
+            position: sticky;
+            top: calc(var(--hauteur-header) + 24px + (var(--i) * 16px));
+            z-index: calc(var(--i) + 1);
+            margin-bottom: 50vh;
+          }
+          .wv-stack-item:last-child { margin-bottom: 0; }
+          .wv-card {
+            box-shadow: 0 -18px 36px rgba(var(--brun-profond-rgb), 0.35);
+          }
         }
 
         @media (max-width: 768px) {
           .wv-section { padding: 56px 20px; }
           .wv-header { margin-bottom: 8px; }
-          .wv-grid { grid-template-columns: 1fr; }
         }
       `}</style>
     </section>

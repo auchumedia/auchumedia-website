@@ -61,6 +61,11 @@
   --radius-carte: 12px;
   --radius-cadre: 10px;
   --radius-bouton: 8px;
+
+  /* Hauteur du nav fixe (.site-nav), pour caler tout ce qui doit tenir
+     compte de la barre de navigation sans la recouvrir (ex. empilement
+     sticky des cartes "Pourquoi nos vidéos"). */
+  --hauteur-header: 64px;
 }
 
 /* Étiquette (ancienne "eyebrow" mono) : DM Sans 600 majuscules. Couleur par
