@@ -9,7 +9,6 @@ import { useNavigate, useLocation, Link } from 'react-router-dom';
 const NAV_LINKS = [
   { id: 'clients', label: 'Nos clients' },
   { id: 'approche', label: 'Notre approche', observeId: 'approche-top' },
-  { route: '/etudes-de-cas', label: 'Études de cas' },
   { id: 'avis', label: 'Avis' },
   { id: 'a-propos', label: 'À propos' },
   { id: 'faq', label: 'FAQ' },
@@ -55,9 +54,7 @@ export function Nav() {
 
   useEffect(() => {
     if (!isHome) return undefined;
-    const observedIdToNavId = new Map(
-      NAV_LINKS.filter((l) => l.id).map((l) => [l.observeId || l.id, l.id])
-    );
+    const observedIdToNavId = new Map(NAV_LINKS.map((l) => [l.observeId || l.id, l.id]));
     const targets = Array.from(observedIdToNavId.keys())
       .map((observedId) => document.getElementById(observedId))
       .filter(Boolean);
@@ -92,23 +89,6 @@ export function Nav() {
 
   const renderLink = (l, i, variant) => {
     const ref = (el) => { linkRefs.current[i + (variant === 'mobile' ? NAV_LINKS.length : 0)] = el; };
-
-    if (l.route) {
-      const isActive = location.pathname === l.route || location.pathname.startsWith(`${l.route}/`);
-      return (
-        <Link
-          key={l.route}
-          ref={ref}
-          data-navid={l.route}
-          className={`nav-link nav-link-${variant} ${isActive ? 'is-active' : ''}`}
-          to={l.route}
-          onClick={() => setMobileOpen(false)}
-        >
-          {l.label}
-        </Link>
-      );
-    }
-
     const props = {
       ref,
       'data-navid': l.id,
