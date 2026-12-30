@@ -86,19 +86,6 @@ export default function EtudesDeCas() {
         </div>
       </section>
 
-      <section className="edc-cta">
-        <h2 className="edc-cta-title">
-          <span className="edc-title-creme">On parle de votre prochain </span>
-          <span className="edc-title-accent">résultat ?</span>
-        </h2>
-        <p className="edc-cta-text">
-          Parlons de ton entreprise et de tes objectifs pour voir ce qu'un contenu vidéo stratégique peut faire pour toi.
-        </p>
-        <Link to="/planifier-un-appel" className="btn btn-primaire-sombre">
-          Planifier un appel
-        </Link>
-      </section>
-
       <Footer />
 
       <style>{`
@@ -132,7 +119,7 @@ export default function EtudesDeCas() {
         }
 
         .edc-grid-section {
-          padding: 72px 60px;
+          padding: 72px 60px 96px;
         }
         .edc-grid {
           max-width: 1100px;
@@ -279,33 +266,9 @@ export default function EtudesDeCas() {
           margin: 0 0 16px;
         }
 
-        .edc-cta {
-          background: var(--brun-principal);
-          padding: 96px 60px;
-          text-align: center;
-        }
-        .edc-cta-title {
-          margin: 0 auto;
-          max-width: 680px;
-          font-family: var(--font-titre);
-          letter-spacing: 0.01em;
-          font-size: clamp(32px, 4.4vw, 56px);
-          line-height: 0.98;
-          text-transform: uppercase;
-        }
-        .edc-cta-text {
-          margin: 20px auto 32px;
-          max-width: 480px;
-          font-family: var(--font-texte);
-          font-size: 17px;
-          line-height: 1.65;
-          color: var(--creme);
-        }
-
         @media (max-width: 768px) {
           .edc-header { padding: 112px 20px 48px; }
-          .edc-grid-section { padding: 48px 20px; }
-          .edc-cta { padding: 56px 20px; }
+          .edc-grid-section { padding: 48px 20px 56px; }
         }
       `}</style>
     </div>
